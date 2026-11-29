@@ -1002,3 +1002,26 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
   :root:not([data-theme="light"]) .photo-head h1, :root:not([data-theme="light"]) .photo-head .lead, :root:not([data-theme="light"]) .photo-head .eyebrow { text-shadow: 0 0 10px rgba(28, 22, 19, 1), 0 0 22px rgba(28, 22, 19, .9); }
 }
 @media (max-width: 700px) { .photo-head .lead { color: var(--ink); } }
+
+/* Заглавия на страниците (вариант Б): бял центриран текст върху затъмнена снимка — еднакво в светла и тъмна тема */
+.photo.photo-head, :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .28) 0%, rgba(25, 18, 15, .55) 45%, rgba(25, 18, 15, .82) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .28) 0%, rgba(25, 18, 15, .55) 45%, rgba(25, 18, 15, .82) 100%), var(--photo); } }
+.photo-head > .wrap { padding-block: 96px 48px; text-align: center; max-width: 780px; }
+.photo.photo-head h1, .photo.photo-head .lead, .photo.photo-head .eyebrow { text-shadow: 0 1px 12px rgba(0, 0, 0, .35) !important; }
+.photo.photo-head h1 { color: #fffaf3 !important; font-size: clamp(2.4rem, 7vw, 3.6rem); }
+.photo.photo-head .eyebrow { color: #f2b48f !important; }
+.photo.photo-head .lead { color: rgba(255, 250, 243, .93) !important; margin-inline: auto; font-weight: 400; }
+.photo.photo-head .lead a { color: #fffaf3; }
+.photo-head .actions { justify-content: center; }
+.photo-head .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px auto 16px; max-width: 560px; }
+.photo-head .tiles a { display: grid; gap: 2px; justify-items: center; padding: 14px 10px; border-radius: 16px; text-decoration: none; color: #fffaf3; background: rgba(255, 250, 243, .14); border: 1px solid rgba(255, 250, 243, .38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s; }
+.photo-head .tiles a:hover { background: rgba(255, 250, 243, .26); }
+.photo-head .tiles b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #e9895f; color: #fff; font-size: .8rem; margin-bottom: 6px; }
+.photo-head .tiles span { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.photo-head .tiles small { color: rgba(255, 250, 243, .78); font-size: .75rem; }
+@media (max-width: 700px) {
+  .photo.photo-head, :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .25) 0%, rgba(25, 18, 15, .55) 40%, rgba(25, 18, 15, .84) 100%), var(--photo-m); }
+  .photo-head > .wrap { padding-block: 140px 30px; }
+  .photo-head .lead { color: rgba(255, 250, 243, .93) !important; font-weight: 400; }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .25) 0%, rgba(25, 18, 15, .55) 40%, rgba(25, 18, 15, .84) 100%), var(--photo-m); } }

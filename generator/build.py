@@ -758,8 +758,9 @@ class Site:
 <section class="photo photo-head" {self.photo("zapochni", r)}><div class="wrap block">
   <p class="eyebrow">Започнете оттук</p>
   <h1>С какво да започна?</h1>
-  <p class="lead">Три лесни начина да откриете своите масла: кратък тест, моят топ 10 и комплекти по повод. А ако искате първо да прочетете, започнете от <a href="nauchi.html">ръководствата</a>.</p>
-  <div class="actions"><a class="btn ghost" href="#test">Тест</a><a class="btn ghost" href="#top10">Топ 10</a><a class="btn ghost" href="#komplekti">Комплекти</a>{self.viber_btn(r)}</div>
+  <p class="lead">Три лесни начина да откриете своите масла. Изберете един:</p>
+  <div class="tiles"><a href="#test"><b>1</b><span>Кратък тест</span><small>2 минути</small></a><a href="#top10"><b>2</b><span>Моят топ 10</span><small>любимите ми</small></a><a href="#komplekti"><b>3</b><span>Комплекти</span><small>по повод</small></a></div>
+  <div class="actions">{self.viber_btn(r)}</div>
 </div></section>
 
 <section class="band" id="test"><div class="wrap block">
@@ -972,7 +973,7 @@ class Site:
 <section class="photo photo-head" {self.photo("nauchi", "")}><div class="wrap block">
   <p class="eyebrow">Научи</p>
   <h1>Всичко за етеричните масла</h1>
-  <p class="lead">Кратки ръководства за начинаещи и за тези, които искат да знаят повече: какво са маслата, как се използват, как се разреждат и как да ги ползваме безопасно у дома.</p>
+  <p class="lead">Кратки ръководства: какво са маслата, как се използват, разреждат и ползват безопасно у дома.</p>
 </div></section>
 <section class="wrap block">
   {self.guide_cards("", GUIDES)}
@@ -1030,7 +1031,7 @@ class Site:
 <section class="photo photo-head" {self.photo("masla", "")}><div class="wrap block">
   <p class="eyebrow">Енциклопедия</p>
   <h1>Масла от А до Я</h1>
-  <p class="lead">{len(oils)} етерични масла и смеси, подредени по азбучен ред. Изберете ароматна група, за да видите само нея. На страницата на всяко масло ще намерите аромата, произхода, как се използва, с какво се съчетава и на какво да внимавате.</p>
+  <p class="lead">{len(oils)} масла и смеси по азбучен ред. Изберете ароматна група или отворете масло, за да научите повече за него.</p>
 </div></section>
 <section class="wrap block">
   <div class="chips" id="fam-chips">{''.join(chips)}</div>
@@ -1058,7 +1059,7 @@ class Site:
 <section class="photo photo-head" {self.photo("nuzhdi", "")}><div class="wrap block">
   <p class="eyebrow">По нужда</p>
   <h1>Масла по нужда</h1>
-  <p class="lead">Започнете от това, което искате да почувствате или за какво ви трябва маслото. Във всяка група ще намерите масла и смеси с кратко описание на аромата.</p>
+  <p class="lead">Започнете от това, което искате да почувствате. Във всяка група има масла с кратко описание на аромата.</p>
 </div></section>
 <section class="wrap block">
   {self.need_tiles("")}
