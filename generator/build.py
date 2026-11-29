@@ -763,9 +763,15 @@ class Site:
   <div class="actions">{self.viber_btn(r)}</div>
 </div></section>
 
-<section class="band" id="test"><div class="wrap block">
-  <p class="script">кратък тест</p>
-  <h2>Кое масло е за вас?</h2>
+<section class="quiz-sec" id="test"><div class="wrap block quiz-layout">
+  <div class="quiz-intro">
+    <p class="script">кратък тест</p>
+    <h2>Кое масло е за вас?</h2>
+    <p>Отговорете на 4 лесни въпроса и ще ви предложа 3 масла, с които да започнете.</p>
+    <ul class="quiz-perks"><li>4 въпроса</li><li>под 1 минута</li><li>3 масла за вас</li></ul>
+    <p class="quiz-me">{f'<img src="{esc(CONFIG["photo"])}" alt="">' if CONFIG.get("photo") else ''}<span>Не сте сигурни? <a href="{esc(self.viber_url() or "kontakti.html")}">Пишете ми</a> и ще изберем заедно.</span></p>
+    <img class="quiz-deco" src="assets/ill/lavender.svg" alt="" aria-hidden="true">
+  </div>
   <div class="quiz" id="quiz" data-quiz='{esc(quiz_json)}'>
     <noscript><p>Тестът има нужда от JavaScript. Пишете ми и ще ви помогна лично.</p></noscript>
   </div>
