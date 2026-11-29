@@ -835,3 +835,21 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .az li[hidden] { display: none; }
 .oil-row b em { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--lav-ink); background: var(--lav-soft); border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: middle; }
 @media (max-width: 520px) { .card-foot .card-fam { display: none; } }
+/* Тъмна тема за новите блокове: тъмен фон и светъл, контрастен текст */
+.safety { color: var(--ink); } .safety ul { font-size: 1rem; line-height: 1.55; } .safety h2 { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --f-citrus: #3d3115; --f-citrus-ink: #ffd88a; --f-floral: #3a2234; --f-floral-ink: #f6b8e0;
+    --f-wood: #352a20; --f-wood-ink: #ecc9a3; --f-herb: #243320; --f-herb-ink: #b9e0a2;
+    --f-spice: #3d2219; --f-spice-ink: #ffb79b; --f-mint: #18332f; --f-mint-ink: #9fe3d6;
+    --f-resin: #2f2538; --f-resin-ink: #d7bff0; --safety-bg: #3a2f17; --safety-line: #e0a43a;
+  }
+}
+:root[data-theme="dark"] {
+  --f-citrus: #3d3115; --f-citrus-ink: #ffd88a; --f-floral: #3a2234; --f-floral-ink: #f6b8e0;
+  --f-wood: #352a20; --f-wood-ink: #ecc9a3; --f-herb: #243320; --f-herb-ink: #b9e0a2;
+  --f-spice: #3d2219; --f-spice-ink: #ffb79b; --f-mint: #18332f; --f-mint-ink: #9fe3d6;
+  --f-resin: #2f2538; --f-resin-ink: #d7bff0; --safety-bg: #3a2f17; --safety-line: #e0a43a;
+}
+.safety { background: var(--safety-bg, #fff8e6); border-left-color: var(--safety-line, #e0a43a); }
+.chip[class*="fam-"][aria-pressed="true"] { background: var(--fi); color: var(--fb); }
