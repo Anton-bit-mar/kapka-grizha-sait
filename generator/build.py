@@ -29,7 +29,7 @@ CONFIG = {
     "viber": "",             # номер за Viber, ако е различен
     "facebook": "https://www.facebook.com/petya.ganozova",
     "instagram": "https://www.instagram.com/pety_sy/",
-    "shop_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=7096192",          # личен линк към онлайн магазина на dōTERRA (с нейния ID)
+    "shop_url": "https://doterra.me/SlIUDs",          # личен линк към онлайн магазина на dōTERRA (с нейния ID)
     "enroll_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=7096192",        # линк за регистрация (членство/консултант) под нея
     "referral_id": "7096192",       # нейният номер в dōTERRA (показва се при регистрацията)
     # По желание: директни линкове към конкретни продукти, по номер (id) от products.json.
