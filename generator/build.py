@@ -910,9 +910,10 @@ class Site:
     def order_box(self, p, r):
         if not CONFIG["shop_url"]:
             return ""
-        return (f'<div class="order-box"><span><b>Искате да опитате {esc(p["dname"])}?</b>'
-                f'<small>Поръчва се онлайн от официалния магазин на dōTERRA. <a href="{r}kak-da-poracham.html">Как става?</a></small></span>'
-                f'<a class="btn" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener">Поръчай онлайн</a></div>')
+        return (f'<div class="order-box"><div class="ob-head"><span class="ob-ic">{ICONS["bag"]}</span>'
+                f'<span><b>Искате да опитате {esc(p["dname"])}?</b><small>Поръчайте онлайн от официалния магазин на dōTERRA</small></span></div>'
+                f'<a class="ob-btn" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener">Поръчай онлайн<i>→</i></a>'
+                f'<p class="ob-foot">✓ Петя е ваш консултант автоматично · <a href="{r}kak-da-poracham.html">Как става поръчката?</a></p></div>')
 
     def build_order(self):
         shop = esc(CONFIG["shop_url"])
@@ -972,10 +973,10 @@ class Site:
       <h1>{esc(p['dname'])}</h1>
       {f'<p class="latin big">{esc(p["latin_name"])}</p>' if p["latin_name"] else ''}
       {f'<p class="desc">{desc}</p>' if desc else ''}
+      {self.order_box(p, r)}
       {f'<h2 class="h3">{ben_title}</h2><ul class="bens">{bens}</ul>' if bens else ''}
       {f'<p class="touch-link">Има и рол-он версия: <a href="{r}produkti/{p["touch"]["slug"]}.html">{esc(p["touch"]["dname"])} Touch</a></p>' if p["touch"] else ''}
       <dl class="facts">{facts_h}</dl>
-      {self.order_box(p, r)}
       <div class="ask-box">{self.portrait_html(r, "ask-photo")}<span><b>Имате въпрос за това масло?</b><small>Пишете на {esc(CONFIG["name"])}, отговаря лично.</small></span><a class="btn ghost" href="{r}kontakti.html#pitane">Попитайте</a></div>
     </div>
   </div>
