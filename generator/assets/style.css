@@ -1104,40 +1104,9 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .photo-head .tiles a:hover { background: rgba(255, 250, 243, .34); transform: translateY(-2px); }
 @media (min-width: 861px) { .quiz-sec .quiz-opts { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }
 
-/* поръчка: бутон в горната лента, кутия на продукта, страница „Как да поръчам“ */
+/* поръчка: бутон в горната лента */
 .top-order { background: linear-gradient(135deg, var(--terra-2), var(--terra)); color: var(--terra-ink); font-weight: 700; }
 .top-order:hover { filter: brightness(1.06); }
 @media (max-width: 860px) { .top-buy.top-order span { display: inline; } .top-buy.top-order { padding: 9px 14px; } }
-.order-box { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: linear-gradient(135deg, #fdeee3, #fbe3d4); border: 2px solid #efc3a8; border-radius: var(--r); padding: 16px 18px; margin: 18px 0 12px; }
-.order-box > span { display: grid; gap: 2px; flex: 1; min-width: 200px; }
-.order-box b { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; color: #3a2a22; }
-.order-box small { color: #6b5548; font-size: 0.9rem; }
-.order-box small a { color: #9a4a2c; font-weight: 600; }
-:root[data-theme="dark"] .order-box { background: #3a2a22; border-color: #7a4a33; }
-:root[data-theme="dark"] .order-box b { color: #fbeee4; }
-:root[data-theme="dark"] .order-box small { color: #e3cfc2; }
-:root[data-theme="dark"] .order-box small a { color: #f2b48f; }
-.order-steps { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; gap: 14px; }
-.order-steps li { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; }
-.order-steps li > b { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--terra-2), var(--terra)); color: var(--terra-ink); font-size: 1.15rem; }
-.order-steps h3 { margin: 4px 0 4px; font-size: 1.2rem; }
-.order-steps p { margin: 0; color: var(--muted); }
-.order-page .ask-box { margin-top: 26px; }
 @media (max-width: 440px) { .top-buy.top-order { padding: 8px 12px; font-size: 0.88rem; } .top-buy.top-order .ic { display: none; } .logo b { font-size: 1.02rem; } .top-in { gap: 6px; } .menu-btn { padding: 6px 10px; } }
 @media (max-width: 440px) { .logo b { display: block; max-width: 7.2em; line-height: 1.1; } }
-/* кутия за поръчка, ярък вариант */
-.order-box { display: grid; gap: 14px; background: linear-gradient(135deg, #e07a4f 0%, #c8653f 55%, #a94d2c 100%); border: 0; border-radius: 22px; padding: 20px 20px 16px; margin: 20px 0 22px; color: #fffaf3; box-shadow: 0 18px 34px -16px rgba(169,77,44,.75); position: relative; overflow: hidden; }
-.order-box::before { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.12); }
-.ob-head { display: flex; gap: 14px; align-items: center; position: relative; }
-.ob-ic { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fffaf3; color: #c8653f; display: grid; place-items: center; }
-.ob-ic .ic { width: 24px; height: 24px; }
-.ob-head > span:last-child { display: grid; gap: 3px; }
-.order-box b { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; color: #fffaf3; }
-.order-box small { color: #ffe6d6; font-size: 0.92rem; }
-.ob-btn { position: relative; display: flex; justify-content: center; align-items: center; gap: 10px; background: #fffaf3; color: #a94d2c; font-weight: 700; font-size: 1.08rem; text-decoration: none; padding: 15px 22px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(60,25,10,.6); transition: transform .15s ease, box-shadow .15s ease; }
-.ob-btn i { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #c8653f; color: #fffaf3; font-size: 1rem; }
-.ob-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -8px rgba(60,25,10,.7); }
-.ob-foot { margin: 0; font-size: 0.85rem; color: #ffe6d6; position: relative; text-align: center; }
-.order-box .ob-foot a { color: #fffaf3; font-weight: 600; }
-:root[data-theme="dark"] .order-box { background: linear-gradient(135deg, #c8653f, #8f3f23); }
-:root[data-theme="dark"] .order-box b, :root[data-theme="dark"] .order-box small, :root[data-theme="dark"] .order-box .ob-foot a { color: #fffaf3; }
