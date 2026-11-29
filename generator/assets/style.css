@@ -890,3 +890,12 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .promo-txt .script, .foot-cta .script { font-size: 1rem; }
 .me-badge b { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.1rem; }
 .steps li::before, .top-item::before { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.35rem; }
+
+/* Долу в картата: групата отгоре, бутонът на цял ред (не излиза от картата) */
+.card-foot { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: auto; padding-top: 10px; }
+.card-foot .card-fam { align-self: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.card-foot .card-more { flex: none; align-self: stretch; text-align: center; justify-content: center; margin-left: 0; white-space: nowrap; }
+@media (max-width: 520px) { .card-foot .card-fam { display: inline-block; } }
+@media (max-width: 520px) { .logo b { font-size: 1.02rem; } }
+@media (max-width: 440px) { .logo { gap: 8px; min-width: 0; } .logo b { font-size: 0.95rem; letter-spacing: 0; } .logo-mark { width: 32px; height: 32px; } }
+@media (max-width: 380px) { .logo b { font-size: 0.84rem; } .top-in { gap: 6px; } }
