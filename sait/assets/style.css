@@ -989,3 +989,16 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 @media (max-width: 700px) and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .68), rgba(28, 22, 19, .8)), var(--photo-m); }
 }
+/* Телефон: още по-видима снимка в заглавията */
+@media (max-width: 700px) {
+  .photo.photo-head { background-image: linear-gradient(180deg, rgba(255, 250, 243, .42), rgba(255, 250, 243, .6)), var(--photo-m); }
+  :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .45), rgba(28, 22, 19, .62)), var(--photo-m); }
+  .photo-head h1, .photo-head .lead, .photo-head .eyebrow { text-shadow: 0 0 10px rgba(255, 250, 243, 1), 0 0 22px rgba(255, 250, 243, .9); }
+  :root[data-theme="dark"] .photo-head h1, :root[data-theme="dark"] .photo-head .lead, :root[data-theme="dark"] .photo-head .eyebrow { text-shadow: 0 0 10px rgba(28, 22, 19, 1), 0 0 22px rgba(28, 22, 19, .9); }
+  .photo-head .lead { font-weight: 500; }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .45), rgba(28, 22, 19, .62)), var(--photo-m); }
+  :root:not([data-theme="light"]) .photo-head h1, :root:not([data-theme="light"]) .photo-head .lead, :root:not([data-theme="light"]) .photo-head .eyebrow { text-shadow: 0 0 10px rgba(28, 22, 19, 1), 0 0 22px rgba(28, 22, 19, .9); }
+}
+@media (max-width: 700px) { .photo-head .lead { color: var(--ink); } }
