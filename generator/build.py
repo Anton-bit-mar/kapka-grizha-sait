@@ -1108,10 +1108,20 @@ class Site:
         self.page("kontakti.html", "Контакт", body, 0, active="kontakti")
 
         body = f"""
-<section class="photo photo-about" {self.photo("zamen", "")}><div class="wrap block narrow about-in">
-  <p class="eyebrow">За мен</p>
-  <h1>{self.ph('name','Име Фамилия')}</h1>
-  <div class="portrait wide">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
+<section class="about-hero"><div class="wrap about-hero-in">
+  <div class="about-stage">
+    <div class="portrait about-portrait">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
+    <p class="about-badge">{ICONS["drop"]}<span>Независим консултант<br>на dōTERRA</span></p>
+  </div>
+  <div class="about-txt">
+    <p class="eyebrow">За мен</p>
+    <h1 class="about-name"><span class="about-hi">Здравейте, аз съм</span>{self.ph('name','Име Фамилия')}</h1>
+    <p class="about-role script">„{esc(CONFIG["tagline"])}“</p>
+    <p class="lead">Помагам на хората да открият етеричните масла спокойно и безопасно, с лично отношение към всеки въпрос.</p>
+    <div class="actions">{self.viber_btn("")}<a class="btn ghost" href="kontakti.html">Други начини за връзка</a></div>
+  </div>
+</div></section>
+<section class="wrap block narrow about-body">
   <p><span class="ph">Тук идва вашата история: как открихте етеричните масла, кои продукти използвате най-често у дома, какво обучение сте преминали и как помагате на клиентите си. 2–4 кратки абзаца са достатъчни.</span></p>
   <h2>Какво мога да направя за вас</h2>
   <ul class="bens">
@@ -1119,11 +1129,10 @@ class Site:
     <li>Да ви разкажа за аромата и употребата на всяко масло.</li>
     <li>Да ви дам идеи и рецепти за безопасна ежедневна употреба.</li>
   </ul>
-  <div class="actions">{self.viber_btn("")}<a class="btn ghost" href="kontakti.html">Други начини за връзка</a></div>
   <h2>Последвайте ме</h2>
   <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>
   {self.socials("", "big-soc", labels=True)}
-</div></section>"""
+</section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
         body = f"""
