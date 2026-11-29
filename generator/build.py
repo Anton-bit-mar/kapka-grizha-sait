@@ -24,7 +24,7 @@ CONFIG = {
     "name": "Петя",          # напр. "Петя Иванова"
     "brand": "Капка грижа всеки ден",
     "tagline": "Малки ритуали с етерични масла за всеки ден",
-    "phone": "",             # напр. "+359 888 123 456"
+    "phone": "+359 889944094",  # напр. "+359 888 123 456"
     "email": "",
     "viber": "",             # номер за Viber, ако е различен
     "facebook": "https://www.facebook.com/petya.ganozova",
@@ -38,7 +38,7 @@ CONFIG = {
         # 27: "https://www.doterra.com/...",
     },
     "city": "",
-    "photo": "",             # път до нейна снимка, напр. "assets/petya.jpg"
+    "photo": "assets/petya.jpg",  # път до нейна снимка, напр. "assets/petya.jpg"
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
     "site_url": "",          # напр. "https://example.bg" (за SEO/sitemap)
@@ -1091,7 +1091,7 @@ class Site:
 
     def build_static(self):
         links = []
-        if CONFIG["phone"]: links.append(f'<li><b>Телефон</b><span class="sel">{esc(CONFIG["phone"])}</span></li>')
+        if CONFIG["phone"]: links.append(f'<li><b>Телефон</b><a href="tel:{re.sub(r"[^0-9+]", "", CONFIG["phone"])}">{esc(CONFIG["phone"])}</a></li>')
         else: links.append('<li><b>Телефон</b><span class="ph">телефон</span></li>')
         if CONFIG["viber"] or CONFIG["phone"]: links.append(f'<li><b>Viber</b><span class="sel">{esc(CONFIG["viber"] or CONFIG["phone"])}</span></li>')
         links.append(f'<li><b>Имейл</b>{("<span class=sel>" + esc(CONFIG["email"]) + "</span>") if CONFIG["email"] else "<span class=ph>имейл</span>"}</li>')
@@ -1113,7 +1113,7 @@ class Site:
 <section class="wrap block narrow">
   <p class="eyebrow">За мен</p>
   <h1>{self.ph('name','Име Фамилия')}</h1>
-  <div class="portrait wide"><span class="ph">Ваша снимка</span></div>
+  <div class="portrait wide">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
   <p><span class="ph">Тук идва вашата история: как открихте етеричните масла, кои продукти използвате най-често у дома, какво обучение сте преминали и как помагате на клиентите си. 2–4 кратки абзаца са достатъчни.</span></p>
   <h2>Какво мога да направя за вас</h2>
   <ul class="bens">
@@ -1214,6 +1214,10 @@ class Site:
         os.makedirs(os.path.join(self.out, "assets"), exist_ok=True)
         for f in ("style.css", "site.js"):
             shutil.copy(os.path.join(assets_src, f), os.path.join(self.out, "assets", f))
+        if CONFIG.get("photo", "").startswith("assets/"):
+            src = os.path.join(assets_src, CONFIG["photo"][len("assets/"):])
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(self.out, CONFIG["photo"]))
         # Индекс за търсачката в горната лента (зарежда се като скрипт, за да работи и без сървър)
         idx = [{"u": p["slug"], "n": p["dname"], "a": SEARCH_ALIAS.get(p["id"], ""), "l": p["latin_name"],
                 "m": " · ".join(x for x in [p["dtype"], p["size"]] if x), "c": p["category"], "i": p["imgfile"]}
