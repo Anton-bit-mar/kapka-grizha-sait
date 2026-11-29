@@ -1108,7 +1108,7 @@ class Site:
         self.page("kontakti.html", "Контакт", body, 0, active="kontakti")
 
         body = f"""
-<section class="wrap block narrow">
+<section class="photo photo-about" {self.photo("zamen", "")}><div class="wrap block narrow about-in">
   <p class="eyebrow">За мен</p>
   <h1>{self.ph('name','Име Фамилия')}</h1>
   <div class="portrait wide">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
@@ -1123,7 +1123,7 @@ class Site:
   <h2>Последвайте ме</h2>
   <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>
   {self.socials("", "big-soc", labels=True)}
-</section>"""
+</div></section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
         body = f"""

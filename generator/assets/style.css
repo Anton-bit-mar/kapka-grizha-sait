@@ -936,3 +936,31 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); } }
 :root[data-theme="dark"] .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); }
 @media (max-width: 860px) { .hero.hero-photo { background-image: linear-gradient(180deg, rgba(255,250,243,.45) 0%, var(--photo-ov2) 45%, var(--photo-ov) 60%), var(--photo-m); background-position: center top; } }
+
+/* Лента „Пишете ми“: винаги светъл текст върху тъмна снимка (и в тъмна тема) */
+.foot-cta.photo-dark { background-image: linear-gradient(90deg, rgba(34, 26, 22, .93) 0%, rgba(34, 26, 22, .88) 55%, rgba(34, 26, 22, .78) 100%), var(--photo); }
+.foot-cta.photo-dark .fc-t { color: #fffaf3; text-shadow: 0 1px 4px rgba(0, 0, 0, .55); }
+.foot-cta.photo-dark .script { color: #f2b48f; }
+.foot-cta.photo-dark .big-soc .soc { color: #fffaf3; background: rgba(255, 250, 243, .08); border-color: rgba(255, 250, 243, .35); }
+.foot-cta.photo-dark .big-soc .soc b { color: #fffaf3; }
+.foot-cta.photo-dark .big-soc .soc small { color: rgba(255, 250, 243, .8); }
+@media (max-width: 700px) {
+  .foot-cta.photo-dark { background-image: linear-gradient(180deg, rgba(34, 26, 22, .9), rgba(34, 26, 22, .9)), var(--photo-m); }
+}
+
+/* „За мен“: мрамор с билки, билките се виждат долу */
+[data-photo="zamen"] { --photo: url(bg/zamen.jpg); --photo-m: url(bg/zamen.jpg); }
+.photo.photo-about { background-image: linear-gradient(180deg, rgba(255, 250, 243, .55) 0%, rgba(255, 250, 243, .5) 55%, rgba(255, 250, 243, .2) 100%), var(--photo); background-size: cover; background-position: center bottom; }
+.photo-about .about-in { padding-bottom: 260px; }
+.photo-about .about-in > *:not(.portrait) { position: relative; }
+.photo-about .about-in { background: linear-gradient(90deg, transparent, rgba(255, 250, 243, .78) 8%, rgba(255, 250, 243, .78) 92%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo.photo-about { background-image: linear-gradient(180deg, rgba(28, 22, 19, .82) 0%, rgba(28, 22, 19, .78) 55%, rgba(28, 22, 19, .45) 100%), var(--photo); }
+  :root:not([data-theme="light"]) .photo-about .about-in { background: linear-gradient(90deg, transparent, rgba(28, 22, 19, .7) 8%, rgba(28, 22, 19, .7) 92%, transparent); }
+}
+:root[data-theme="dark"] .photo.photo-about { background-image: linear-gradient(180deg, rgba(28, 22, 19, .82) 0%, rgba(28, 22, 19, .78) 55%, rgba(28, 22, 19, .45) 100%), var(--photo); }
+:root[data-theme="dark"] .photo-about .about-in { background: linear-gradient(90deg, transparent, rgba(28, 22, 19, .7) 8%, rgba(28, 22, 19, .7) 92%, transparent); }
+@media (max-width: 700px) {
+  .photo-about .about-in { padding-bottom: 180px; background: none; }
+  .photo.photo-about { background-image: linear-gradient(180deg, rgba(255, 250, 243, .84) 0%, rgba(255, 250, 243, .78) 70%, rgba(255, 250, 243, .25) 100%), var(--photo-m); }
+}
