@@ -41,7 +41,7 @@ CONFIG = {
     "photo": "assets/petya.jpg",  # път до нейна снимка, напр. "assets/petya.jpg"
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
-    "site_url": "",          # напр. "https://example.bg" (за SEO/sitemap)
+    "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
 }
 
 SITE_FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
@@ -1264,6 +1264,12 @@ class Site:
                 f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
                 f.write("".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in urls))
                 f.write("</urlset>\n")
+            if not self.preview:
+                # GitHub Pages: собствен домейн
+                with open(os.path.join(self.out, "CNAME"), "w", encoding="utf-8") as f:
+                    f.write(base.split("://", 1)[-1] + "\n")
+                with open(os.path.join(self.out, "robots.txt"), "w", encoding="utf-8") as f:
+                    f.write(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
 
 def main():
