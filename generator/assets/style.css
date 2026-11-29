@@ -919,13 +919,13 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
   .photo-head > .wrap { padding-block: 36px 32px; }
 }
 
-[data-photo="nuzhdi-home"] { --photo: url(bg/nuzhdi-home-w.jpg); --photo-m: url(bg/nuzhdi-home-m.jpg); }
-[data-photo="test"] { --photo: url(bg/test-w.jpg); --photo-m: url(bg/test-m.jpg); }
-[data-photo="pishi"] { --photo: url(bg/pishi-w.jpg); --photo-m: url(bg/pishi-m.jpg); }
-[data-photo="masla"] { --photo: url(bg/masla-w.jpg); --photo-m: url(bg/masla-m.jpg); }
-[data-photo="nuzhdi"] { --photo: url(bg/nuzhdi-w.jpg); --photo-m: url(bg/nuzhdi-m.jpg); }
-[data-photo="nauchi"] { --photo: url(bg/nauchi-w.jpg); --photo-m: url(bg/nauchi-m.jpg); }
-[data-photo="zapochni"] { --photo: url(bg/zapochni-w.jpg); --photo-m: url(bg/zapochni-m.jpg); }
+[data-photo="nuzhdi-home"] { --photo: url(bg/nuzhdi-home.jpg); --photo-m: url(bg/nuzhdi-home.jpg); }
+[data-photo="test"] { --photo: url(bg/test.jpg); --photo-m: url(bg/test.jpg); }
+[data-photo="pishi"] { --photo: url(bg/pishi.jpg); --photo-m: url(bg/pishi.jpg); }
+[data-photo="masla"] { --photo: url(bg/masla.jpg); --photo-m: url(bg/masla.jpg); }
+[data-photo="nuzhdi"] { --photo: url(bg/nuzhdi.jpg); --photo-m: url(bg/nuzhdi.jpg); }
+[data-photo="nauchi"] { --photo: url(bg/nauchi.jpg); --photo-m: url(bg/nauchi.jpg); }
+[data-photo="zapochni"] { --photo: url(bg/zapochni.jpg); --photo-m: url(bg/zapochni.jpg); }
 .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-color: var(--paper);
   background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo); background-size: cover; background-position: center; }
 @media (max-width: 700px) { .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); } }
