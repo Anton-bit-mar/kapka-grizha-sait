@@ -260,6 +260,7 @@
       115: ['deca vecher', 'cvetni', 'rolon'], 119: ['deca energia', 'svezhi', 'rolon'], 74: ['dom', 'darvesni citrus', 'difuzer'],
       101: ['dom', 'darvesni', 'rolon']
     };
+    var ICO = { vecher: 'lavender', dom: 'lemon', energia: 'mint', koja: 'blossom', deca: 'orange', cvetni: 'blossom', citrus: 'lemon', darvesni: 'eucalyptus', svezhi: 'mint', difuzer: 'drop', rolon: 'lavender', dvete: 'orange', nov: 'mint', opit: 'eucalyptus' };
     var ans = {}, step = 0;
     function has(list, v) { return (' ' + list + ' ').indexOf(' ' + v + ' ') !== -1; }
     function card(id) {
@@ -282,15 +283,17 @@
         '<div class="actions">' + buy + '<a class="btn ghost" href="' + data.viber + '">Обсъди с мен във Viber</a>' +
         '<button type="button" class="btn ghost" id="quiz-again">Отначало</button></div></div>';
       document.getElementById('quiz-again').onclick = function () { ans = {}; step = 0; render(); };
+      quiz.classList.remove('qin'); void quiz.offsetWidth; quiz.classList.add('qin');
     }
     function render() {
       if (step >= Q.length) return result();
       var q = Q[step];
-      quiz.innerHTML = '<p class="quiz-step">Въпрос ' + (step + 1) + ' от ' + Q.length + '</p>' +
-        '<div class="quiz-bar"><span style="width:' + (step / Q.length * 100) + '%"></span></div>' +
-        '<h3 class="h3">' + q.t + '</h3><div class="quiz-opts">' +
-        q.a.map(function (a) { return '<button type="button" class="quiz-opt" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join('') +
+      var dots = Q.map(function (x, i) { return '<span class="' + (i < step ? 'done' : i === step ? 'now' : '') + '">' + (i < step ? '✓' : i + 1) + '</span>'; }).join('<i></i>');
+      quiz.innerHTML = '<div class="quiz-top"><div class="quiz-dots">' + dots + '</div><p class="quiz-step">Въпрос ' + (step + 1) + ' от ' + Q.length + '</p></div>' +
+        '<h3 class="quiz-q">' + q.t + '</h3><div class="quiz-opts">' +
+        q.a.map(function (a, i) { return '<button type="button" class="quiz-opt qo' + (i % 5) + '" data-v="' + a[0] + '"><span class="qi"><img src="assets/ill/' + (ICO[a[0]] || 'drop') + '.svg" alt=""></span><span class="qt">' + a[1] + '</span><span class="qa" aria-hidden="true">→</span></button>'; }).join('') +
         '</div>' + (step ? '<button type="button" class="quiz-back">← Назад</button>' : '');
+      quiz.classList.remove('qin'); void quiz.offsetWidth; quiz.classList.add('qin');
       Array.prototype.forEach.call(quiz.querySelectorAll('.quiz-opt'), function (b) {
         b.onclick = function () { ans[q.k] = b.getAttribute('data-v'); step++; render(); };
       });

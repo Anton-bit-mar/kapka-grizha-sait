@@ -899,3 +899,207 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 @media (max-width: 520px) { .logo b { font-size: 1.02rem; } }
 @media (max-width: 440px) { .logo { gap: 8px; min-width: 0; } .logo b { font-size: 0.95rem; letter-spacing: 0; } .logo-mark { width: 32px; height: 32px; } }
 @media (max-width: 380px) { .logo b { font-size: 0.84rem; } .top-in { gap: 6px; } }
+
+/* Фонови снимки на секции: светъл полупрозрачен слой отгоре, за да се чете текстът */
+:root { --photo-ov: rgba(255, 250, 243, .86); --photo-ov2: rgba(255, 250, 243, .72); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --photo-ov: rgba(28, 22, 19, .86); --photo-ov2: rgba(28, 22, 19, .74); } }
+:root[data-theme="dark"] { --photo-ov: rgba(28, 22, 19, .86); --photo-ov2: rgba(28, 22, 19, .74); }
+.photo { position: relative; background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo);
+  background-size: cover; background-position: center; }
+.photo.band::before { display: none; }
+.photo.band { border-top: 0; }
+.photo-head { margin-bottom: 8px; }
+.photo-head > .wrap { padding-block: 56px 48px; }
+.photo-head .lead { max-width: 62ch; }
+.foot-cta.photo-dark { background-image: linear-gradient(90deg, rgba(40, 30, 26, .9) 0%, rgba(40, 30, 26, .82) 55%, rgba(40, 30, 26, .66) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (max-width: 700px) {
+  .photo { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); }
+  .foot-cta.photo-dark { background-image: linear-gradient(180deg, rgba(40, 30, 26, .86), rgba(40, 30, 26, .86)), var(--photo-m); }
+  .photo-head > .wrap { padding-block: 36px 32px; }
+}
+
+[data-photo="nuzhdi-home"] { --photo: url(bg/nuzhdi-home.jpg); --photo-m: url(bg/nuzhdi-home.jpg); }
+[data-photo="test"] { --photo: url(bg/test.jpg); --photo-m: url(bg/test.jpg); }
+[data-photo="pishi"] { --photo: url(bg/pishi.jpg); --photo-m: url(bg/pishi.jpg); }
+[data-photo="masla"] { --photo: url(bg/masla.jpg); --photo-m: url(bg/masla.jpg); }
+[data-photo="nuzhdi"] { --photo: url(bg/nuzhdi.jpg); --photo-m: url(bg/nuzhdi.jpg); }
+[data-photo="nauchi"] { --photo: url(bg/nauchi.jpg); --photo-m: url(bg/nauchi.jpg); }
+[data-photo="zapochni"] { --photo: url(bg/zapochni.jpg); --photo-m: url(bg/zapochni.jpg); }
+.photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (max-width: 700px) { .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); } }
+[data-photo="hero"] { --photo: url(bg/hero.jpg); --photo-m: url(bg/hero.jpg); }
+.hero.hero-photo { background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(255,250,243,.35) 100%), var(--photo);
+  background-size: cover; background-position: center 60%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); } }
+:root[data-theme="dark"] .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); }
+@media (max-width: 860px) { .hero.hero-photo { background-image: linear-gradient(180deg, rgba(255,250,243,.45) 0%, var(--photo-ov2) 45%, var(--photo-ov) 60%), var(--photo-m); background-position: center top; } }
+
+/* Лента „Пишете ми“: винаги светъл текст върху тъмна снимка (и в тъмна тема) */
+.foot-cta.photo-dark { background-image: linear-gradient(90deg, rgba(34, 26, 22, .93) 0%, rgba(34, 26, 22, .88) 55%, rgba(34, 26, 22, .78) 100%), var(--photo); }
+.foot-cta.photo-dark .fc-t { color: #fffaf3; text-shadow: 0 1px 4px rgba(0, 0, 0, .55); }
+.foot-cta.photo-dark .script { color: #f2b48f; }
+.foot-cta.photo-dark .big-soc .soc { color: #fffaf3; background: rgba(255, 250, 243, .08); border-color: rgba(255, 250, 243, .35); }
+.foot-cta.photo-dark .big-soc .soc b { color: #fffaf3; }
+.foot-cta.photo-dark .big-soc .soc small { color: rgba(255, 250, 243, .8); }
+@media (max-width: 700px) {
+  .foot-cta.photo-dark { background-image: linear-gradient(180deg, rgba(34, 26, 22, .9), rgba(34, 26, 22, .9)), var(--photo-m); }
+}
+
+/* „За мен“: портрет пред снимка с камъни, свещи и папрат */
+.about-hero { padding-block: 48px 24px; }
+.about-hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.about-stage { position: relative; aspect-ratio: 4 / 3; border-radius: 28px; background: #e9e6e2 url(bg/zamen.jpg) center / cover no-repeat; box-shadow: 0 30px 60px -40px rgba(60, 40, 30, .55); }
+.about-portrait.portrait { position: absolute; left: 9%; top: -7%; width: 50%; height: 114%; aspect-ratio: auto; max-width: none; margin: 0; border: 6px solid #fffaf3; box-shadow: 0 26px 50px -24px rgba(50, 35, 28, .55); background: var(--sand); }
+.about-badge { position: absolute; left: 44%; bottom: -22px; margin: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 16px; background: #fffaf3; color: #3a2c26; font-size: .82rem; line-height: 1.25; box-shadow: 0 14px 30px -16px rgba(50, 35, 28, .5); }
+.about-badge svg { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: var(--terra-2, #e6a27f); color: #fff; flex: none; }
+.about-txt .eyebrow { margin-bottom: 6px; }
+.about-name { margin: 0; line-height: 1; font-size: clamp(3rem, 6vw, 4.6rem); }
+.about-hi { display: block; font-family: var(--font-script); font-style: italic; font-weight: 500; font-size: 1.15rem; color: var(--terra, #c8653f); margin-bottom: 8px; letter-spacing: 0; }
+.about-role { margin: 14px 0 10px; font-size: 1.15rem; color: var(--muted); }
+.about-body { padding-top: 24px; }
+@media (max-width: 860px) {
+  .about-hero { padding-top: 32px; }
+  .about-hero-in { grid-template-columns: 1fr; gap: 44px; }
+  .about-stage { max-width: 520px; width: 100%; margin: 24px auto 0; }
+}
+.about-body { padding-top: 56px; }
+.about-badge span { white-space: nowrap; }
+@media (max-width: 520px) {
+  .about-badge { left: auto; right: 12px; bottom: -18px; font-size: .76rem; padding: 8px 12px 8px 9px; }
+  .about-badge svg { width: 24px; height: 24px; padding: 5px; }
+  .about-portrait.portrait { left: 7%; width: 52%; border-width: 4px; }
+}
+
+/* Заглавни снимки на страниците: снимката по-видима вдясно, текстът отляво на светла подложка */
+.photo.photo-head { background-image: linear-gradient(90deg, rgba(255, 250, 243, .93) 0%, rgba(255, 250, 243, .82) 38%, rgba(255, 250, 243, .38) 70%, rgba(255, 250, 243, .08) 100%), var(--photo); }
+.photo-head h1, .photo-head .lead, .photo-head .eyebrow { text-shadow: 0 0 18px rgba(255, 250, 243, .9); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(90deg, rgba(28, 22, 19, .92) 0%, rgba(28, 22, 19, .8) 38%, rgba(28, 22, 19, .4) 70%, rgba(28, 22, 19, .12) 100%), var(--photo); }
+  :root:not([data-theme="light"]) .photo-head h1, :root:not([data-theme="light"]) .photo-head .lead, :root:not([data-theme="light"]) .photo-head .eyebrow { text-shadow: 0 0 18px rgba(28, 22, 19, .9); }
+}
+:root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(90deg, rgba(28, 22, 19, .92) 0%, rgba(28, 22, 19, .8) 38%, rgba(28, 22, 19, .4) 70%, rgba(28, 22, 19, .12) 100%), var(--photo); }
+:root[data-theme="dark"] .photo-head h1, :root[data-theme="dark"] .photo-head .lead, :root[data-theme="dark"] .photo-head .eyebrow { text-shadow: 0 0 18px rgba(28, 22, 19, .9); }
+@media (max-width: 700px) {
+  .photo.photo-head { background-image: linear-gradient(180deg, rgba(255, 250, 243, .7), rgba(255, 250, 243, .8)), var(--photo-m); }
+  :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .68), rgba(28, 22, 19, .8)), var(--photo-m); }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .68), rgba(28, 22, 19, .8)), var(--photo-m); }
+}
+/* Телефон: още по-видима снимка в заглавията */
+@media (max-width: 700px) {
+  .photo.photo-head { background-image: linear-gradient(180deg, rgba(255, 250, 243, .42), rgba(255, 250, 243, .6)), var(--photo-m); }
+  :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .45), rgba(28, 22, 19, .62)), var(--photo-m); }
+  .photo-head h1, .photo-head .lead, .photo-head .eyebrow { text-shadow: 0 0 10px rgba(255, 250, 243, 1), 0 0 22px rgba(255, 250, 243, .9); }
+  :root[data-theme="dark"] .photo-head h1, :root[data-theme="dark"] .photo-head .lead, :root[data-theme="dark"] .photo-head .eyebrow { text-shadow: 0 0 10px rgba(28, 22, 19, 1), 0 0 22px rgba(28, 22, 19, .9); }
+  .photo-head .lead { font-weight: 500; }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(28, 22, 19, .45), rgba(28, 22, 19, .62)), var(--photo-m); }
+  :root:not([data-theme="light"]) .photo-head h1, :root:not([data-theme="light"]) .photo-head .lead, :root:not([data-theme="light"]) .photo-head .eyebrow { text-shadow: 0 0 10px rgba(28, 22, 19, 1), 0 0 22px rgba(28, 22, 19, .9); }
+}
+@media (max-width: 700px) { .photo-head .lead { color: var(--ink); } }
+
+/* Заглавия на страниците (вариант Б): бял центриран текст върху затъмнена снимка — еднакво в светла и тъмна тема */
+.photo.photo-head, :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .28) 0%, rgba(25, 18, 15, .55) 45%, rgba(25, 18, 15, .82) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .28) 0%, rgba(25, 18, 15, .55) 45%, rgba(25, 18, 15, .82) 100%), var(--photo); } }
+.photo-head > .wrap { padding-block: 96px 48px; text-align: center; max-width: 780px; }
+.photo.photo-head h1, .photo.photo-head .lead, .photo.photo-head .eyebrow { text-shadow: 0 1px 12px rgba(0, 0, 0, .35) !important; }
+.photo.photo-head h1 { color: #fffaf3 !important; font-size: clamp(2.4rem, 7vw, 3.6rem); }
+.photo.photo-head .eyebrow { color: #f2b48f !important; }
+.photo.photo-head .lead { color: rgba(255, 250, 243, .93) !important; margin-inline: auto; font-weight: 400; }
+.photo.photo-head .lead a { color: #fffaf3; }
+.photo-head .actions { justify-content: center; }
+.photo-head .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px auto 16px; max-width: 560px; }
+.photo-head .tiles a { display: grid; gap: 2px; justify-items: center; padding: 14px 10px; border-radius: 16px; text-decoration: none; color: #fffaf3; background: rgba(255, 250, 243, .14); border: 1px solid rgba(255, 250, 243, .38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s; }
+.photo-head .tiles a:hover { background: rgba(255, 250, 243, .26); }
+.photo-head .tiles b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #e9895f; color: #fff; font-size: .8rem; margin-bottom: 6px; }
+.photo-head .tiles span { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.photo-head .tiles small { color: rgba(255, 250, 243, .78); font-size: .75rem; }
+@media (max-width: 700px) {
+  .photo.photo-head, :root[data-theme="dark"] .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .25) 0%, rgba(25, 18, 15, .55) 40%, rgba(25, 18, 15, .84) 100%), var(--photo-m); }
+  .photo-head > .wrap { padding-block: 140px 30px; }
+  .photo-head .lead { color: rgba(255, 250, 243, .93) !important; font-weight: 400; }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo.photo-head { background-image: linear-gradient(180deg, rgba(25, 18, 15, .25) 0%, rgba(25, 18, 15, .55) 40%, rgba(25, 18, 15, .84) 100%), var(--photo-m); } }
+
+/* Тест „Кое масло е за вас?“ — нов вид */
+.quiz-sec { background: linear-gradient(135deg, #efe8f6 0%, #fbeee4 60%, #fdf6ea 100%); position: relative; overflow: hidden; }
+.quiz-sec .wrap { position: relative; }
+.quiz-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+.quiz-intro { position: relative; color: #3a2c26; }
+.quiz-intro h2 { color: #2e221d; margin: 4px 0 10px; }
+.quiz-intro .script { color: #c8653f; }
+.quiz-intro > p { color: #5b4a42; }
+.quiz-perks { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-perks li { background: rgba(255, 255, 255, .75); border: 1px solid rgba(120, 90, 70, .15); border-radius: 999px; padding: 6px 14px; font-size: .85rem; color: #4a3a33; }
+.quiz-perks li::before { content: "✓ "; color: #c8653f; font-weight: 700; }
+.quiz-me { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: .9rem; color: #5b4a42; }
+.quiz-me img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 3px solid #fff; box-shadow: 0 6px 16px -8px rgba(60, 40, 30, .5); flex: none; }
+.quiz-me a { color: #c8653f; font-weight: 600; }
+.quiz-deco { position: absolute; right: -10px; top: -30px; width: 90px; opacity: .55; transform: rotate(12deg); pointer-events: none; }
+.quiz-sec .quiz { background: #fffdf9; color: #2e221d; border-radius: 26px; padding: 28px; box-shadow: 0 30px 60px -36px rgba(90, 60, 40, .55); border: 1px solid rgba(120, 90, 70, .1); min-height: 340px; gap: 18px; }
+.quiz.qin { animation: qin .35s ease both; }
+@keyframes qin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .quiz.qin { animation: none; } }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.quiz-dots { display: flex; align-items: center; }
+.quiz-dots span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .82rem; font-weight: 600; background: #f1ebe4; color: #8a7a70; }
+.quiz-dots span.now { background: #e9895f; color: #fff; box-shadow: 0 0 0 4px rgba(233, 137, 95, .2); }
+.quiz-dots span.done { background: #a9bf8e; color: #fff; }
+.quiz-dots i { width: 18px; height: 2px; background: #eadfd5; }
+.quiz-sec .quiz-step { color: #8a7a70; margin: 0; }
+.quiz-q { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; margin: 0; color: #2e221d; }
+.quiz-sec .quiz-opts { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.quiz-sec .quiz-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: 1.5px solid transparent; color: #2e221d; font-weight: 500; line-height: 1.25; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.quiz-sec .quiz-opt:hover, .quiz-sec .quiz-opt:focus-visible { transform: translateY(-2px); border-color: #e9895f; box-shadow: 0 12px 24px -16px rgba(120, 70, 40, .6); outline: none; }
+.quiz-sec .qo0 { background: #f3ecf9; } .quiz-sec .qo1 { background: #fdf3d9; } .quiz-sec .qo2 { background: #e8f2e2; } .quiz-sec .qo3 { background: #fde8e0; } .quiz-sec .qo4 { background: #e6f0f6; }
+.quiz-sec .qi { width: 44px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 4px 10px -6px rgba(60, 40, 30, .4); }
+.quiz-sec .qi img { width: 30px; height: 30px; object-fit: contain; }
+.quiz-sec .quiz-back { color: #8a7a70; }
+.quiz-sec .quiz-res .h3 { color: #2e221d; }
+.quiz-sec .quiz-tip { color: #5b4a42; }
+.quiz-sec .quiz-res .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .quiz-sec { background: linear-gradient(135deg, #2e2738 0%, #33261f 100%); } :root:not([data-theme="light"]) .quiz-intro h2 { color: #fffaf3; } :root:not([data-theme="light"]) .quiz-intro > p, :root:not([data-theme="light"]) .quiz-me { color: #e6dbd2; } :root:not([data-theme="light"]) .quiz-intro .script, :root:not([data-theme="light"]) .quiz-me a { color: #f2b48f; } }
+:root[data-theme="dark"] .quiz-sec { background: linear-gradient(135deg, #2e2738 0%, #33261f 100%); }
+:root[data-theme="dark"] .quiz-intro h2 { color: #fffaf3; }
+:root[data-theme="dark"] .quiz-intro > p, :root[data-theme="dark"] .quiz-me { color: #e6dbd2; }
+:root[data-theme="dark"] .quiz-intro .script, :root[data-theme="dark"] .quiz-me a { color: #f2b48f; }
+@media (max-width: 860px) {
+  .quiz-layout { grid-template-columns: 1fr; gap: 22px; }
+  .quiz-sec .quiz { padding: 20px 16px; border-radius: 22px; }
+  .quiz-q { font-size: 1.35rem; }
+  .quiz-sec .quiz-opts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-sec .quiz-opt { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; font-size: .92rem; }
+  .quiz-deco { width: 64px; top: -10px; right: 0; }
+}
+.quiz-deco { right: auto; left: -70px; top: auto; bottom: -60px; width: 110px; opacity: .4; transform: rotate(-14deg); }
+.quiz-intro h2, .quiz-intro > p, .quiz-perks, .quiz-me { position: relative; z-index: 1; }
+@media (max-width: 860px) { .quiz-deco { display: none; } .quiz-perks li { font-size: .8rem; padding: 5px 11px; } }
+
+/* Ясни, „натискаеми“ бутони */
+.btn.ghost { background: #fffaf3; color: #9a4a2c; border: 2px solid #e09a78; font-weight: 600; box-shadow: 0 6px 14px -10px rgba(120, 60, 30, .55); }
+.btn.ghost:hover { background: #fbe4d6; border-color: #c8653f; color: #7e3a20; transform: translateY(-1px); }
+:root[data-theme="dark"] .btn.ghost { background: #3a2c26; color: #ffd9c4; border-color: #e09a78; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.ghost { background: #3a2c26; color: #ffd9c4; border-color: #e09a78; } }
+.quiz-sec .quiz-opt { background: #fff !important; border: 2px solid #ead8cb; box-shadow: 0 8px 18px -12px rgba(120, 70, 40, .55), 0 2px 0 #ead8cb; cursor: pointer; padding: 12px 14px; }
+.quiz-sec .quiz-opt .qt { flex: 1; }
+.quiz-sec .quiz-opt .qa { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #e9895f; color: #fff; font-weight: 700; transition: transform .15s; }
+.quiz-sec .quiz-opt:hover, .quiz-sec .quiz-opt:focus-visible { background: #fff6f0 !important; border-color: #e9895f; box-shadow: 0 14px 26px -14px rgba(200, 101, 63, .7), 0 2px 0 #e9895f; }
+.quiz-sec .quiz-opt:hover .qa { transform: translateX(3px); }
+.quiz-sec .quiz-opt:active { transform: translateY(1px); box-shadow: 0 4px 10px -8px rgba(120, 70, 40, .6); }
+.quiz-sec .qo0 .qi { background: #efe6f8; } .quiz-sec .qo1 .qi { background: #fcefc9; } .quiz-sec .qo2 .qi { background: #e1efd8; } .quiz-sec .qo3 .qi { background: #fbdcd0; } .quiz-sec .qo4 .qi { background: #dcebf4; }
+.quiz-sec .qi { box-shadow: none; }
+.quiz-sec .quiz-back { font-weight: 600; color: #9a4a2c; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .quiz-sec .quiz-opts { grid-template-columns: 1fr; }
+  .quiz-sec .quiz-opt { flex-direction: row; align-items: center; gap: 12px; }
+}
+/* картите 1-2-3 в заглавието също да изглеждат като бутони */
+.photo-head .tiles a { background: rgba(255, 250, 243, .2); border: 2px solid rgba(255, 250, 243, .7); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6); }
+.photo-head .tiles a::after { content: "→"; font-weight: 700; margin-top: 4px; color: #ffd9c4; }
+.photo-head .tiles a:hover { background: rgba(255, 250, 243, .34); transform: translateY(-2px); }
+@media (min-width: 861px) { .quiz-sec .quiz-opts { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }

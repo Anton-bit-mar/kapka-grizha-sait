@@ -447,7 +447,7 @@ class Site:
 {"" if path == self.home else '<div class="main-deco" aria-hidden="true">' + deco(r, "eucalyptus", "md-euc") + deco(r, "lavender", "md-lav") + deco(r, "lemon", "md-lemon") + '</div>'}
 {body}
 </main>
-<section class="foot-cta"><div class="wrap foot-cta-in">
+<section class="foot-cta photo photo-dark" {self.photo("pishi", r)}><div class="wrap foot-cta-in">
   <div class="fc-me">{self.portrait_html(r, "fc-photo")}<div><p class="script">винаги насреща</p><p class="fc-t">Имате въпрос? Пишете ми, отговарям лично.</p></div></div>
   <div class="actions">{self.viber_btn(r)}{self.socials(r, "big-soc", labels=True)}</div>
 </div></section>
@@ -522,6 +522,10 @@ class Site:
             else:
                 out.append(f'<a class="soc soc-{ic}" href="{esc(u)}"{ext} aria-label="{name}">{ICONS[ic]}</a>')
         return f'<div class="{cls}">{"".join(out)}</div>' if out else ""
+
+    def photo(self, key, r):
+        """Фонова снимка за секция: отделно кадриране за компютър (-w) и телефон (-m)."""
+        return f'data-photo="{key}"'
 
     def portrait_html(self, r, cls):
         photo = CONFIG.get("photo")
@@ -664,7 +668,7 @@ class Site:
         lines_h = self.rail("".join(lines), "rail lines-rail")
 
         body = f"""
-<section class="hero me-hero"><div class="wrap hero-in">
+<section class="hero me-hero hero-photo" {self.photo("hero", r)}><div class="wrap hero-in">
   <div class="hero-txt">
     <p class="script">{esc(self.brand())}</p>
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
@@ -699,17 +703,17 @@ class Site:
   {lines_h}
 </section>
 
-<section class="wrap block">
+<section class="photo" {self.photo("nuzhdi-home", r)}><div class="wrap block">
   <div class="head-row"><div><p class="script">по нужда</p><h2>Какво искате да почувствате?</h2></div><a href="nuzhdi.html">Всички нужди →</a></div>
   {self.need_tiles(r)}
-</section>
+</div></section>
 
 <section class="band"><div class="wrap block">
   <div class="head-row"><div><p class="script">научи</p><h2>Ръководства за етеричните масла</h2></div><a href="nauchi.html">Всички ръководства →</a></div>
   {self.guide_cards(r, GUIDES[:6])}
 </div></section>
 
-<section class="band"><div class="wrap block start">
+<section class="band photo" {self.photo("test", r)}><div class="wrap block start">
   <div class="start-txt">
     <p class="script">започнете оттук</p>
     <h2>Не знаете кое масло да изберете?</h2>
@@ -751,16 +755,23 @@ class Site:
                  for p in self.p if p["id"] in QUIZ_IDS}
         quiz_json = json.dumps({"p": qdata, "viber": self.viber_url() or "kontakti.html"}, ensure_ascii=False)
         body = f"""
-<section class="wrap block">
+<section class="photo photo-head" {self.photo("zapochni", r)}><div class="wrap block">
   <p class="eyebrow">Започнете оттук</p>
   <h1>С какво да започна?</h1>
-  <p class="lead">Три лесни начина да откриете своите масла: кратък тест, моят топ 10 и комплекти по повод. А ако искате първо да прочетете, започнете от <a href="nauchi.html">ръководствата</a>.</p>
-  <div class="actions"><a class="btn ghost" href="#test">Тест</a><a class="btn ghost" href="#top10">Топ 10</a><a class="btn ghost" href="#komplekti">Комплекти</a>{self.viber_btn(r)}</div>
-</section>
+  <p class="lead">Три лесни начина да откриете своите масла. Изберете един:</p>
+  <div class="tiles"><a href="#test"><b>1</b><span>Кратък тест</span><small>2 минути</small></a><a href="#top10"><b>2</b><span>Моят топ 10</span><small>любимите ми</small></a><a href="#komplekti"><b>3</b><span>Комплекти</span><small>по повод</small></a></div>
+  <div class="actions">{self.viber_btn(r)}</div>
+</div></section>
 
-<section class="band" id="test"><div class="wrap block">
-  <p class="script">кратък тест</p>
-  <h2>Кое масло е за вас?</h2>
+<section class="quiz-sec" id="test"><div class="wrap block quiz-layout">
+  <div class="quiz-intro">
+    <p class="script">кратък тест</p>
+    <h2>Кое масло е за вас?</h2>
+    <p>Отговорете на 4 лесни въпроса и ще ви предложа 3 масла, с които да започнете.</p>
+    <ul class="quiz-perks"><li>4 въпроса</li><li>под 1 минута</li><li>3 масла за вас</li></ul>
+    <p class="quiz-me">{f'<img src="{esc(CONFIG["photo"])}" alt="">' if CONFIG.get("photo") else ''}<span>Не сте сигурни? <a href="{esc(self.viber_url() or "kontakti.html")}">Пишете ми</a> и ще изберем заедно.</span></p>
+    <img class="quiz-deco" src="assets/ill/lavender.svg" alt="" aria-hidden="true">
+  </div>
   <div class="quiz" id="quiz" data-quiz='{esc(quiz_json)}'>
     <noscript><p>Тестът има нужда от JavaScript. Пишете ми и ще ви помогна лично.</p></noscript>
   </div>
@@ -965,10 +976,12 @@ class Site:
 
     def build_learn(self):
         body = f"""
-<section class="wrap block">
+<section class="photo photo-head" {self.photo("nauchi", "")}><div class="wrap block">
   <p class="eyebrow">Научи</p>
   <h1>Всичко за етеричните масла</h1>
-  <p class="lead">Кратки ръководства за начинаещи и за тези, които искат да знаят повече: какво са маслата, как се използват, как се разреждат и как да ги ползваме безопасно у дома.</p>
+  <p class="lead">Кратки ръководства: какво са маслата, как се използват, разреждат и ползват безопасно у дома.</p>
+</div></section>
+<section class="wrap block">
   {self.guide_cards("", GUIDES)}
 </section>
 <section class="band"><div class="wrap block">
@@ -1021,10 +1034,12 @@ class Site:
                         f'<span class="az-meta"><span class="fam-tag fam-{info["f"]}">{esc(FAM_NAME[info["f"]])}</span>'
                         f'<small>{esc(p["dtype"] or p["category"])}</small></span></li>')
         body = f"""
-<section class="wrap block">
+<section class="photo photo-head" {self.photo("masla", "")}><div class="wrap block">
   <p class="eyebrow">Енциклопедия</p>
   <h1>Масла от А до Я</h1>
-  <p class="lead">{len(oils)} етерични масла и смеси, подредени по азбучен ред. Изберете ароматна група, за да видите само нея. На страницата на всяко масло ще намерите аромата, произхода, как се използва, с какво се съчетава и на какво да внимавате.</p>
+  <p class="lead">{len(oils)} масла и смеси по азбучен ред. Изберете ароматна група или отворете масло, за да научите повече за него.</p>
+</div></section>
+<section class="wrap block">
   <div class="chips" id="fam-chips">{''.join(chips)}</div>
   <p class="fam-desc" id="fam-desc" aria-live="polite"></p>
   <ul class="az" id="az">{''.join(rows)}</ul>
@@ -1047,10 +1062,12 @@ class Site:
 
     def build_needs(self):
         body = f"""
-<section class="wrap block">
+<section class="photo photo-head" {self.photo("nuzhdi", "")}><div class="wrap block">
   <p class="eyebrow">По нужда</p>
   <h1>Масла по нужда</h1>
-  <p class="lead">Започнете от това, което искате да почувствате или за какво ви трябва маслото. Във всяка група ще намерите масла и смеси с кратко описание на аромата.</p>
+  <p class="lead">Започнете от това, което искате да почувствате. Във всяка група има масла с кратко описание на аромата.</p>
+</div></section>
+<section class="wrap block">
   {self.need_tiles("")}
 </section>"""
         self.page("nuzhdi.html", "Масла по нужда", body, 0, desc="Етерични масла по нужда: спокойна вечер, енергия, свеж дом, кожа, масаж и още.", active="nuzhdi")
@@ -1098,23 +1115,29 @@ class Site:
         self.page("kontakti.html", "Контакт", body, 0, active="kontakti")
 
         body = f"""
-<section class="wrap block narrow">
-  <p class="eyebrow">За мен</p>
-  <h1>{self.ph('name','Име Фамилия')}</h1>
-  <div class="portrait wide">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
-  <p><span class="ph">Тук идва вашата история: как открихте етеричните масла, кои продукти използвате най-често у дома, какво обучение сте преминали и как помагате на клиентите си. 2–4 кратки абзаца са достатъчни.</span></p>
+<section class="about-hero"><div class="wrap about-hero-in">
+  <div class="about-stage">
+    <div class="portrait about-portrait">{f'<img src="{esc(CONFIG["photo"])}" alt="{esc(CONFIG["name"])}">' if CONFIG.get("photo") else '<span class="ph">Ваша снимка</span>'}</div>
+    <p class="about-badge">{ICONS["drop"]}<span>Независим консултант<br>на dōTERRA</span></p>
+  </div>
+  <div class="about-txt">
+    <p class="eyebrow">За мен</p>
+    <h1 class="about-name"><span class="about-hi">Здравейте, аз съм</span>{self.ph('name','Име Фамилия')}</h1>
+    <p class="about-role script">„{esc(CONFIG["tagline"])}“</p>
+    <p class="lead">Помагам на хората да открият етеричните масла спокойно и безопасно, с лично отношение към всеки въпрос.</p>
+    <div class="actions">{self.viber_btn("")}<a class="btn ghost" href="kontakti.html">Други начини за връзка</a></div>
+  </div>
+</div></section>
+<section class="wrap block narrow about-body">
   <h2>Какво мога да направя за вас</h2>
   <ul class="bens">
     <li>Да ви помогна да изберете продукти според вашите нужди и бюджет.</li>
     <li>Да ви разкажа за аромата и употребата на всяко масло.</li>
     <li>Да ви дам идеи и рецепти за безопасна ежедневна употреба.</li>
   </ul>
-  <div class="actions">{self.viber_btn("")}<a class="btn ghost" href="kontakti.html">Други начини за връзка</a></div>
   <h2>Последвайте ме</h2>
   <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>
   {self.socials("", "big-soc", labels=True)}
-  <h2>Моменти от моя ден</h2>
-  <div class="gallery"><span class="ph">снимка 1</span><span class="ph">снимка 2</span><span class="ph">снимка 3</span></div>
 </section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
@@ -1212,6 +1235,10 @@ class Site:
         with open(os.path.join(self.out, "assets", "search-index.js"), "w", encoding="utf-8") as f:
             f.write(js)
         self.idx_v = hashlib.md5(js.encode("utf-8")).hexdigest()[:8]
+        bg = os.path.join(self.out, "assets", "bg")
+        if os.path.isdir(bg):
+            shutil.rmtree(bg)
+        shutil.copytree(os.path.join(assets_src, "bg"), bg)
         ill = os.path.join(self.out, "assets", "ill")
         if os.path.isdir(ill):
             shutil.rmtree(ill)
