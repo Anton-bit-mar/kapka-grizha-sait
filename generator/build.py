@@ -734,10 +734,6 @@ class Site:
 
 
 
-<section class="wrap block">
-  <h2>Какво казват клиентите</h2>
-  {self.testimonials()}
-</section>
 
 {self.guide_block(r)}
 {news_h}
@@ -1127,8 +1123,6 @@ class Site:
   {self.socials("", "big-soc", labels=True)}
   <h2>Моменти от моя ден</h2>
   <div class="gallery"><span class="ph">снимка 1</span><span class="ph">снимка 2</span><span class="ph">снимка 3</span></div>
-  <h2>Какво казват клиентите</h2>
-  {self.testimonials()}
 </section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
