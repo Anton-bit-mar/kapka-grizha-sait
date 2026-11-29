@@ -29,7 +29,7 @@ CONFIG = {
     "viber": "",             # номер за Viber, ако е различен
     "facebook": "https://www.facebook.com/petya.ganozova",
     "instagram": "https://www.instagram.com/pety_sy/",
-    "shop_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=7096192",          # личен линк към онлайн магазина на dōTERRA (с нейния ID)
+    "shop_url": "https://doterra.me/SlIUDs",          # личен линк към онлайн магазина на dōTERRA (с нейния ID)
     "enroll_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=7096192",        # линк за регистрация (членство/консултант) под нея
     "referral_id": "7096192",       # нейният номер в dōTERRA (показва се при регистрацията)
     # По желание: директни линкове към конкретни продукти, по номер (id) от products.json.
@@ -407,13 +407,13 @@ class Site:
                ("masla.html", "Масла от А до Я", "masla"),
                ("nuzhdi.html", "По нужда", "nuzhdi"),
                ("zapochni.html", "Започни оттук", "zapochni"),
+               ("nauchi.html", "Научи", "nauchi"),
                ("za-men.html", "За мен", "za-men"),
                ("kontakti.html", "Контакт", "kontakti")]
         cur = ' aria-current="page"'
         navh = (f'<a href="{r}{self.home}"{cur if active == "home" else ""}>Начало</a>'
                 + self.mega(r, active == "katalog")
-                + "".join(f'<a href="{r}{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in nav[1:])
-                + f'<a href="{r}nauchi.html" class="nav-cta"{cur if active == "nauchi" else ""}>Научи</a>')
+                + "".join(f'<a href="{r}{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in nav[1:]))
         full_title = f"{title} | {brand}" if brand else title
         shop = CONFIG["shop_url"]
         doc = f"""<!doctype html>
@@ -442,7 +442,7 @@ class Site:
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с Петя · независим консултант на dōTERRA</small></span></a>
   <form class="top-search" action="{r}katalog.html" method="get" role="search"><label class="sr" for="top-q">Търсене на масло или продукт</label><input id="top-q" name="q" type="search" placeholder="Търсете масло: лавандула, мента, рол-он…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">{ICONS["search"]}<ul class="suggest" id="suggest" role="listbox" aria-label="Предложения" hidden></ul></form>
-  <a class="top-buy" href="{r}nauchi.html">{ICONS["book"]}<span>Научи</span></a>
+  <a class="top-buy top-order" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener" title="Онлайн магазин на dōTERRA с Петя като консултант">{ICONS["bag"]}<span>Поръчай</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menu-btn">Меню</button>
 </div>
 <div class="nav-row"><div class="wrap"><nav id="nav" class="nav">{navh}</nav></div></div>
@@ -475,7 +475,6 @@ class Site:
   <div class="foot-col"><p class="foot-h">Петя</p>
     <a href="{r}za-men.html">За мен</a>
     <a href="{r}kontakti.html">Контакт</a>
-    {f'<a href="{esc(CONFIG["enroll_url"])}" target="_blank" rel="noopener">Регистрация в dōTERRA с Петя</a>' if CONFIG["enroll_url"] else ''}
     <a href="{r}poveritelnost.html">Поверителност</a>
   </div>
   <div class="legal">
