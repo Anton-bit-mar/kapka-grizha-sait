@@ -853,3 +853,25 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 }
 .safety { background: var(--safety-bg, #fff8e6); border-left-color: var(--safety-line, #e0a43a); }
 .chip[class*="fam-"][aria-pressed="true"] { background: var(--fi); color: var(--fb); }
+/* Независимо от темата: полупрозрачен фон + цвета на основния текст, винаги четимо */
+.safety { background: color-mix(in srgb, #e0a43a 16%, var(--paper)) !important; color: var(--ink) !important; }
+.safety li, .safety h2 { color: var(--ink) !important; }
+/* Карти и блокове: винаги светли (крем/праскова/лавандула/градински зелено) с тъмен текст,
+   за да се открояват и върху тъмния кафяв фон */
+.card, .guide-card, .need, .oil-row, .az li, .use, .oil-card, .fam, .pair, .chip-link, .guide-tip,
+.tbl, .ask-box, .helps div, .post, .bundle, .tile, .facts, .safety, .quote, .line, .promo {
+  --surface: #fffaf3; --paper: #fffaf3; --sand: #fbf1e3; --ink: #3d302a; --muted: #6f5d52; --line: #ecdcc8;
+  --terra: #c9553c; --terra-2: #e07a52; --lav: #8f6fb8; --lav-ink: #5f3f8a; --lav-soft: #f1e9f7;
+  --peach-soft: #fdeee2; --sage-soft: #eef3e4; --sky-soft: #fdf4dc; --olive: #5c7a45;
+  --f-citrus: #fdf0d2; --f-citrus-ink: #8a5a00; --f-floral: #f6e6f1; --f-floral-ink: #8a3d6e;
+  --f-wood: #f1e6da; --f-wood-ink: #6e4b2e; --f-herb: #e7f1df; --f-herb-ink: #3f6a2c;
+  --f-spice: #fbe3d8; --f-spice-ink: #9a3d1d; --f-mint: #e1f2ef; --f-mint-ink: #22675d;
+  --f-resin: #efe6f4; --f-resin-ink: #5d3f7a;
+  color: var(--ink);
+}
+.guide-card { background: var(--surface); box-shadow: 0 10px 24px -18px rgba(0,0,0,.6); }
+.guides .guide-card:nth-child(4n+1) { background: #fdeee2; } .guides .guide-card:nth-child(4n+2) { background: #f1e9f7; }
+.guides .guide-card:nth-child(4n+3) { background: #eef3e4; } .guides .guide-card:nth-child(4n+4) { background: #fdf4dc; }
+.guide-card .gc-ic { background: #fff; }
+.oil-row, .az li, .use, .pair, .card { background: #fffaf3; }
+.safety { background: #fff3d6 !important; color: #3d302a !important; } .safety li, .safety h2 { color: #3d302a !important; }
