@@ -929,3 +929,10 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-color: var(--paper);
   background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo); background-size: cover; background-position: center; }
 @media (max-width: 700px) { .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); } }
+[data-photo="hero"] { --photo: url(bg/hero.jpg); --photo-m: url(bg/hero.jpg); }
+.hero.hero-photo { background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(255,250,243,.35) 100%), var(--photo);
+  background-size: cover; background-position: center 60%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); } }
+:root[data-theme="dark"] .hero.hero-photo { background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 40%, var(--photo-ov2) 62%, rgba(28,22,19,.4) 100%), var(--photo); }
+@media (max-width: 860px) { .hero.hero-photo { background-image: linear-gradient(180deg, rgba(255,250,243,.45) 0%, var(--photo-ov2) 45%, var(--photo-ov) 60%), var(--photo-m); background-position: center top; } }

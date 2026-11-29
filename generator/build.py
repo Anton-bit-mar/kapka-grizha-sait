@@ -668,7 +668,7 @@ class Site:
         lines_h = self.rail("".join(lines), "rail lines-rail")
 
         body = f"""
-<section class="hero me-hero"><div class="wrap hero-in">
+<section class="hero me-hero hero-photo" {self.photo("hero", r)}><div class="wrap hero-in">
   <div class="hero-txt">
     <p class="script">{esc(self.brand())}</p>
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
