@@ -1123,8 +1123,6 @@ class Site:
   <h2>Последвайте ме</h2>
   <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>
   {self.socials("", "big-soc", labels=True)}
-  <h2>Моменти от моя ден</h2>
-  <div class="gallery"><span class="ph">снимка 1</span><span class="ph">снимка 2</span><span class="ph">снимка 3</span></div>
 </section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
