@@ -275,8 +275,7 @@
         if (ans.u === 'dvete' || has(t[2], ans.u)) s += 1;
         return [id, s];
       }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
-      var buy = data.ext ? '<a class="btn" href="' + data.buy + '" target="_blank" rel="noopener">Поръчай с моя линк</a>'
-                         : '<a class="btn" href="' + data.buy + '">Поръчай с моя линк</a>';
+      var buy = '<a class="btn" href="nauchi/nachini-na-upotreba.html">Как да ги използвам</a>';
       var extra = ans.e === 'nov' ? '<p class="quiz-tip">Тепърва започвате? Добро начало е и <a href="produkti/' + data.p[1].s + '.html">' + data.p[1].n + '</a> и <a href="produkti/' + data.p[121].s + '.html">' + data.p[121].n + '</a>.</p>' : '';
       quiz.innerHTML = '<div class="quiz-res"><p class="script">вашите масла</p><h3 class="h3">Предлагам ви да започнете с тези 3</h3>' +
         '<div class="grid">' + sc.map(function (x) { return card(x[0]); }).join('') + '</div>' + extra +
