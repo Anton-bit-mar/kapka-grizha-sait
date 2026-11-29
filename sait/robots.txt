@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kapka-grizha.com/sitemap.xml
