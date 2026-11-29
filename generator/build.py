@@ -390,6 +390,8 @@ class Site:
         items = []
         vu = self.viber_url()
         items.append(f'<a href="{vu or r + "kontakti.html"}"><b>Viber</b><span>{esc(CONFIG.get("viber") or CONFIG.get("phone")) or "номерът предстои"}</span></a>')
+        if CONFIG["shop_url"]:
+            items.append(f'<a class="fab-buy" href="{r}kak-da-poracham.html"><b>Поръчай онлайн</b><span>официалният магазин на dōTERRA</span></a>')
         if CONFIG["phone"]:
             items.append(f'<a href="tel:{esc(re.sub(r"[^0-9+]", "", CONFIG["phone"]))}"><b>Обади се</b><span>{esc(CONFIG["phone"])}</span></a>')
         if CONFIG["instagram"]:
@@ -407,13 +409,13 @@ class Site:
                ("masla.html", "Масла от А до Я", "masla"),
                ("nuzhdi.html", "По нужда", "nuzhdi"),
                ("zapochni.html", "Започни оттук", "zapochni"),
+               ("nauchi.html", "Научи", "nauchi"),
                ("za-men.html", "За мен", "za-men"),
                ("kontakti.html", "Контакт", "kontakti")]
         cur = ' aria-current="page"'
         navh = (f'<a href="{r}{self.home}"{cur if active == "home" else ""}>Начало</a>'
                 + self.mega(r, active == "katalog")
-                + "".join(f'<a href="{r}{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in nav[1:])
-                + f'<a href="{r}nauchi.html" class="nav-cta"{cur if active == "nauchi" else ""}>Научи</a>')
+                + "".join(f'<a href="{r}{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in nav[1:]))
         full_title = f"{title} | {brand}" if brand else title
         shop = CONFIG["shop_url"]
         doc = f"""<!doctype html>
@@ -442,7 +444,7 @@ class Site:
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с Петя · независим консултант на dōTERRA</small></span></a>
   <form class="top-search" action="{r}katalog.html" method="get" role="search"><label class="sr" for="top-q">Търсене на масло или продукт</label><input id="top-q" name="q" type="search" placeholder="Търсете масло: лавандула, мента, рол-он…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">{ICONS["search"]}<ul class="suggest" id="suggest" role="listbox" aria-label="Предложения" hidden></ul></form>
-  <a class="top-buy" href="{r}nauchi.html">{ICONS["book"]}<span>Научи</span></a>
+  <a class="top-buy top-order" href="{r}kak-da-poracham.html"{' aria-current="page"' if active == "poracham" else ""}>{ICONS["bag"]}<span>Поръчай</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menu-btn">Меню</button>
 </div>
 <div class="nav-row"><div class="wrap"><nav id="nav" class="nav">{navh}</nav></div></div>
@@ -475,7 +477,7 @@ class Site:
   <div class="foot-col"><p class="foot-h">Петя</p>
     <a href="{r}za-men.html">За мен</a>
     <a href="{r}kontakti.html">Контакт</a>
-    {f'<a href="{esc(CONFIG["enroll_url"])}" target="_blank" rel="noopener">Регистрация в dōTERRA с Петя</a>' if CONFIG["enroll_url"] else ''}
+    <a href="{r}kak-da-poracham.html">Как да поръчам масла</a>
     <a href="{r}poveritelnost.html">Поверителност</a>
   </div>
   <div class="legal">
@@ -905,6 +907,39 @@ class Site:
     <div class="safety"><h2 class="h3">{ICONS["star"]}Безопасност</h2><ul>{"".join(f"<li>{esc(x)}</li>" for x in safety)}</ul></div>
   </section>"""
 
+    def order_box(self, p, r):
+        if not CONFIG["shop_url"]:
+            return ""
+        return (f'<div class="order-box"><span><b>Искате да опитате {esc(p["dname"])}?</b>'
+                f'<small>Поръчва се онлайн от официалния магазин на dōTERRA. <a href="{r}kak-da-poracham.html">Как става?</a></small></span>'
+                f'<a class="btn" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener">Поръчай онлайн</a></div>')
+
+    def build_order(self):
+        shop = esc(CONFIG["shop_url"])
+        rid = esc(CONFIG["referral_id"])
+        steps = [
+            ("Отворете магазина", "Натиснете бутона „Към магазина на dōTERRA“. Отваря се официалният сайт на dōTERRA за България."),
+            ("Изберете масла", "Добавете в количката маслата и продуктите, които искате. Ако не сте сигурни какво да изберете, пишете ми преди това."),
+            ("Регистрирайте се и платете", f"Попълнете данните си и адрес за доставка. Аз съм посочена като ваш консултант автоматично. Ако сайтът ви попита за номер на консултант, напишете {rid}."),
+        ]
+        st = "".join(f'<li><b>{i}</b><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(steps, 1))
+        body = f"""
+<section class="photo photo-head" {self.photo("test", "")}><div class="wrap block">
+  <p class="eyebrow">Поръчка</p>
+  <h1>Как да поръчам масла</h1>
+  <p class="lead">Маслата се поръчват онлайн, директно от официалния магазин на dōTERRA. Отнема няколко минути.</p>
+  <div class="actions"><a class="btn" href="{shop}" target="_blank" rel="noopener">Към магазина на dōTERRA</a></div>
+</div></section>
+<section class="wrap block narrow order-page">
+  <h2>Три стъпки</h2>
+  <ol class="order-steps">{st}</ol>
+  <div class="actions"><a class="btn" href="{shop}" target="_blank" rel="noopener">Към магазина на dōTERRA</a>{self.viber_btn("", "btn ghost viber", "Помогни ми с поръчката")}</div>
+  <div class="ask-box">{self.portrait_html("", "ask-photo")}<span><b>Не знаете с какво да започнете?</b><small>Пишете ми и ще изберем заедно. Можете и да <a href="zapochni.html#test">направите краткия тест</a>.</small></span></div>
+  <p class="note">Поръчката, плащането и доставката се правят в сайта на dōTERRA. Този сайт не продава продукти и не пази ваши данни.</p>
+</section>"""
+        self.page("kak-da-poracham.html", "Как да поръчам масла", body, 0,
+                  desc="Как да поръчате масла dōTERRA онлайн с Петя като ваш консултант: три лесни стъпки.", active="poracham")
+
     def build_products(self):
         gof = {c: g for g in GROUPS for c in g[3]}
         for p in self.p:
@@ -940,6 +975,7 @@ class Site:
       {f'<h2 class="h3">{ben_title}</h2><ul class="bens">{bens}</ul>' if bens else ''}
       {f'<p class="touch-link">Има и рол-он версия: <a href="{r}produkti/{p["touch"]["slug"]}.html">{esc(p["touch"]["dname"])} Touch</a></p>' if p["touch"] else ''}
       <dl class="facts">{facts_h}</dl>
+      {self.order_box(p, r)}
       <div class="ask-box">{self.portrait_html(r, "ask-photo")}<span><b>Имате въпрос за това масло?</b><small>Пишете на {esc(CONFIG["name"])}, отговаря лично.</small></span><a class="btn ghost" href="{r}kontakti.html#pitane">Попитайте</a></div>
     </div>
   </div>
@@ -1114,7 +1150,7 @@ class Site:
   <p>Пишете ми, ако имате въпрос за някое масло, как се използва или с какво да започнете. Отговарям лично.</p>
   <div class="actions">{self.viber_btn("")}</div>
   <ul class="contact">{''.join(links)}</ul>
-  {f'<p class="note">Ако решите да се регистрирате в dōTERRA, можете да го направите <a href="{esc(CONFIG["enroll_url"])}" target="_blank" rel="noopener">с моя линк</a> (номер {esc(CONFIG["referral_id"])}).</p>' if CONFIG["enroll_url"] else ''}
+  {f'<p class="note">Искате да поръчате масла? Вижте <a href="kak-da-poracham.html">как става</a> или отворете направо <a href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener">магазина на dōTERRA с моя линк</a> (номер {esc(CONFIG["referral_id"])}).</p>' if CONFIG["shop_url"] else ''}
 </section>"""
         self.page("kontakti.html", "Контакт", body, 0, active="kontakti")
 
@@ -1260,7 +1296,7 @@ class Site:
                 shutil.copy(n["imgsrc"], os.path.join(self.out, n["img"]))
         if CONFIG["site_url"]:
             base = CONFIG["site_url"].rstrip("/")
-            urls = [f"{base}/"] + [f"{base}/{u}" for u in ["katalog.html", "masla.html", "nuzhdi.html", "nauchi.html", "za-men.html", "kontakti.html"]]
+            urls = [f"{base}/"] + [f"{base}/{u}" for u in ["katalog.html", "masla.html", "nuzhdi.html", "nauchi.html", "za-men.html", "kontakti.html", "kak-da-poracham.html"]]
             urls += [f"{base}/novini/{n['slug']}.html" for n in self.news]
             urls += [f"{base}/grupa/{g[0]}.html" for g in GROUPS]
             urls += [f"{base}/nauchi/{g['slug']}.html" for g in GUIDES]
@@ -1288,7 +1324,7 @@ def main():
     s.news = []  # секцията „Новини“ е махната (2026-11-29); load_news остава за бъдеща употреба
     s.build_assets(os.path.join(here, "assets"), src)
     s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories()
-    s.build_products(); s.build_static()
+    s.build_products(); s.build_static(); s.build_order()
     s.build_start()
     s.build_learn(); s.build_az(); s.build_needs()
     for old in ("stani-chlen.html", "raboti-s-men.html", "novini.html", "podarak.html", "assets/narachnik.pdf"):  # махнати страници
