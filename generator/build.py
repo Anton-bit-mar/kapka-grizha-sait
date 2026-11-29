@@ -424,6 +424,10 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc or CONFIG['tagline'])}">
+<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#fbf3e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{SITE_FONTS}">
@@ -1221,8 +1225,11 @@ class Site:
 
     def build_assets(self, assets_src, data_src):
         os.makedirs(os.path.join(self.out, "assets"), exist_ok=True)
-        for f in ("style.css", "site.js"):
+        for f in ("style.css", "site.js", "favicon.svg", "favicon-32.png", "favicon-48.png", "apple-touch-icon.png", "icon-512.png"):
             shutil.copy(os.path.join(assets_src, f), os.path.join(self.out, "assets", f))
+        # favicon.ico в корена — браузърите го търсят там по подразбиране
+        from PIL import Image
+        Image.open(os.path.join(assets_src, "favicon-48.png")).save(os.path.join(self.out, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
         if CONFIG.get("photo", "").startswith("assets/"):
             src = os.path.join(assets_src, CONFIG["photo"][len("assets/"):])
             if os.path.exists(src):
