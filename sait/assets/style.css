@@ -1079,3 +1079,27 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .quiz-deco { right: auto; left: -70px; top: auto; bottom: -60px; width: 110px; opacity: .4; transform: rotate(-14deg); }
 .quiz-intro h2, .quiz-intro > p, .quiz-perks, .quiz-me { position: relative; z-index: 1; }
 @media (max-width: 860px) { .quiz-deco { display: none; } .quiz-perks li { font-size: .8rem; padding: 5px 11px; } }
+
+/* Ясни, „натискаеми“ бутони */
+.btn.ghost { background: #fffaf3; color: #9a4a2c; border: 2px solid #e09a78; font-weight: 600; box-shadow: 0 6px 14px -10px rgba(120, 60, 30, .55); }
+.btn.ghost:hover { background: #fbe4d6; border-color: #c8653f; color: #7e3a20; transform: translateY(-1px); }
+:root[data-theme="dark"] .btn.ghost { background: #3a2c26; color: #ffd9c4; border-color: #e09a78; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.ghost { background: #3a2c26; color: #ffd9c4; border-color: #e09a78; } }
+.quiz-sec .quiz-opt { background: #fff !important; border: 2px solid #ead8cb; box-shadow: 0 8px 18px -12px rgba(120, 70, 40, .55), 0 2px 0 #ead8cb; cursor: pointer; padding: 12px 14px; }
+.quiz-sec .quiz-opt .qt { flex: 1; }
+.quiz-sec .quiz-opt .qa { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #e9895f; color: #fff; font-weight: 700; transition: transform .15s; }
+.quiz-sec .quiz-opt:hover, .quiz-sec .quiz-opt:focus-visible { background: #fff6f0 !important; border-color: #e9895f; box-shadow: 0 14px 26px -14px rgba(200, 101, 63, .7), 0 2px 0 #e9895f; }
+.quiz-sec .quiz-opt:hover .qa { transform: translateX(3px); }
+.quiz-sec .quiz-opt:active { transform: translateY(1px); box-shadow: 0 4px 10px -8px rgba(120, 70, 40, .6); }
+.quiz-sec .qo0 .qi { background: #efe6f8; } .quiz-sec .qo1 .qi { background: #fcefc9; } .quiz-sec .qo2 .qi { background: #e1efd8; } .quiz-sec .qo3 .qi { background: #fbdcd0; } .quiz-sec .qo4 .qi { background: #dcebf4; }
+.quiz-sec .qi { box-shadow: none; }
+.quiz-sec .quiz-back { font-weight: 600; color: #9a4a2c; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .quiz-sec .quiz-opts { grid-template-columns: 1fr; }
+  .quiz-sec .quiz-opt { flex-direction: row; align-items: center; gap: 12px; }
+}
+/* картите 1-2-3 в заглавието също да изглеждат като бутони */
+.photo-head .tiles a { background: rgba(255, 250, 243, .2); border: 2px solid rgba(255, 250, 243, .7); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6); }
+.photo-head .tiles a::after { content: "→"; font-weight: 700; margin-top: 4px; color: #ffd9c4; }
+.photo-head .tiles a:hover { background: rgba(255, 250, 243, .34); transform: translateY(-2px); }
+@media (min-width: 861px) { .quiz-sec .quiz-opts { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }

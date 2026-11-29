@@ -291,7 +291,7 @@
       var dots = Q.map(function (x, i) { return '<span class="' + (i < step ? 'done' : i === step ? 'now' : '') + '">' + (i < step ? '✓' : i + 1) + '</span>'; }).join('<i></i>');
       quiz.innerHTML = '<div class="quiz-top"><div class="quiz-dots">' + dots + '</div><p class="quiz-step">Въпрос ' + (step + 1) + ' от ' + Q.length + '</p></div>' +
         '<h3 class="quiz-q">' + q.t + '</h3><div class="quiz-opts">' +
-        q.a.map(function (a, i) { return '<button type="button" class="quiz-opt qo' + (i % 5) + '" data-v="' + a[0] + '"><span class="qi"><img src="assets/ill/' + (ICO[a[0]] || 'drop') + '.svg" alt=""></span><span>' + a[1] + '</span></button>'; }).join('') +
+        q.a.map(function (a, i) { return '<button type="button" class="quiz-opt qo' + (i % 5) + '" data-v="' + a[0] + '"><span class="qi"><img src="assets/ill/' + (ICO[a[0]] || 'drop') + '.svg" alt=""></span><span class="qt">' + a[1] + '</span><span class="qa" aria-hidden="true">→</span></button>'; }).join('') +
         '</div>' + (step ? '<button type="button" class="quiz-back">← Назад</button>' : '');
       quiz.classList.remove('qin'); void quiz.offsetWidth; quiz.classList.add('qin');
       Array.prototype.forEach.call(quiz.querySelectorAll('.quiz-opt'), function (b) {
