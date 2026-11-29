@@ -899,3 +899,33 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 @media (max-width: 520px) { .logo b { font-size: 1.02rem; } }
 @media (max-width: 440px) { .logo { gap: 8px; min-width: 0; } .logo b { font-size: 0.95rem; letter-spacing: 0; } .logo-mark { width: 32px; height: 32px; } }
 @media (max-width: 380px) { .logo b { font-size: 0.84rem; } .top-in { gap: 6px; } }
+
+/* Фонови снимки на секции: светъл полупрозрачен слой отгоре, за да се чете текстът */
+:root { --photo-ov: rgba(255, 250, 243, .86); --photo-ov2: rgba(255, 250, 243, .72); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --photo-ov: rgba(28, 22, 19, .86); --photo-ov2: rgba(28, 22, 19, .74); } }
+:root[data-theme="dark"] { --photo-ov: rgba(28, 22, 19, .86); --photo-ov2: rgba(28, 22, 19, .74); }
+.photo { position: relative; background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo);
+  background-size: cover; background-position: center; }
+.photo.band::before { display: none; }
+.photo.band { border-top: 0; }
+.photo-head { margin-bottom: 8px; }
+.photo-head > .wrap { padding-block: 56px 48px; }
+.photo-head .lead { max-width: 62ch; }
+.foot-cta.photo-dark { background-image: linear-gradient(90deg, rgba(40, 30, 26, .9) 0%, rgba(40, 30, 26, .82) 55%, rgba(40, 30, 26, .66) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (max-width: 700px) {
+  .photo { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); }
+  .foot-cta.photo-dark { background-image: linear-gradient(180deg, rgba(40, 30, 26, .86), rgba(40, 30, 26, .86)), var(--photo-m); }
+  .photo-head > .wrap { padding-block: 36px 32px; }
+}
+
+[data-photo="nuzhdi-home"] { --photo: url(bg/nuzhdi-home-w.jpg); --photo-m: url(bg/nuzhdi-home-m.jpg); }
+[data-photo="test"] { --photo: url(bg/test-w.jpg); --photo-m: url(bg/test-m.jpg); }
+[data-photo="pishi"] { --photo: url(bg/pishi-w.jpg); --photo-m: url(bg/pishi-m.jpg); }
+[data-photo="masla"] { --photo: url(bg/masla-w.jpg); --photo-m: url(bg/masla-m.jpg); }
+[data-photo="nuzhdi"] { --photo: url(bg/nuzhdi-w.jpg); --photo-m: url(bg/nuzhdi-m.jpg); }
+[data-photo="nauchi"] { --photo: url(bg/nauchi-w.jpg); --photo-m: url(bg/nauchi-m.jpg); }
+[data-photo="zapochni"] { --photo: url(bg/zapochni-w.jpg); --photo-m: url(bg/zapochni-m.jpg); }
+.photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--photo-ov) 0%, var(--photo-ov) 45%, var(--photo-ov2) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (max-width: 700px) { .photo.band, .photo.band:nth-of-type(even), .photo.band:nth-of-type(odd) { background-image: linear-gradient(180deg, var(--photo-ov), var(--photo-ov)), var(--photo-m); } }
