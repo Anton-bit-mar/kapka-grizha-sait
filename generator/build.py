@@ -45,7 +45,7 @@ CONFIG = {
 }
 
 SITE_FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
-              "&family=Marck+Script&family=Onest:wght@400;500;600&display=swap")
+              "&family=Lora:ital,wght@0,600;1,500&family=Onest:wght@400;500;600&display=swap")
 
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">'
             '<circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>'
@@ -433,7 +433,7 @@ class Site:
 <a class="skip" href="#main">Към съдържанието</a>
 <div class="util"><div class="wrap util-in">
   <p>{ICONS["drop"]}<span>С вас е <b>{esc(CONFIG["name"])}</b>, независим консултант на dōTERRA</span></p>
-  <div class="util-links"><a href="{r}zapochni.html#test">Кое масло е за мен?</a><a href="{r}podarak.html">Безплатен наръчник</a><a href="{r}nauchi/bezopasnost.html">Безопасна употреба</a>{self.socials(r, "util-soc")}</div>
+  <div class="util-links"><a href="{r}zapochni.html#test">Кое масло е за мен?</a><a href="{r}nauchi/bezopasnost.html">Безопасна употреба</a>{self.socials(r, "util-soc")}</div>
 </div></div>
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с Петя · независим консултант на dōTERRA</small></span></a>
@@ -470,7 +470,6 @@ class Site:
   </div>
   <div class="foot-col"><p class="foot-h">Петя</p>
     <a href="{r}za-men.html">За мен</a>
-    <a href="{r}podarak.html">Безплатен наръчник</a>
     <a href="{r}kontakti.html">Контакт</a>
     {f'<a href="{esc(CONFIG["enroll_url"])}" target="_blank" rel="noopener">Регистрация в dōTERRA с Петя</a>' if CONFIG["enroll_url"] else ''}
     <a href="{r}poveritelnost.html">Поверителност</a>
@@ -643,8 +642,8 @@ class Site:
         # промо карти (като банерите в началото на магазина)
         promos = [("peach", "за начало", "Първите масла у дома", "Кои масла е добре да имате първо и за какво се използва всяко.",
                    "nauchi/parvite-masla.html", "Прочетете", byid[28]["imgfile"])]
-        promos.append(("lav", "подарък", "5 малки ритуала", "Безплатен наръчник за начинаещи с етерични масла.",
-                       "podarak.html", "Вземете наръчника", byid[63]["imgfile"]))
+        promos.append(("lav", "по нужда", "Спокойна вечер", "Масла и идеи за отпускане в края на деня.",
+                       "nuzhda/vecher.html", "Вижте маслата", byid[81]["imgfile"]))
         promos.append(("sage", "научи", "Какво са етеричните масла", "Откъде идват, как се добиват и защо стигат няколко капки.",
                        "nauchi/kakvo-sa-eterichnite-masla.html", "Прочетете", byid[27]["imgfile"]))
         promo_h = "".join(
@@ -729,7 +728,6 @@ class Site:
 
 
 
-{self.guide_block(r)}
 {news_h}
 
 
@@ -1222,7 +1220,6 @@ class Site:
         os.makedirs(img_out, exist_ok=True)
         for p in self.p:
             shutil.copy(p["imgsrc"], os.path.join(img_out, p["imgfile"]))
-        self.make_guide(assets_src, img_out)
         for n in self.news:
             if n.get("imgsrc"):
                 os.makedirs(os.path.join(self.out, "novini", "snimki"), exist_ok=True)
@@ -1252,9 +1249,9 @@ def main():
     s.build_assets(os.path.join(here, "assets"), src)
     s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories()
     s.build_products(); s.build_static()
-    s.build_start(); s.build_gift()
+    s.build_start()
     s.build_learn(); s.build_az(); s.build_needs()
-    for old in ("stani-chlen.html", "raboti-s-men.html", "novini.html"):  # махнати страници
+    for old in ("stani-chlen.html", "raboti-s-men.html", "novini.html", "podarak.html", "assets/narachnik.pdf"):  # махнати страници
         if os.path.exists(os.path.join(out, old)):
             os.remove(os.path.join(out, old))
     if os.path.isdir(os.path.join(out, "novini")):
