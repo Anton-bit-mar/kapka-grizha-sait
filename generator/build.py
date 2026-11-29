@@ -407,7 +407,6 @@ class Site:
                ("masla.html", "Масла от А до Я", "masla"),
                ("nuzhdi.html", "По нужда", "nuzhdi"),
                ("zapochni.html", "Започни оттук", "zapochni"),
-               ("novini.html", "Новини", "novini"),
                ("za-men.html", "За мен", "za-men"),
                ("kontakti.html", "Контакт", "kontakti")]
         cur = ' aria-current="page"'
@@ -471,7 +470,6 @@ class Site:
   </div>
   <div class="foot-col"><p class="foot-h">Петя</p>
     <a href="{r}za-men.html">За мен</a>
-    <a href="{r}novini.html">Новини</a>
     <a href="{r}podarak.html">Безплатен наръчник</a>
     <a href="{r}kontakti.html">Контакт</a>
     {f'<a href="{esc(CONFIG["enroll_url"])}" target="_blank" rel="noopener">Регистрация в dōTERRA с Петя</a>' if CONFIG["enroll_url"] else ''}
@@ -643,12 +641,8 @@ class Site:
         portrait = (f'<img src="{esc(photo)}" alt="{esc(CONFIG["name"])}">' if photo else '<span class="ph">Снимка на Петя</span>')
 
         # промо карти (като банерите в началото на магазина)
-        pm = next((n for n in self.news if "produkt" in n["slug"]), self.news[0] if self.news else None)
-        promos = []
-        if pm:
-            pimg = byid[pm["products"][0]]["imgfile"] if pm["products"] else ""
-            promos.append(("peach", "продукт на месеца", pm["title"].split(":")[-1].strip(), pm["summary"],
-                           f'novini/{pm["slug"]}.html', "Прочетете", pimg))
+        promos = [("peach", "за начало", "Първите масла у дома", "Кои масла е добре да имате първо и за какво се използва всяко.",
+                   "nauchi/parvite-masla.html", "Прочетете", byid[28]["imgfile"])]
         promos.append(("lav", "подарък", "5 малки ритуала", "Безплатен наръчник за начинаещи с етерични масла.",
                        "podarak.html", "Вземете наръчника", byid[63]["imgfile"]))
         promos.append(("sage", "научи", "Какво са етеричните масла", "Откъде идват, как се добиват и защо стигат няколко капки.",
@@ -1235,7 +1229,7 @@ class Site:
                 shutil.copy(n["imgsrc"], os.path.join(self.out, n["img"]))
         if CONFIG["site_url"]:
             base = CONFIG["site_url"].rstrip("/")
-            urls = [f"{base}/"] + [f"{base}/{u}" for u in ["katalog.html", "masla.html", "nuzhdi.html", "nauchi.html", "za-men.html", "kontakti.html", "novini.html"]]
+            urls = [f"{base}/"] + [f"{base}/{u}" for u in ["katalog.html", "masla.html", "nuzhdi.html", "nauchi.html", "za-men.html", "kontakti.html"]]
             urls += [f"{base}/novini/{n['slug']}.html" for n in self.news]
             urls += [f"{base}/grupa/{g[0]}.html" for g in GROUPS]
             urls += [f"{base}/nauchi/{g['slug']}.html" for g in GUIDES]
@@ -1254,15 +1248,17 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     prods = load(src)
     s = Site(prods, out, preview)
-    s.news = load_news(src, prods)
+    s.news = []  # секцията „Новини“ е махната (2026-11-29); load_news остава за бъдеща употреба
     s.build_assets(os.path.join(here, "assets"), src)
     s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories()
-    s.build_products(); s.build_static(); s.build_news()
+    s.build_products(); s.build_static()
     s.build_start(); s.build_gift()
     s.build_learn(); s.build_az(); s.build_needs()
-    for old in ("stani-chlen.html", "raboti-s-men.html"):  # махнати страници (сайтът е само информативен)
+    for old in ("stani-chlen.html", "raboti-s-men.html", "novini.html"):  # махнати страници
         if os.path.exists(os.path.join(out, old)):
             os.remove(os.path.join(out, old))
+    if os.path.isdir(os.path.join(out, "novini")):
+        shutil.rmtree(os.path.join(out, "novini"))
     print("ok", len(prods), "products ->", out)
 
 if __name__ == "__main__":
