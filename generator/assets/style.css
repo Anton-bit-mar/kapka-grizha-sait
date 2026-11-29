@@ -21,7 +21,7 @@
   --ph-ink: #5c4a00;
   --font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
   --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-script: "Marck Script", "Segoe Script", cursive;
+  --font-script: "Lora", "Georgia", serif;
   --font-mono: var(--font-display);
   --r: 14px;
   color-scheme: light;
@@ -749,3 +749,153 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .res-head { font-weight: 600; margin: 8px 0 14px; }
 .res-sub { color: var(--muted); margin: 30px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
 #results .grid:empty { display: none; }
+
+/* ===== Информативна част: масла, ръководства, нужди (29.11.2026) ===== */
+:root { --f-citrus: #fdf0d2; --f-citrus-ink: #8a5a00; --f-floral: #f6e6f1; --f-floral-ink: #8a3d6e;
+  --f-wood: #f1e6da; --f-wood-ink: #6e4b2e; --f-herb: #e7f1df; --f-herb-ink: #3f6a2c;
+  --f-spice: #fbe3d8; --f-spice-ink: #9a3d1d; --f-mint: #e1f2ef; --f-mint-ink: #22675d;
+  --f-resin: #efe6f4; --f-resin-ink: #5d3f7a; }
+.fam-citrus { --fb: var(--f-citrus); --fi: var(--f-citrus-ink); } .fam-floral { --fb: var(--f-floral); --fi: var(--f-floral-ink); }
+.fam-wood { --fb: var(--f-wood); --fi: var(--f-wood-ink); } .fam-herb { --fb: var(--f-herb); --fi: var(--f-herb-ink); }
+.fam-spice { --fb: var(--f-spice); --fi: var(--f-spice-ink); } .fam-mint { --fb: var(--f-mint); --fi: var(--f-mint-ink); }
+.fam-resin { --fb: var(--f-resin); --fi: var(--f-resin-ink); }
+.fam-tag, .card-fam { display: inline-block; background: var(--fb); color: var(--fi); border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.card-foot .card-fam { flex: none; align-self: center; }
+.chip.fam-citrus, .chip.fam-floral, .chip.fam-wood, .chip.fam-herb, .chip.fam-spice, .chip.fam-mint, .chip.fam-resin { background: var(--fb); color: var(--fi); border-color: transparent; }
+.chip[class*="fam-"][aria-pressed="true"] { background: var(--fi); color: #fff; }
+.fam-desc { color: var(--muted); min-height: 1.4em; margin: 6px 0 14px; }
+
+.ask-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--lav-soft); border-radius: var(--r); padding: 14px 16px; }
+.ask-box > span:not(.ask-photo) { display: grid; flex: 1; min-width: 180px; } .ask-box small { color: var(--muted); }
+.ask-box .ask-photo { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); flex: none; font-size: 0.6rem; }
+.ask-box .ask-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.oil-info { display: grid; gap: 14px; margin-top: 34px; max-width: 980px; }
+.oil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.oil-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+.oil-card.aroma { background: var(--peach-soft); border-color: transparent; }
+.oil-card.tip { background: var(--sage-soft); border-color: transparent; }
+.oil-aroma { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; }
+.oil-card .emo { font-size: 0.95rem; color: var(--muted); }
+.small { font-size: 0.9rem; color: var(--muted); }
+.uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.use { display: grid; gap: 4px; padding: 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.use .ic { width: 26px; height: 26px; color: var(--terra); } .use b { font-size: 1.05rem; } .use span { color: var(--muted); font-size: 0.92rem; }
+.chip-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: var(--lav-soft); color: var(--lav-ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.chip-link .ic { width: 1.1em; height: 1.1em; } .chip-link:hover { background: var(--lav); color: #fff; }
+.pairs { display: flex; flex-wrap: wrap; gap: 10px; }
+.pair { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 0.92rem; }
+.pair img { width: 38px; height: 38px; object-fit: contain; }
+.safety { background: #fff8e6; border-radius: var(--r); padding: 16px 20px; border-left: 3px solid #e0a43a; }
+.safety h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; } .safety .ic { width: 22px; height: 22px; color: #c9861a; }
+.safety ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; font-size: 0.95rem; }
+
+.needs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.need { display: grid; gap: 6px; padding: 18px; border-radius: var(--r); text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); transition: transform .15s; }
+.need:hover { transform: translateY(-2px); }
+.need:nth-child(4n+1) { background: var(--peach-soft); border-color: transparent; } .need:nth-child(4n+2) { background: var(--lav-soft); border-color: transparent; }
+.need:nth-child(4n+3) { background: var(--sage-soft); border-color: transparent; } .need:nth-child(4n+4) { background: var(--sky-soft); border-color: transparent; }
+.need-ic .ic { width: 28px; height: 28px; color: var(--terra); }
+.need b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.need-imgs { display: flex; height: 56px; } .need-imgs img { height: 100%; width: 34%; object-fit: contain; }
+.need small { color: var(--muted); }
+
+.guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.guide-card { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.guide-card:hover { border-color: var(--lav); }
+.gc-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--lav-soft); }
+.gc-ic .ic { width: 24px; height: 24px; color: var(--lav-ink); }
+.guide-card b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
+.guide-card > span:not(.gc-ic):not(.promo-go) { color: var(--muted); font-size: 0.95rem; }
+.guide-page .eyebrow { display: inline-flex; align-items: center; gap: 6px; } .guide-page .eyebrow .ic { width: 1.1em; height: 1.1em; }
+.guide-tip { display: flex; gap: 10px; align-items: flex-start; background: var(--sage-soft); border-radius: var(--r); padding: 14px 16px; }
+.guide-tip .ic { flex: none; width: 22px; height: 22px; color: var(--olive); margin-top: 2px; }
+.tbl { overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 0.97rem; background: var(--surface); border-radius: var(--r); overflow: hidden; }
+.tbl th, .tbl td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { background: var(--lav-soft); color: var(--lav-ink); font-weight: 600; }
+
+.fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.fam { display: grid; gap: 4px; padding: 16px; border-radius: var(--r); background: var(--fb); color: var(--fi); text-decoration: none; }
+.fam b { font-family: var(--font-display); font-size: 1.3rem; } .fam span { font-size: 0.88rem; color: var(--ink); opacity: .8; }
+
+.oil-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 10px; }
+.oil-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.oil-row:hover { border-color: var(--lav); }
+.oil-row img { width: 58px; height: 74px; object-fit: contain; flex: none; }
+.oil-row > span { display: grid; gap: 3px; } .oil-row b { font-size: 1.02rem; }
+.oil-row i { font-style: normal; color: var(--terra); font-size: 0.9rem; } .oil-row small { color: var(--muted); font-size: 0.86rem; }
+.az { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.az li { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.az li .oil-row { border: 0; border-radius: 0; }
+.az-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 12px 10px 82px; }
+.az-meta small { color: var(--muted); font-size: 0.78rem; text-align: right; }
+@media (max-width: 440px) { .az, .oil-rows { grid-template-columns: 1fr; } .az-meta { padding-left: 12px; } }
+.az li[hidden] { display: none; }
+.oil-row b em { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--lav-ink); background: var(--lav-soft); border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: middle; }
+@media (max-width: 520px) { .card-foot .card-fam { display: none; } }
+/* Тъмна тема за новите блокове: тъмен фон и светъл, контрастен текст */
+.safety { color: var(--ink); } .safety ul { font-size: 1rem; line-height: 1.55; } .safety h2 { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --f-citrus: #3d3115; --f-citrus-ink: #ffd88a; --f-floral: #3a2234; --f-floral-ink: #f6b8e0;
+    --f-wood: #352a20; --f-wood-ink: #ecc9a3; --f-herb: #243320; --f-herb-ink: #b9e0a2;
+    --f-spice: #3d2219; --f-spice-ink: #ffb79b; --f-mint: #18332f; --f-mint-ink: #9fe3d6;
+    --f-resin: #2f2538; --f-resin-ink: #d7bff0; --safety-bg: #3a2f17; --safety-line: #e0a43a;
+  }
+}
+:root[data-theme="dark"] {
+  --f-citrus: #3d3115; --f-citrus-ink: #ffd88a; --f-floral: #3a2234; --f-floral-ink: #f6b8e0;
+  --f-wood: #352a20; --f-wood-ink: #ecc9a3; --f-herb: #243320; --f-herb-ink: #b9e0a2;
+  --f-spice: #3d2219; --f-spice-ink: #ffb79b; --f-mint: #18332f; --f-mint-ink: #9fe3d6;
+  --f-resin: #2f2538; --f-resin-ink: #d7bff0; --safety-bg: #3a2f17; --safety-line: #e0a43a;
+}
+.safety { background: var(--safety-bg, #fff8e6); border-left-color: var(--safety-line, #e0a43a); }
+.chip[class*="fam-"][aria-pressed="true"] { background: var(--fi); color: var(--fb); }
+/* Независимо от темата: полупрозрачен фон + цвета на основния текст, винаги четимо */
+.safety { background: color-mix(in srgb, #e0a43a 16%, var(--paper)) !important; color: var(--ink) !important; }
+.safety li, .safety h2 { color: var(--ink) !important; }
+/* Карти и блокове: винаги светли (крем/праскова/лавандула/градински зелено) с тъмен текст,
+   за да се открояват и върху тъмния кафяв фон */
+.card, .guide-card, .need, .oil-row, .az li, .use, .oil-card, .fam, .pair, .chip-link, .guide-tip,
+.tbl, .ask-box, .helps div, .post, .bundle, .tile, .facts, .safety, .quote, .line, .promo {
+  --surface: #fffaf3; --paper: #fffaf3; --sand: #fbf1e3; --ink: #3d302a; --muted: #6f5d52; --line: #ecdcc8;
+  --terra: #c9553c; --terra-2: #e07a52; --lav: #8f6fb8; --lav-ink: #5f3f8a; --lav-soft: #f1e9f7;
+  --peach-soft: #fdeee2; --sage-soft: #eef3e4; --sky-soft: #fdf4dc; --olive: #5c7a45;
+  --f-citrus: #fdf0d2; --f-citrus-ink: #8a5a00; --f-floral: #f6e6f1; --f-floral-ink: #8a3d6e;
+  --f-wood: #f1e6da; --f-wood-ink: #6e4b2e; --f-herb: #e7f1df; --f-herb-ink: #3f6a2c;
+  --f-spice: #fbe3d8; --f-spice-ink: #9a3d1d; --f-mint: #e1f2ef; --f-mint-ink: #22675d;
+  --f-resin: #efe6f4; --f-resin-ink: #5d3f7a;
+  color: var(--ink);
+}
+.guide-card { background: var(--surface); box-shadow: 0 10px 24px -18px rgba(0,0,0,.6); }
+.guides .guide-card:nth-child(4n+1) { background: #fdeee2; } .guides .guide-card:nth-child(4n+2) { background: #f1e9f7; }
+.guides .guide-card:nth-child(4n+3) { background: #eef3e4; } .guides .guide-card:nth-child(4n+4) { background: #fdf4dc; }
+.guide-card .gc-ic { background: #fff; }
+.oil-row, .az li, .use, .pair, .card { background: #fffaf3; }
+.safety { background: #fff3d6 !important; color: #3d302a !important; } .safety li, .safety h2 { color: #3d302a !important; }
+
+/* Снимка на Петя */
+.portrait { overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.mm-photo img, .bb-photo img, .fc-photo img { object-position: 50% 18%; }
+.portrait.wide:has(img) { aspect-ratio: 4 / 5; max-width: 380px; margin: 8px auto 24px; }
+
+/* Четим шрифт вместо ръкописния (Lora поддържа кирилица) */
+:root { --font-script: "Lora", "Georgia", serif; }
+.logo b { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.3rem; letter-spacing: .005em; }
+.foot-brand { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.35rem; }
+.script { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.1rem; letter-spacing: .01em; }
+.promo-txt .script, .foot-cta .script { font-size: 1rem; }
+.me-badge b { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.1rem; }
+.steps li::before, .top-item::before { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.35rem; }
+
+/* Долу в картата: групата отгоре, бутонът на цял ред (не излиза от картата) */
+.card-foot { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: auto; padding-top: 10px; }
+.card-foot .card-fam { align-self: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.card-foot .card-more { flex: none; align-self: stretch; text-align: center; justify-content: center; margin-left: 0; white-space: nowrap; }
+@media (max-width: 520px) { .card-foot .card-fam { display: inline-block; } }
+@media (max-width: 520px) { .logo b { font-size: 1.02rem; } }
+@media (max-width: 440px) { .logo { gap: 8px; min-width: 0; } .logo b { font-size: 0.95rem; letter-spacing: 0; } .logo-mark { width: 32px; height: 32px; } }
+@media (max-width: 380px) { .logo b { font-size: 0.84rem; } .top-in { gap: 6px; } }
