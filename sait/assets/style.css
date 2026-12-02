@@ -1201,3 +1201,36 @@ a, button, summary, .chip, .quiz-opt { -webkit-tap-highlight-color: transparent;
 @media (prefers-reduced-motion: no-preference) { .to-top:active { transform: scale(.92); transition-duration: .08s; } }
 .to-top:focus-visible { border-radius: 50%; }
 @media (max-width: 600px) { .to-top { width: 46px; height: 46px; } }
+
+/* ---- Меню при скролване: по-малко и „стъклено“ ---------------------------------- */
+.top.glass {
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: 0 10px 30px -18px rgba(45,40,51,.45), inset 0 -1px 0 color-mix(in srgb, #fff 35%, transparent);
+}
+.top.glass .top-in { padding-block: 7px; }
+.top.glass .nav-row { border-top-color: transparent; }
+.top.glass .nav > a, .top.glass .mega-btn { padding-block: 7px; }
+.top.glass .logo-mark { width: 36px; height: 36px; }
+.top.glass .logo b { font-size: 1.12rem; }
+.logo small { max-height: 2em; overflow: hidden; }
+.top.glass .logo small { max-height: 0; opacity: 0; }
+.top.glass .top-search input { padding-block: 8px; background: color-mix(in srgb, var(--paper) 75%, transparent); }
+/* отворено мобилно меню: плътен фон, за да се чете лесно */
+.top.glass:has(.nav.open) { background: var(--surface); }
+@media (max-width: 860px) {
+  .top.glass .top-in { padding-block: 6px; gap: 8px; }
+  .top.glass .nav > a, .top.glass .mega-btn { padding-block: 12px; }
+}
+@media (max-width: 440px) { .top.glass .logo-mark { width: 28px; height: 28px; } .top.glass .logo b { font-size: 0.9rem; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top.glass { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top { transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease, -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease; }
+  .top-in, .nav > a, .mega-btn, .top-search input { transition: padding .35s cubic-bezier(.22, 1, .36, 1), gap .35s ease, background-color .25s ease, border-color .25s ease; }
+  .logo-mark { transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1); }
+  .logo b { transition: font-size .35s cubic-bezier(.22, 1, .36, 1); }
+  .logo small { transition: max-height .35s ease, opacity .25s ease; }
+}
