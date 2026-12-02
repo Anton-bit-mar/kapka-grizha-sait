@@ -24,7 +24,8 @@ python3 generator/build.py generator/danni sait
 python3 generator/build.py generator/danni sait-mihaela --profile generator/profili/mihaela.json
 ```
 
-- `sait-mihaela/` е сайтът на Михаела (розови тонове). Публикуването в GitHub Pages засяга само `sait/`.
+- `sait-mihaela/` е сайтът на Михаела (розови тонове).
+- `"magnetic_hero": true/false` включва или изключва магнитния бутон в началото. Работи само на компютър с мишка; на телефон бутонът е обикновен. Публикуването в GitHub Pages засяга само `sait/`.
 
 За да се направи PDF наръчникът, са нужни Node.js и Playwright.
 
