@@ -421,3 +421,21 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (t.focus) t.focus({ preventScroll: true });
   });
 })();
+
+// ---- Меню: по-малко и „стъклено“ след леко скролване ------------------------------
+(function () {
+  var top = document.querySelector('.top');
+  if (!top) return;
+  var on = false, ticking = false;
+  var upd = function () {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset;
+    // два прага, за да не трепти, докато менюто се смалява
+    var next = on ? y > 12 : y > 56;
+    if (next !== on) { on = next; top.classList.toggle('glass', on); }
+  };
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(upd); }
+  }, { passive: true });
+  upd();
+})();
