@@ -6,8 +6,8 @@
     "phone": "+359 885 755 684",
     "email": "micha40@abv.bg",
     "viber": "",
-    "facebook": "",
-    "instagram": "",
+    "facebook": "https://www.facebook.com/michaela.georgieva.1",
+    "instagram": "https://www.instagram.com/georgieva.michaela/",
     "shop_url": "https://doterra.me/-e_Tux",
     "enroll_url": "",
     "referral_id": "",
@@ -17,5 +17,12 @@
     "site_url": ""
   },
   "photo": "mihaela.jpg",
-  "colors": {"hue_shift": -30, "hue_range": [0, 40], "saturation": 0.85}
+  "colors": {
+    "hue_shift": -30,
+    "hue_range": [
+      0,
+      40
+    ],
+    "saturation": 0.85
+  }
 }
