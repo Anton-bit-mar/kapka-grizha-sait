@@ -16,6 +16,16 @@
 python3 generator/build.py generator/danni sait
 ```
 
+## Сайт за друг консултант (профил)
+
+Профилът е JSON файл в `generator/profili/`: подменя настройките от `CONFIG`, дава снимка и завърта основния цвят.
+
+```
+python3 generator/build.py generator/danni sait-mihaela --profile generator/profili/mihaela.json
+```
+
+- `sait-mihaela/` е сайтът на Михаела (розови тонове). Публикуването в GitHub Pages засяга само `sait/`.
+
 За да се направи PDF наръчникът, са нужни Node.js и Playwright.
 
 Текстовете не съдържат медицински твърдения и обещания за доходи. Пазете ги такива и при промени.

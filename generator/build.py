@@ -44,6 +44,50 @@ CONFIG = {
     "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
 }
 
+# ---------------------------------------------------------------------------
+# ПРОФИЛИ: един генератор, няколко сайта. Профилът (JSON) подменя CONFIG,
+# може да даде своя снимка и да завърти топлите цветове към друг оттенък.
+#   python3 build.py danni ../sait-mihaela --profile profili/mihaela.json
+# ---------------------------------------------------------------------------
+PROFILE = {}
+
+def _shift_hex(m, shift, lo, hi, sat):
+    import colorsys
+    h = m.group(1)
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hh, l, s = colorsys.rgb_to_hls(r, g, b)
+    deg = hh * 360
+    if s < 0.04 or not (lo <= deg <= hi):
+        return m.group(0)
+    r, g, b = colorsys.hls_to_rgb(((deg + shift) % 360) / 360, l, min(1, s * sat))
+    return "#%02x%02x%02x" % tuple(round(x * 255) for x in (r, g, b))
+
+def recolor(text):
+    """Завърта оттенъка на топлите цветове (теракота, пясък, крем) според профила."""
+    c = PROFILE.get("colors")
+    if not c:
+        return text
+    shift, (lo, hi), sat = c.get("hue_shift", 0), c.get("hue_range", [0, 55]), c.get("saturation", 1.0)
+    f = lambda m: _shift_hex(m, shift, lo, hi, sat)
+    text = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", f, text)
+    def rgba(m):
+        parts = [x.strip() for x in m.group(1).split(",")]
+        hx = "#%02x%02x%02x" % tuple(int(x) for x in parts[:3])
+        nh = re.sub(r"#([0-9a-f]{6})", f, hx)
+        rgb = ", ".join(str(int(nh[i:i + 2], 16)) for i in (1, 3, 5))
+        return f"rgba({rgb}, {parts[3]})"
+    return re.sub(r"rgba\(([0-9 ]+,[0-9 ]+,[0-9 ]+,[0-9 .]+)\)", rgba, text)
+
+def load_profile(path):
+    with open(path, encoding="utf-8") as f:
+        PROFILE.update(json.load(f))
+    PROFILE["_dir"] = os.path.dirname(os.path.abspath(path))
+    CONFIG.update(PROFILE.get("config", {}))
+    if PROFILE.get("photo"):
+        CONFIG["photo"] = "assets/" + os.path.basename(PROFILE["photo"])
+
 SITE_FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
               "&family=Lora:ital,wght@0,600;1,500&family=Onest:wght@400;500;600&display=swap")
 
@@ -381,7 +425,7 @@ class Site:
     def missing_links_note(self, keys=("shop_url",)):
         if all(CONFIG.get(k) for k in keys):
             return ""
-        return '<p class="note"><span class="ph">Тук бутонът ще води към личния линк на Петя в dōTERRA, щом го добавим.</span></p>'
+        return f'<p class="note"><span class="ph">Тук бутонът ще води към личния линк на {esc(CONFIG["name"])} в dōTERRA, щом го добавим.</span></p>'
 
     def brand(self):
         return CONFIG["brand"] or CONFIG["name"] or ""
@@ -396,7 +440,7 @@ class Site:
             items.append(f'<a href="{esc(CONFIG["instagram"])}" target="_blank" rel="noopener"><b>Instagram</b><span>съобщение в Instagram</span></a>')
         if CONFIG["email"]:
             items.append(f'<a href="mailto:{esc(CONFIG["email"])}"><b>Имейл</b><span>{esc(CONFIG["email"])}</span></a>')
-        return (f'<details class="fab"><summary aria-label="Връзка с Петя"><span class="fab-dot"></span>Пиши ми</summary>'
+        return (f'<details class="fab"><summary aria-label="Връзка с {esc(CONFIG["name"])}"><span class="fab-dot"></span>Пиши ми</summary>'
                 f'<div class="fab-menu"><p>Здравейте! Пишете ми, ще ви отговоря лично.</p>{"".join(items)}</div></details>')
 
     def page(self, path, title, body, depth, desc="", active=""):
@@ -440,9 +484,9 @@ class Site:
   <div class="util-links"><a href="{r}zapochni.html#test">Кое масло е за мен?</a><a href="{r}nauchi/bezopasnost.html">Безопасна употреба</a>{self.socials(r, "util-soc")}</div>
 </div></div>
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с Петя · независим консултант на dōTERRA</small></span></a>
+  <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с {esc(CONFIG["name"])} · независим консултант на dōTERRA</small></span></a>
   <form class="top-search" action="{r}katalog.html" method="get" role="search"><label class="sr" for="top-q">Търсене на масло или продукт</label><input id="top-q" name="q" type="search" placeholder="Търсете масло: лавандула, мента, рол-он…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">{ICONS["search"]}<ul class="suggest" id="suggest" role="listbox" aria-label="Предложения" hidden></ul></form>
-  <a class="top-buy top-order" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener" title="Онлайн магазин на dōTERRA с Петя като консултант">{ICONS["bag"]}<span>Поръчай</span></a>
+  <a class="top-buy top-order" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener" title="Онлайн магазин на dōTERRA с {esc(CONFIG["name"])} като консултант">{ICONS["bag"]}<span>Поръчай</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menu-btn">Меню</button>
 </div>
 <div class="nav-row"><div class="wrap"><nav id="nav" class="nav">{navh}</nav></div></div>
@@ -472,7 +516,7 @@ class Site:
     <a href="{r}masla.html">Масла от А до Я</a>
     <a href="{r}nuzhdi.html">Масла по нужда</a>
   </div>
-  <div class="foot-col"><p class="foot-h">Петя</p>
+  <div class="foot-col"><p class="foot-h">{esc(CONFIG["name"])}</p>
     <a href="{r}za-men.html">За мен</a>
     <a href="{r}kontakti.html">Контакт</a>
     <a href="{r}poveritelnost.html">Поверителност</a>
@@ -513,7 +557,7 @@ class Site:
         if CONFIG.get("instagram"):
             items.append((CONFIG["instagram"], "instagram", "Instagram", "@" + CONFIG["instagram"].rstrip("/").rsplit("/", 1)[-1]))
         if CONFIG.get("facebook"):
-            items.append((CONFIG["facebook"], "facebook", "Facebook", "Петя във Facebook"))
+            items.append((CONFIG["facebook"], "facebook", "Facebook", CONFIG["name"] + " във Facebook"))
         vu = self.viber_url()
         if vu and not labels:
             items.append((vu, "viber", "Viber", ""))
@@ -597,7 +641,7 @@ class Site:
   <input type="hidden" name="form-name" value="narachnik">
   <label><span>Име</span><input name="ime" autocomplete="given-name" required></label>
   <label><span>Имейл или Viber номер</span><input name="kontakt" required placeholder="you@mail.bg или 0888 123 456"></label>
-  <label class="check"><input type="checkbox" name="saglasie" required> <span>Съгласен/на съм Петя да ми пише с идеи и промоции. Мога да се откажа по всяко време.</span></label>
+  <label class="check"><input type="checkbox" name="saglasie" required> <span>Съгласен/на съм {esc(CONFIG["name"])} да ми пише с идеи и промоции. Мога да се откажа по всяко време.</span></label>
   <button class="btn" type="submit">Изпрати ми наръчника</button>
   <p class="form-msg" role="status" hidden></p>
 </form>"""
@@ -609,7 +653,7 @@ class Site:
   <label><span>Кога ви е удобно?</span><select name="koga"><option>Сутрин</option><option>Следобед</option><option>Вечер</option><option>През уикенда</option></select></label>
   <label><span>Как предпочитате да се срещнем?</span><select name="nachin"><option>Онлайн разговор</option><option>Телефон / Viber</option><option>На живо</option></select></label>
   <label><span>Въпрос или бележка (по желание)</span><textarea name="belezhka" rows="3"></textarea></label>
-  <label class="check"><input type="checkbox" name="saglasie" required> <span>Съгласен/на съм Петя да се свърже с мен за срещата.</span></label>
+  <label class="check"><input type="checkbox" name="saglasie" required> <span>Съгласен/на съм {esc(CONFIG["name"])} да се свърже с мен за срещата.</span></label>
   <button class="btn" type="submit">Запази среща</button>
   <p class="form-msg" role="status" hidden></p>
 </form>"""
@@ -644,7 +688,7 @@ class Site:
   <div class="posts">{''.join(self.post_card(n, r) for n in news)}</div>
 </section>""" if news else "")
         photo = CONFIG.get("photo")
-        portrait = (f'<img src="{esc(photo)}" alt="{esc(CONFIG["name"])}">' if photo else '<span class="ph">Снимка на Петя</span>')
+        portrait = (f'<img src="{esc(photo)}" alt="{esc(CONFIG["name"])}">' if photo else '<span class="ph">Снимка</span>')
 
         # промо карти (като банерите в началото на магазина)
         promos = [("peach", "за начало", "Първите масла у дома", "Кои масла е добре да имате първо и за какво се използва всяко.",
@@ -677,7 +721,7 @@ class Site:
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
     <p class="lead">Как ухае всяко масло, как се използва безопасно, с какво се съчетава и кое е подходящо за вас. Без сложни думи и без да е нужно да разбирате от масла.</p>
     <div class="actions"><a class="btn" href="nauchi.html">Започнете да учите</a><a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
-    <div class="hero-follow"><span>Последвайте ме:</span>{self.socials(r, "hero-soc", labels=True)}</div>
+    {f'<div class="hero-follow"><span>Последвайте ме:</span>{self.socials(r, "hero-soc", labels=True)}</div>' if (CONFIG.get("instagram") or CONFIG.get("facebook")) else ''}
   </div>
   <div class="me-photo">
     {deco(r, "lavender", "h-lav")}{deco(r, "lemon", "h-lemon")}{deco(r, "mint", "h-mint")}{deco(r, "drop", "h-drop")}
@@ -692,12 +736,12 @@ class Site:
   <div class="helps">
     <div>{ICONS["drop"]}<b>Всяко масло подробно</b><span>Аромат, от кое растение е, как се използва, с какво се съчетава и на какво да внимавате.</span></div>
     <div>{ICONS["book"]}<b>Ръководства за начинаещи</b><span>Начини на употреба, разреждане по възраст, безопасност и любими комбинации за дифузер.</span></div>
-    <div>{ICONS["chat"]}<b>Лично от Петя</b><span>Имате въпрос? Пишете ми, отговарям лично.</span></div>
+    <div>{ICONS["chat"]}<b>Лично от {esc(CONFIG["name"])}</b><span>Имате въпрос? Пишете ми, отговарям лично.</span></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="head-row"><div><p class="script">моят избор</p><h2>Любимите масла на Петя</h2></div><a href="zapochni.html#top10">Защо ги избрах →</a></div>
+  <div class="head-row"><div><p class="script">моят избор</p><h2>Любимите масла на {esc(CONFIG["name"])}</h2></div><a href="zapochni.html#top10">Защо ги избрах →</a></div>
   {fav_h}
 </section>
 
@@ -744,7 +788,7 @@ class Site:
   <div class="tiles">{''.join(tiles)}</div>
 </section>
 """
-        self.page(self.home, "Етерични масла с Петя", body, 0, active="home")
+        self.page(self.home, "Етерични масла с " + CONFIG["name"], body, 0, active="home")
 
     # -- започни оттук ----------------------------------------------------------------
     def build_start(self):
@@ -892,7 +936,7 @@ class Site:
         <p><a class="fam-tag fam-{info["f"]}" href="{r}masla.html#{info["f"]}">{esc(fam)}</a></p>
         <p class="small"><b>Произход:</b> {esc(info["part"])}</p>
       </div>
-      <div class="oil-card tip"><p class="script">идея от Петя</p><p>{esc(info["tip"])}</p>
+      <div class="oil-card tip"><p class="script">идея от {esc(CONFIG["name"])}</p><p>{esc(info["tip"])}</p>
         {f'<p class="emo"><b>В ароматерапията:</b> {esc(emo)}</p>' if emo else ''}
       </div>
     </div>
@@ -1138,9 +1182,7 @@ class Site:
     <li>Да ви разкажа за аромата и употребата на всяко масло.</li>
     <li>Да ви дам идеи и рецепти за безопасна ежедневна употреба.</li>
   </ul>
-  <h2>Последвайте ме</h2>
-  <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>
-  {self.socials("", "big-soc", labels=True)}
+  {('<h2>Последвайте ме</h2>\n  <p>Във Facebook и Instagram споделям идеи, рецепти и промоциите на месеца.</p>\n  ' + self.socials("", "big-soc", labels=True)) if (CONFIG.get("instagram") or CONFIG.get("facebook")) else ''}
 </section>"""
         self.page("za-men.html", "За мен", body, 0, active="za-men")
 
@@ -1186,7 +1228,7 @@ class Site:
             prod_h = (f'<section class="block"><h2>Продукти от публикацията</h2><div class="grid">'
                       f'{"".join(self.card(x, r) for x in prods)}</div></section>') if prods else ""
             img = f'<img class="post-hero" src="{r}{n["img"]}" alt="">' if n["img"] else ""
-            ex = ('<p class="note"><span class="ph">Това е примерна публикация. Петя ще я замени със своя.</span></p>'
+            ex = (f'<p class="note"><span class="ph">Това е примерна публикация. {esc(CONFIG["name"])} ще я замени със своя.</span></p>'
                   if n["example"] else "")
             body = f"""
 <article class="wrap block narrow post-page">
@@ -1224,12 +1266,37 @@ class Site:
 
     def build_assets(self, assets_src, data_src):
         os.makedirs(os.path.join(self.out, "assets"), exist_ok=True)
-        for f in ("style.css", "site.js", "favicon.svg", "favicon-32.png", "favicon-48.png", "apple-touch-icon.png", "icon-512.png"):
+        icons = ("favicon-32.png", "favicon-48.png", "apple-touch-icon.png", "icon-512.png")
+        for f in ("style.css", "site.js", "favicon.svg") + icons:
             shutil.copy(os.path.join(assets_src, f), os.path.join(self.out, "assets", f))
+        if PROFILE.get("colors"):
+            for f in ("style.css", "favicon.svg"):
+                p = os.path.join(self.out, "assets", f)
+                with open(p, encoding="utf-8") as fh:
+                    t = recolor(fh.read())
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(t)
+            # PNG иконките: същото завъртане на оттенъка, пиксел по пиксел
+            from PIL import Image
+            for f in icons:
+                p = os.path.join(self.out, "assets", f)
+                im = Image.open(p).convert("RGBA")
+                cache, px = {}, im.load()
+                for y in range(im.size[1]):
+                    for x in range(im.size[0]):
+                        r_, g_, b_, a_ = px[x, y]
+                        k = (r_, g_, b_)
+                        if k not in cache:
+                            h = recolor("#%02x%02x%02x" % k)
+                            cache[k] = tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+                        px[x, y] = cache[k] + (a_,)
+                im.save(p)
         # favicon.ico в корена — браузърите го търсят там по подразбиране
         from PIL import Image
-        Image.open(os.path.join(assets_src, "favicon-48.png")).save(os.path.join(self.out, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-        if CONFIG.get("photo", "").startswith("assets/"):
+        Image.open(os.path.join(self.out, "assets", "favicon-48.png")).save(os.path.join(self.out, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+        if PROFILE.get("photo"):
+            shutil.copy(os.path.join(PROFILE["_dir"], PROFILE["photo"]), os.path.join(self.out, CONFIG["photo"]))
+        elif CONFIG.get("photo", "").startswith("assets/"):
             src = os.path.join(assets_src, CONFIG["photo"][len("assets/"):])
             if os.path.exists(src):
                 shutil.copy(src, os.path.join(self.out, CONFIG["photo"]))
@@ -1249,6 +1316,13 @@ class Site:
         if os.path.isdir(ill):
             shutil.rmtree(ill)
         shutil.copytree(os.path.join(assets_src, "ill"), ill)
+        if PROFILE.get("colors"):
+            for f in ("drop.svg", "blossom.svg"):  # капката и цветчето следват основния цвят
+                p = os.path.join(ill, f)
+                with open(p, encoding="utf-8") as fh:
+                    t = recolor(fh.read())
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(t)
         img_out = os.path.join(self.out, "images")
         os.makedirs(img_out, exist_ok=True)
         for p in self.p:
@@ -1281,6 +1355,8 @@ class Site:
 def main():
     src, out = sys.argv[1], sys.argv[2]
     preview = "--preview" in sys.argv
+    if "--profile" in sys.argv:
+        load_profile(sys.argv[sys.argv.index("--profile") + 1])
     here = os.path.dirname(os.path.abspath(__file__))
     prods = load(src)
     s = Site(prods, out, preview)
