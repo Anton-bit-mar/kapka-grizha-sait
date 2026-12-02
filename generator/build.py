@@ -41,7 +41,7 @@ CONFIG = {
     "photo": "assets/petya.jpg",  # път до нейна снимка, напр. "assets/petya.jpg"
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
-    "magnetic_hero": False,  # True = магнитен главен бутон в началото (само на компютър с мишка)
+    "magnetic_hero": True,  # True = магнитен главен бутон в началото (само на компютър с мишка)
     "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
 }
 
