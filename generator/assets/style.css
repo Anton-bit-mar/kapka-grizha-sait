@@ -1125,3 +1125,80 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .rv { opacity: 0; translate: 0 28px; }
 .rv.in { opacity: 1; translate: 0 0; transition: opacity .6s ease, translate .7s cubic-bezier(.22, 1, .36, 1); }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; } .btn.magnet { translate: none; } .tilt-on .card { transform: none; } }
+
+/* ---- Ефекти при посочване, докосване и Tab ------------------------------------ */
+/* Всичко, което се цъка, отговаря: сянка и повдигане (с мишка), леко завъртане на
+   иконите и логото, подчертаване в менюто, цвят на линковете, хлътване при
+   докосване (телефон) и ясна рамка при Tab. Картите с продукти си имат накланяне. */
+:root { --lift-sh: 0 18px 32px -20px rgba(70, 45, 35, .55), 0 4px 10px -6px rgba(70, 45, 35, .18); }
+.btn, .top-buy, .menu-btn, .chip, .chip-link, .pair, .soc, .rail-btn, .fab summary, .mega-all,
+.promo, .line, .need, .guide-card, .tile, .top-item, .bundle, .fam, .oil-row, .photo-head .tiles a, .quiz-opt, .logo-mark,
+.need-ic, .gc-ic, .soc .ic, .chip-link .ic, .top-buy .ic, .promo-go, .card-more {
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease, border-color .2s ease, background-color .2s ease, color .2s ease, filter .2s ease;
+}
+/* линкове в текста */
+#main a:not([class]) { transition: color .2s ease, text-decoration-color .2s ease; text-decoration-thickness: 1px; }
+#main a:not([class]):hover { color: var(--lav-ink); text-decoration-thickness: 2px; }
+.foot-col a:hover, .mega-col a:hover { color: var(--terra); }
+.mega-all:hover, .card-more:hover, .head-row a:hover { color: var(--lav-ink); }
+.card-name:hover { color: var(--terra); }
+
+@media (hover: hover) {
+  /* сенки */
+  .btn:hover, .top-buy:hover, .fab summary:hover { box-shadow: 0 16px 28px -12px color-mix(in srgb, var(--terra) 80%, transparent); }
+  .btn.ghost:hover { box-shadow: var(--lift-sh); }
+  .chip:hover, .chip-link:hover, .pair:hover, .soc:hover, .rail-btn:hover, .menu-btn:hover,
+  .promo:hover, .line:hover, .need:hover, .guide-card:hover, .tile:hover, .top-item:hover, .bundle:hover, .fam:hover,
+  .oil-row:hover, .photo-head .tiles a:hover { box-shadow: var(--lift-sh); }
+  .chip:hover:not([aria-pressed="true"]), .pair:hover, .guide-card:hover, .bundle:hover { border-color: var(--terra); }
+  .menu-btn:hover { border-color: var(--terra); color: var(--terra); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* повдигане */
+  .chip:hover, .chip-link:hover, .pair:hover, .soc:hover, .top-buy:hover, .fab summary:hover, .menu-btn:hover { transform: translateY(-2px); }
+  .promo:hover, .line:hover, .need:hover, .guide-card:hover, .tile:hover, .bundle:hover, .fam:hover, .photo-head .tiles a:hover { transform: translateY(-4px); }
+  .top-item:hover, .oil-row:hover { transform: translateY(-2px); }
+  .rail-btn:hover { transform: scale(1.08); }
+  /* леко завъртане на иконите и логото */
+  .logo:hover .logo-mark { transform: rotate(-10deg) scale(1.06); }
+  .need:hover .need-ic, .guide-card:hover .gc-ic, .chip-link:hover .ic, .top-buy:hover .ic { transform: rotate(-8deg) scale(1.1); }
+  .soc:hover .ic { transform: rotate(-8deg) scale(1.08); }
+  .promo:hover .promo-go, .card-more:hover { transform: translateX(3px); }
+}
+/* подчертаване в менюто (компютър): линия, която се разтваря от средата */
+@media (min-width: 861px) {
+  .nav > a:not(.nav-cta), .mega-btn { position: relative; border-bottom-color: transparent !important; }
+  .nav > a:not(.nav-cta)::after, .mega-btn::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--terra-2, var(--terra)), var(--terra)); transform: scaleX(0); transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  .nav > a:not(.nav-cta):hover::after, .nav > a[aria-current="page"]::after, .mega-btn:hover::after, .mega-btn[data-current]::after, .mega-wrap.open .mega-btn::after { transform: scaleX(1); }
+  .nav > a:not(.nav-cta):hover, .mega-btn:hover { color: var(--terra); }
+}
+/* хлътване при докосване (телефон и при клик) */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active, .top-buy:active, .menu-btn:active, .chip:active, .chip-link:active, .pair:active, .soc:active, .rail-btn:active, .fab summary:active,
+  .quiz-opt:active { transform: scale(.96); transition-duration: .08s; }
+  .promo:active, .line:active, .need:active, .guide-card:active, .tile:active, .top-item:active, .bundle:active, .fam:active,
+  .oil-row:active, .photo-head .tiles a:active { transform: scale(.98); transition-duration: .08s; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .card:active { transform: scale(.98); transition: transform .08s; }
+}
+@media (hover: none) {
+  .promo:active, .line:active, .need:active, .guide-card:active, .tile:active, .top-item:active, .oil-row:active, .card:active,
+  .chip:active, .chip-link:active, .pair:active, .soc:active { filter: brightness(.96); }
+}
+a, button, summary, .chip, .quiz-opt { -webkit-tap-highlight-color: transparent; }
+/* ясна рамка при навигация с Tab */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--lav); outline-offset: 3px; border-radius: 6px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--lav) 22%, transparent);
+}
+.btn:focus-visible, .top-buy:focus-visible, .chip:focus-visible, .chip-link:focus-visible, .pair:focus-visible, .soc:focus-visible,
+.fab summary:focus-visible, .menu-btn:focus-visible, .rail-btn:focus-visible { border-radius: 999px; }
+.card:has(:focus-visible) { box-shadow: 0 0 0 3px var(--lav), 0 0 0 7px color-mix(in srgb, var(--lav) 22%, transparent); }
+.card :focus-visible { outline: none; box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; }
+.card .card-more:focus-visible { outline: 2px solid var(--lav); outline-offset: 2px; }
+.promo:focus-visible, .line:focus-visible, .need:focus-visible, .guide-card:focus-visible, .tile:focus-visible, .top-item:focus-visible,
+.fam:focus-visible, .oil-row:focus-visible, .bundle:focus-visible { border-radius: var(--r); }

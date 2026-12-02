@@ -1,3 +1,6 @@
+// Без този празен слушател Safari на iPhone не показва „хлътването“ (:active) при докосване.
+document.addEventListener('touchstart', function () {}, { passive: true });
+
 (function () {
   var btn = document.getElementById('menu-btn');
   var nav = document.getElementById('nav');
