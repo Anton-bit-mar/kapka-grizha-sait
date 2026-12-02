@@ -386,18 +386,11 @@ class Site:
     def brand(self):
         return CONFIG["brand"] or CONFIG["name"] or ""
 
-    def fab(self, r):
-        items = []
-        vu = self.viber_url()
-        items.append(f'<a href="{vu or r + "kontakti.html"}"><b>Viber</b><span>{esc(CONFIG.get("viber") or CONFIG.get("phone")) or "номерът предстои"}</span></a>')
-        if CONFIG["phone"]:
-            items.append(f'<a href="tel:{esc(re.sub(r"[^0-9+]", "", CONFIG["phone"]))}"><b>Обади се</b><span>{esc(CONFIG["phone"])}</span></a>')
-        if CONFIG["instagram"]:
-            items.append(f'<a href="{esc(CONFIG["instagram"])}" target="_blank" rel="noopener"><b>Instagram</b><span>съобщение в Instagram</span></a>')
-        if CONFIG["email"]:
-            items.append(f'<a href="mailto:{esc(CONFIG["email"])}"><b>Имейл</b><span>{esc(CONFIG["email"])}</span></a>')
-        return (f'<details class="fab"><summary aria-label="Връзка с Петя"><span class="fab-dot"></span>Пиши ми</summary>'
-                f'<div class="fab-menu"><p>Здравейте! Пишете ми, ще ви отговоря лично.</p>{"".join(items)}</div></details>')
+    def to_top(self):
+        # Стрелка „най-горе“ (заменя плаващия бутон „Пиши ми“). Без JavaScript е обикновен линк към началото.
+        return ('<a class="to-top" href="#" aria-label="Към началото на страницата">'
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+                'stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></a>')
 
     def page(self, path, title, body, depth, desc="", active=""):
         r = "../" * depth
@@ -482,7 +475,7 @@ class Site:
     <p>Информацията тук е с образователна цел и не е медицински съвет. Продуктите не са предназначени да диагностицират, лекуват или предотвратяват заболявания. При бременност, кърмене, хронични състояния или прием на лекарства се консултирайте с лекар.</p>
   </div>
 </div></footer>
-{self.fab(r)}
+{self.to_top()}
 <script src="{r}assets/search-index.js?v={self.idx_v}"></script>
 <script src="{r}assets/site.js?v={_v('site.js')}"></script>
 </body>

@@ -405,3 +405,19 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
 })();
+
+// ---- Стрелка „най-горе“ ---------------------------------------------------------
+(function () {
+  var b = document.querySelector('.to-top');
+  if (!b) return;
+  var upd = function () { b.classList.toggle('away', (window.scrollY || window.pageYOffset) < 500); };
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+    var t = document.querySelector('.skip') || document.body; // фокусът се връща горе за клавиатура
+    if (t.focus) t.focus({ preventScroll: true });
+  });
+})();
