@@ -41,6 +41,7 @@ CONFIG = {
     "photo": "assets/petya.jpg",  # път до нейна снимка, напр. "assets/petya.jpg"
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
+    "tilt_cards": True,  # True = картите с продукти се накланят към мишката (само на компютър)
     "magnetic_hero": True,  # True = магнитен главен бутон в началото (само на компютър с мишка)
     "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
 }
@@ -546,7 +547,8 @@ class Site:
         info = OILINFO.get(p["id"])
         fam = f'<span class="card-fam fam-{info["f"]}">{esc(FAM_NAME[info["f"]])}</span>' if info else ""
         kw = " ".join([p["category"], p["description"]] + p["benefits"]).lower()
-        return (f'<article class="card" data-cat="{esc(self.cat_slug[p["category"]])}" data-k="{esc(kw)}">'
+        tilt = " tilt" if CONFIG.get("tilt_cards") else ""
+        return (f'<article class="card{tilt}" data-cat="{esc(self.cat_slug[p["category"]])}" data-k="{esc(kw)}">'
                 f'<a class="card-img" href="{url}" tabindex="-1" aria-hidden="true"><img src="{r}images/{p["imgfile"]}" alt="" loading="lazy"></a>'
                 f'<div class="card-body"><a class="card-name" href="{url}">{esc(p["dname"])}</a>{latin}'
                 f'<span class="card-meta">{esc(meta)}</span>'

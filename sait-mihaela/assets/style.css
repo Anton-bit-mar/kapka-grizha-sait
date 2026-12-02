@@ -1118,3 +1118,13 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 .btn.magnetic.is-pulled { transition: transform .12s ease-out, box-shadow .3s ease; box-shadow: 0 14px 30px -10px var(--terra); }
 .btn.magnetic.is-pulled .magnetic-in { transition: transform .12s ease-out; }
 @media (prefers-reduced-motion: reduce) { .btn.magnetic, .btn.magnetic .magnetic-in { transform: none !important; } }
+
+/* Tilt карти: продуктовите карти се накланят към мишката с лек отблясък (само с мишка, без при намалено движение) */
+.card.tilt { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform .45s cubic-bezier(.2, .9, .25, 1.2), box-shadow .3s, border-color .2s; transform-style: preserve-3d; position: relative; }
+.card.tilt.is-tilting { transition: transform .1s ease-out, box-shadow .3s, border-color .2s; --ty: -4px;
+  box-shadow: 0 22px 34px -22px rgba(45, 40, 51, .6); }
+.card.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .35), transparent 55%); }
+.card.tilt.is-tilting::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .card.tilt { transform: none !important; } .card.tilt::after { display: none; } }

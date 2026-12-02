@@ -324,3 +324,26 @@
     });
   });
 })();
+
+/* Tilt карти: накланяне към мишката (до 8°) и отблясък; при излизане картата се изправя */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var MAX = 8;
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".card.tilt");
+    if (!c) return;
+    var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    c.classList.add("is-tilting");
+    c.style.setProperty("--ry", ((x - .5) * 2 * MAX).toFixed(2) + "deg");
+    c.style.setProperty("--rx", ((.5 - y) * 2 * MAX).toFixed(2) + "deg");
+    c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+    c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+  });
+  document.addEventListener("pointerout", function (e) {
+    var c = e.target.closest && e.target.closest(".card.tilt");
+    if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    c.classList.remove("is-tilting");
+    c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg");
+  });
+})();
