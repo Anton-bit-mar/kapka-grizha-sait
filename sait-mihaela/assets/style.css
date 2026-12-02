@@ -1130,7 +1130,61 @@ main > .wrap.block:first-of-type, main > section:nth-child(2) { position: relati
 @media (prefers-reduced-motion: reduce) { .card.tilt { transform: none !important; } .card.tilt::after { display: none; } }
 
 /* Scroll reveal: секциите и картите изплуват при скролиране. Скриват се само ако скриптът е тръгнал (html.reveal-js), иначе всичко си се вижда. */
-html.reveal-js .sr-item { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--sr-d, 0ms); }
-html.reveal-js .sr-item.sr-in { opacity: 1; transform: none; }
-html.reveal-js .card.tilt.sr-item.sr-in { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); }
-@media (prefers-reduced-motion: reduce) { html.reveal-js .sr-item { opacity: 1 !important; transform: none !important; } }
+html.reveal-js .sr-item { opacity: 0; translate: 0 24px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .8, .2, 1), transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease, background-color .2s ease, border-color .2s ease, color .2s ease; transition-delay: var(--sr-d, 0ms); }
+html.reveal-js .sr-item.sr-in { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) { html.reveal-js .sr-item { opacity: 1 !important; translate: none !important; } }
+
+/* ===== Интерактивност: всичко, което се цъка, реагира =====
+   Компютър: повдигане, сянка и смяна на цвета при посочване. Телефон: леко „натискане“ при докосване.
+   Клавиатура: ясна рамка при фокус. При намалено движение остават само цветовете и сенките. */
+:root { --ease-pop: cubic-bezier(.2, .8, .2, 1); --lift-shadow: 0 18px 30px -20px rgba(45, 40, 51, .55); }
+a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color: transparent; }
+.btn, .top-buy, .nav a.nav-cta, .fab summary, .fab-menu a, .rail-btn, .menu-btn, .mega-btn, .card-more, .chip-link, .soc,
+.tile, .promo, .need, .line, .guide-card, .pair, .fam-tag, .mega-h, .mega-all, .quiz-opt, .lead-form button, .card:not(.tilt),
+.oil-row, .az li a, .logo .logo-mark, .soc .ic, .card-name, .foot a, .util a {
+  transition: transform .28s var(--ease-pop), box-shadow .28s ease, background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease, opacity .2s ease;
+}
+/* Фокус от клавиатура */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--terra); outline-offset: 3px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--terra) 18%, transparent);
+}
+input:not([type=checkbox]):not([type=radio]):focus, textarea:focus, select:focus {
+  border-color: var(--terra); box-shadow: 0 0 0 4px color-mix(in srgb, var(--terra) 20%, transparent); outline: none;
+}
+input[type=checkbox], input[type=radio] { accent-color: var(--terra); }
+/* Сенки и цвят при посочване (работят и без движение) */
+@media (hover: hover) {
+  .btn:hover, .top-buy:hover, .nav a.nav-cta:hover, .fab summary:hover, .lead-form button:hover { box-shadow: 0 16px 28px -12px color-mix(in srgb, var(--terra) 80%, transparent); filter: saturate(1.08); }
+  .btn.ghost:hover { box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--terra) 60%, transparent); }
+  .tile:hover, .promo:hover, .need:hover, .line:hover, .guide-card:hover, .pair:hover, .oil-row:hover, .card:not(.tilt):hover { box-shadow: var(--lift-shadow); }
+  .soc:hover, .rail-btn:hover, .card-more:hover, .chip-link:hover, .fam-tag:hover, .fab-menu a:hover { box-shadow: 0 10px 20px -12px rgba(45, 40, 51, .5); }
+  .card-name:hover, .mega-h:hover, .mega-all:hover, .foot a:hover, .az li a:hover { color: var(--terra); }
+  main p a:hover, main li a:not([class]):hover { color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+}
+main p a, main li a:not([class]) { text-underline-offset: 3px; transition: color .2s, text-underline-offset .2s; }
+/* Движение при посочване: само с мишка и без намалено движение */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:not(.magnetic):hover, .top-buy:hover, .nav a.nav-cta:hover, .fab summary:hover, .lead-form button:hover { transform: translateY(-2px); }
+  .tile:hover, .promo:hover, .need:hover, .line:hover, .guide-card:hover, .pair:hover, .card:not(.tilt):hover { transform: translateY(-4px); }
+  .soc:hover, .chip-link:hover, .fam-tag:hover, .card-more:hover { transform: translateY(-2px); }
+  .soc:hover .ic { transform: scale(1.15) rotate(-8deg); }
+  .rail-btn:hover { transform: scale(1.1); }
+  .oil-row:hover, .fab-menu a:hover { transform: translateX(4px); }
+  .logo:hover .logo-mark { transform: rotate(-12deg) scale(1.07); }
+  /* Подчертаване, което се „разлива“ под менюто */
+  .nav > a, .mega-btn { position: relative; border-bottom-color: transparent !important; }
+  .nav > a::after, .mega-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: var(--terra);
+    transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-pop); }
+  .nav > a:hover::after, .nav > a[aria-current="page"]::after, .mega-btn:hover::after { transform: scaleX(1); }
+  .nav > a.nav-cta::after { display: none; }
+}
+/* Натискане (компютър и телефон) */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(.magnetic):active, .top-buy:active, .fab summary:active, .rail-btn:active, .menu-btn:active, .mega-btn:active, .card-more:active,
+  .chip-link:active, .soc:active, .tile:active, .promo:active, .need:active, .line:active, .guide-card:active, .pair:active, .quiz-opt:active,
+  .lead-form button:active, .card:not(.tilt):active, .fab-menu a:active, .fam-tag:active {
+    transform: scale(.96); box-shadow: none; transition-duration: .08s;
+  }
+  .card.tilt:active { --ty: 0px; filter: brightness(.98); }
+}
+.btn:active, .top-buy:active, .soc:active, .card-more:active, .chip-link:active { filter: brightness(.95); }
