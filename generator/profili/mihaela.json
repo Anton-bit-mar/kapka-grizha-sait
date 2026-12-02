@@ -14,7 +14,8 @@
     "product_links": {},
     "city": "",
     "testimonials": [],
-    "site_url": ""
+    "site_url": "",
+    "magnetic_hero": true
   },
   "photo": "mihaela.jpg",
   "colors": {

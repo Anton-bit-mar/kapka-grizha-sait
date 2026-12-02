@@ -720,7 +720,7 @@ class Site:
     <p class="script">{esc(self.brand())}</p>
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
     <p class="lead">Как ухае всяко масло, как се използва безопасно, с какво се съчетава и кое е подходящо за вас. Без сложни думи и без да е нужно да разбирате от масла.</p>
-    <div class="actions"><a class="btn" href="nauchi.html">Започнете да учите</a><a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
+    <div class="actions">{'<span class="magnet"><a class="btn magnetic" href="nauchi.html"><span class="magnetic-in">Започнете да учите</span></a></span>' if CONFIG.get("magnetic_hero") else '<a class="btn" href="nauchi.html">Започнете да учите</a>'}<a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
     {f'<div class="hero-follow"><span>Последвайте ме:</span>{self.socials(r, "hero-soc", labels=True)}</div>' if (CONFIG.get("instagram") or CONFIG.get("facebook")) else ''}
   </div>
   <div class="me-photo">
