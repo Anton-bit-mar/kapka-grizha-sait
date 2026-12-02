@@ -303,24 +303,3 @@
     render();
   }
 })();
-
-/* Магнитен бутон: придърпва се към курсора в зоната около него и се връща при излизане */
-(function () {
-  if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".magnet").forEach(function (zone) {
-    var btn = zone.querySelector(".magnetic"), inner = btn && btn.querySelector(".magnetic-in");
-    if (!btn) return;
-    zone.addEventListener("pointermove", function (e) {
-      var b = btn.getBoundingClientRect();
-      var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
-      btn.classList.add("is-pulled");
-      btn.style.transform = "translate(" + dx * 0.18 + "px," + dy * 0.3 + "px)";
-    });
-    zone.addEventListener("pointerleave", function () {
-      btn.classList.remove("is-pulled");
-      btn.style.transform = "";
-      if (inner) inner.style.transform = "";
-    });
-  });
-})();
