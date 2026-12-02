@@ -192,6 +192,7 @@
       var main = 0, more = 0;
       res.forEach(function (r) {
         var c = cards[r.o.p.u].cloneNode(true);
+        c.classList.remove('rv', 'in'); c.style.transitionDelay = '';
         c.hidden = false;
         if (r.body) { resMore.appendChild(c); more++; } else { resMain.appendChild(c); main++; }
       });
@@ -302,4 +303,102 @@
     }
     render();
   }
+})();
+
+// ---- Анимации ----------------------------------------------------------------
+// 1) магнитен бутон в началото, 2) накланяне на картите с отблясък (само с мишка),
+// 3) плавно появяване при скролване (навсякъде). При „намалено движение“ в
+// настройките на устройството нищо не се анимира. Скриват се само елементи под
+// видимата част на екрана, затова без JavaScript всичко си остава видимо.
+(function () {
+  var mm = window.matchMedia;
+  if (!mm || mm('(prefers-reduced-motion: reduce)').matches) return;
+  var mouse = mm('(hover: hover) and (pointer: fine)').matches;
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+
+  // 1) Магнитен бутон
+  var mag = mouse && document.querySelector('[data-magnet]');
+  if (mag) {
+    mag.classList.add('magnet');
+    var mx = 0, my = 0, queued = false;
+    var move = function () {
+      queued = false;
+      var b = mag.getBoundingClientRect(), pad = 80;
+      var inside = mx > b.left - pad && mx < b.right + pad && my > b.top - pad && my < b.bottom + pad;
+      if (inside) {
+        var dx = mx - (b.left + b.width / 2), dy = my - (b.top + b.height / 2);
+        var tx = Math.max(-22, Math.min(22, dx * 0.35)), ty = Math.max(-16, Math.min(16, dy * 0.45));
+        mag.classList.add('pull');
+        mag.style.setProperty('--mx', tx.toFixed(1) + 'px');
+        mag.style.setProperty('--my', ty.toFixed(1) + 'px');
+      } else if (mag.classList.contains('pull')) {
+        mag.classList.remove('pull');
+        mag.style.setProperty('--mx', '0px'); mag.style.setProperty('--my', '0px');
+      }
+    };
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!queued) { queued = true; raf(move); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = my = -9999; raf(move); });
+  }
+
+  // 2) Накланяне на картите (и на картите, които се появяват по-късно, напр. от теста)
+  if (mouse) {
+    document.documentElement.classList.add('tilt-on');
+    var cur = null, ev = null, tq = false;
+    var reset = function (c) {
+      c.classList.remove('tilting');
+      c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
+    };
+    var tilt = function () {
+      tq = false;
+      if (!cur || !ev) return;
+      var b = cur.getBoundingClientRect();
+      var px = (ev.clientX - b.left) / b.width, py = (ev.clientY - b.top) / b.height;
+      cur.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
+      cur.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
+      cur.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      cur.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var c = e.target.closest ? e.target.closest('.card') : null;
+      if (c !== cur) { if (cur) reset(cur); cur = c; if (c) c.classList.add('tilting'); }
+      ev = e;
+      if (cur && !tq) { tq = true; raf(tilt); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { if (cur) reset(cur); cur = null; });
+  }
+
+  // 3) Появяване при скролване
+  if (!('IntersectionObserver' in window)) return;
+  var SEL = '.head-row, .helps > div, .promo, .card, .guide-card, .need, .line, .oil-card, .use, .pair, .fam, .oil-row, ' +
+            'section.wrap > h2, section > .wrap > h2, .band .wrap, .foot-cta .wrap, .quiz-sec, .az li';
+  var all = Array.prototype.slice.call(document.querySelectorAll('#main ' + SEL.split(', ').join(', #main ')));
+  var set = typeof Set === 'function' ? new Set(all) : null;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var items = all.filter(function (el) {
+    if (set) for (var p = el.parentElement; p && p.id !== 'main'; p = p.parentElement) if (set.has(p)) return false;
+    var b = el.getBoundingClientRect();
+    var rail = el.closest('.rail');                    // в лентите със стрелки: само видимите карти
+    if (rail && b.left >= rail.getBoundingClientRect().right) return false;
+    return b.top > vh * 0.92 && b.width > 0; // само под видимата част; скритите (hidden) се пропускат
+  });
+  if (!items.length) return;
+  var done = function (el) {
+    el.classList.remove('rv', 'in'); el.style.transitionDelay = '';
+  };
+  var io = new IntersectionObserver(function (entries) {
+    var vis = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    vis.sort(function (a, b) { return a.compareDocumentPosition(b) & 2 ? 1 : -1; });
+    vis.forEach(function (el, i) {
+      io.unobserve(el);
+      var d = Math.min(i, 6) * 70;
+      el.style.transitionDelay = d + 'ms';
+      el.classList.add('in');
+      setTimeout(function () { done(el); }, d + 900);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
 })();
