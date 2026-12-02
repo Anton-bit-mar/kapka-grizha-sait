@@ -41,6 +41,7 @@ CONFIG = {
     "photo": "assets/petya.jpg",  # път до нейна снимка, напр. "assets/petya.jpg"
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
+    "scroll_reveal": True,  # True = секциите и картите плавно изплуват при скролиране
     "tilt_cards": True,  # True = картите с продукти се накланят към мишката (само на компютър)
     "magnetic_hero": True,  # True = магнитен главен бутон в началото (само на компютър с мишка)
     "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
@@ -479,7 +480,7 @@ class Site:
 <link rel="stylesheet" href="{SITE_FONTS}">
 <link rel="stylesheet" href="{r}assets/style.css?v={_v('style.css')}">
 </head>
-<body>
+<body{' data-reveal' if CONFIG.get("scroll_reveal") else ''}>
 <a class="skip" href="#main">Към съдържанието</a>
 <div class="util"><div class="wrap util-in">
   <p>{ICONS["drop"]}<span>С вас е <b>{esc(CONFIG["name"])}</b>, независим консултант на dōTERRA</span></p>

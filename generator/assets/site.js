@@ -347,3 +347,29 @@
     c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg");
   });
 })();
+
+/* Scroll reveal: включва се с data-reveal на <body>; без IntersectionObserver или при намалено движение нищо не се скрива */
+(function () {
+  if (!document.body || !document.body.hasAttribute("data-reveal") || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var main = document.getElementById("main") || document.querySelector("main") || document.body;
+  var sel = "section:not(:first-child), .card, .guide-card, .need, .path, .oil-card, .use, .fam";
+  var items = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+    return !el.closest(".hero") && !el.parentElement.closest(".sr-item.card");
+  });
+  if (!items.length) return;
+  document.documentElement.classList.add("reveal-js");
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.style.setProperty("--sr-d", Math.min(n++ * 70, 350) + "ms");
+      en.target.classList.add("sr-in");
+      io.unobserve(en.target);
+      (function (t) { setTimeout(function () { t.style.removeProperty("--sr-d"); }, 1200); })(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+  items.forEach(function (el) { el.classList.add("sr-item"); io.observe(el); });
+  // Предпазна мярка: ако нещо остане скрито (напр. печат), показваме всичко
+  window.addEventListener("beforeprint", function () { items.forEach(function (el) { el.classList.add("sr-in"); }); });
+})();
