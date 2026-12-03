@@ -137,7 +137,7 @@ SEARCH_ALIAS = {
     53: "yarrow pom", 54: "wintergreen", 55: "ylang ylang", 98: "magnolia", 113: "kids collection",
     121: "diffuser", 122: "diffuser", 123: "diffuser", 124: "fractionated coconut oil", 126: "veggie caps",
     128: "deodorant", 146: "toothpaste", 148: "toothpaste", 182: "shampoo", 184: "conditioner",
-    217: "deep blue stick стик", 218: "deep blue kit комплект",
+    134: "deep blue rub samples мостри мостра", 133: "deep blue rub лосион крем", 217: "deep blue stick стик", 218: "deep blue kit комплект",
 }
 
 BUNDLE_ICON = {"vecher": "moon", "dom": "home", "sezon": "leaf", "deca": "star", "nachalo": "sprout"}
