@@ -359,6 +359,9 @@ class Site:
         self.by_cat = OrderedDict((c, []) for g in GROUPS for c in g[3])
         for p in prods:
             self.by_cat[p["category"]].append(p)
+        for p in prods:  # продукт може да се показва и в още категории (products.json: "also_in")
+            for c in p.get("also_in", []):
+                self.by_cat[c].append(p)
         self.byid = {p["id"]: p for p in prods}
 
     # -- helpers -------------------------------------------------------------
@@ -626,7 +629,7 @@ class Site:
         byid = {p["id"]: p for p in self.p}
         tiles = []
         for gslug, gname, gdesc, cats in GROUPS:
-            items = [p for c in cats for p in self.by_cat[c]]
+            items = list({p["id"]: p for c in cats for p in self.by_cat[c]}.values())
             imgs = "".join(f'<img src="images/{p["imgfile"]}" alt="" loading="lazy">' for p in items[:3])
             tiles.append(f'<a class="tile" href="grupa/{gslug}.html"><span class="tile-imgs">{imgs}</span>'
                          f'<span class="tile-txt"><b>{esc(gname)}</b><span>{esc(gdesc)}</span>'
