@@ -1234,3 +1234,8 @@ a, button, summary, .chip, .quiz-opt { -webkit-tap-highlight-color: transparent;
   .logo b { transition: font-size .35s cubic-bezier(.22, 1, .36, 1); }
   .logo small { transition: max-height .35s ease, opacity .25s ease; }
 }
+
+/* Допълнителна информация на продукта: указания, предупреждения, състав */
+.prod-txt details.more { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 16px; margin-top: 10px; }
+.prod-txt details.more summary { cursor: pointer; font-weight: 500; }
+.prod-txt details.more p { margin-top: 8px; color: var(--muted); font-size: .95em; }

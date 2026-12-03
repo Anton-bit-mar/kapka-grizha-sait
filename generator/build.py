@@ -137,6 +137,7 @@ SEARCH_ALIAS = {
     53: "yarrow pom", 54: "wintergreen", 55: "ylang ylang", 98: "magnolia", 113: "kids collection",
     121: "diffuser", 122: "diffuser", 123: "diffuser", 124: "fractionated coconut oil", 126: "veggie caps",
     128: "deodorant", 146: "toothpaste", 148: "toothpaste", 182: "shampoo", 184: "conditioner",
+    134: "deep blue rub samples мостри мостра", 133: "deep blue rub лосион крем", 217: "deep blue stick стик", 218: "deep blue kit комплект",
 }
 
 BUNDLE_ICON = {"vecher": "moon", "dom": "home", "sezon": "leaf", "deca": "star", "nachalo": "sprout"}
@@ -493,7 +494,7 @@ class Site:
         url = f'{r}produkti/{p["slug"]}.html'
         info = OILINFO.get(p["id"])
         fam = f'<span class="card-fam fam-{info["f"]}">{esc(FAM_NAME[info["f"]])}</span>' if info else ""
-        kw = " ".join([p["category"], p["description"]] + p["benefits"]).lower()
+        kw = " ".join([p["category"], p["description"]] + p["benefits"] + p.get("uses", [])).lower()
         return (f'<article class="card" data-cat="{esc(self.cat_slug[p["category"]])}" data-k="{esc(kw)}">'
                 f'<a class="card-img" href="{url}" tabindex="-1" aria-hidden="true"><img src="{r}images/{p["imgfile"]}" alt="" loading="lazy"></a>'
                 f'<div class="card-body"><a class="card-name" href="{url}">{esc(p["dname"])}</a>{latin}'
@@ -897,6 +898,16 @@ class Site:
     <div class="safety"><h2 class="h3">{ICONS["star"]}Безопасност</h2><ul>{"".join(f"<li>{esc(x)}</li>" for x in safety)}</ul></div>
   </section>"""
 
+    def extra_html(self, p):
+        """Употреби, указания, предупреждения и състав от страницата на продукта в магазина на dōTERRA."""
+        out = []
+        if p.get("uses"):
+            out.append('<h2 class="h3">Как се използва</h2><ul class="bens">' + "".join(f"<li>{esc(u)}</li>" for u in p["uses"]) + "</ul>")
+        for key, title in (("directions", "Указания за употреба"), ("warnings", "Предупреждения"), ("ingredients", "Пълен състав")):
+            if p.get(key):
+                out.append(f'<details class="more"><summary>{title}</summary><p>{esc(p[key])}</p></details>')
+        return "\n      ".join(out)
+
     def build_products(self):
         gof = {c: g for g in GROUPS for c in g[3]}
         for p in self.p:
@@ -931,6 +942,7 @@ class Site:
       {f'<p class="desc">{desc}</p>' if desc else ''}
       {f'<h2 class="h3">{ben_title}</h2><ul class="bens">{bens}</ul>' if bens else ''}
       {f'<p class="touch-link">Има и рол-он версия: <a href="{r}produkti/{p["touch"]["slug"]}.html">{esc(p["touch"]["dname"])} Touch</a></p>' if p["touch"] else ''}
+      {self.extra_html(p)}
       <dl class="facts">{facts_h}</dl>
       <div class="ask-box">{self.portrait_html(r, "ask-photo")}<span><b>Имате въпрос за това масло?</b><small>Пишете на {esc(CONFIG["name"])}, отговаря лично.</small></span><a class="btn ghost" href="{r}kontakti.html#pitane">Попитайте</a></div>
     </div>
