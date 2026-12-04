@@ -597,7 +597,7 @@ class Site:
   <div class="foot-col">
     <p class="foot-brand">{brand_html}</p>
     <p>{self.ph('name','Име Фамилия')}, независим консултант (Wellness Advocate) на dōTERRA{(', ' + esc(CONFIG['city'])) if CONFIG['city'] else ''}.</p>
-    <p>Тел.: {self.ph('phone','телефон')} · Имейл: {self.ph('email','имейл')}</p>
+    <p>Тел.: {self.ph('phone','телефон')}{(' · Имейл: ' + esc(CONFIG['email'])) if CONFIG['email'] else ''}</p>
     {self.socials(r, "foot-soc")}
   </div>
   <div class="foot-col"><p class="foot-h">Продукти</p>
@@ -1323,7 +1323,7 @@ class Site:
         if CONFIG["phone"]: links.append(f'<li><b>Телефон</b><a href="tel:{re.sub(r"[^0-9+]", "", CONFIG["phone"])}">{esc(CONFIG["phone"])}</a></li>')
         else: links.append('<li><b>Телефон</b><span class="ph">телефон</span></li>')
         if CONFIG["viber"] or CONFIG["phone"]: links.append(f'<li><b>Viber</b><span class="sel">{esc(CONFIG["viber"] or CONFIG["phone"])}</span></li>')
-        links.append(f'<li><b>Имейл</b>{("<span class=sel>" + esc(CONFIG["email"]) + "</span>") if CONFIG["email"] else "<span class=ph>имейл</span>"}</li>')
+        if CONFIG["email"]: links.append(f'<li><b>Имейл</b><span class=sel>{esc(CONFIG["email"])}</span></li>')
         for k, lab in (("facebook", "Facebook"), ("instagram", "Instagram")):
             links.append(f'<li><b>{lab}</b>' + (f'<a href="{esc(CONFIG[k])}" target="_blank" rel="noopener">{esc(CONFIG[k])}</a>' if CONFIG[k] else f'<span class="ph">линк към {lab}</span>') + '</li>')
         body = f"""
@@ -1368,9 +1368,9 @@ class Site:
   <h1>Политика за поверителност</h1>
   <p><span class="ph">Този текст е шаблон и трябва да се прегледа. Ако сайтът няма форма за контакт, бисквитки за анализ или бюлетин, политиката може да е кратка.</span></p>
   <h2 class="h3">Администратор на лични данни</h2>
-  <p>{self.ph('name','Име Фамилия')}, имейл: {self.ph('email','имейл')}.</p>
+  <p>{self.ph('name','Име Фамилия')}, {('имейл: ' + esc(CONFIG['email'])) if CONFIG['email'] else ('тел.: ' + self.ph('phone','телефон'))}.</p>
   <h2 class="h3">Какви данни обработваме</h2>
-  <p>Само данните, които ни изпратите сами по телефон, имейл или социални мрежи (име, телефон, имейл), с цел да отговорим на запитването ви. Поръчките се обработват от dōTERRA в техния онлайн магазин по тяхната политика за поверителност.</p>
+  <p>Само данните, които ни изпратите сами по телефон{', имейл' if CONFIG['email'] else ', Viber'} или социални мрежи (име, телефон{', имейл' if CONFIG['email'] else ''}), с цел да отговорим на запитването ви. Поръчките се обработват от dōTERRA в техния онлайн магазин по тяхната политика за поверителност.</p>
   <h2 class="h3">Бисквитки</h2>
   <p>Сайтът не използва бисквитки за проследяване. Шрифтовете се зареждат от Google Fonts.</p>
   <h2 class="h3">Вашите права</h2>
