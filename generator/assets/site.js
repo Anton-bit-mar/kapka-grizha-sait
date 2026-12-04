@@ -347,7 +347,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
 
   // 2) Накланяне на картите (и на картите, които се появяват по-късно, напр. от теста)
-  if (mouse) {
+  if (mouse && !document.body.hasAttribute('data-no-tilt')) {
     document.documentElement.classList.add('tilt-on');
     var cur = null, ev = null, tq = false;
     var reset = function (c) {
@@ -375,7 +375,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
 
   // 3) Появяване при скролване
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window) || document.body.hasAttribute('data-no-reveal')) return;
   var SEL = '.head-row, .helps > div, .promo, .card, .guide-card, .need, .line, .oil-card, .use, .pair, .fam, .oil-row, ' +
             'section.wrap > h2, section > .wrap > h2, .band .wrap, .foot-cta .wrap, .quiz-sec, .az li';
   var all = Array.prototype.slice.call(document.querySelectorAll('#main ' + SEL.split(', ').join(', #main ')));

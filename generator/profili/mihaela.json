@@ -1,0 +1,29 @@
+{
+  "config": {
+    "name": "Михаела",
+    "brand": "Масла с Михаела",
+    "tagline": "Етерични масла за красота и баланс всеки ден",
+    "phone": "+359 885 755 684",
+    "email": "micha40@abv.bg",
+    "viber": "",
+    "facebook": "https://www.facebook.com/michaela.georgieva.1",
+    "instagram": "https://www.instagram.com/georgieva.michaela/",
+    "shop_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=9221328",
+    "enroll_url": "https://shop.doterra.com/BG/bg_BG/create-account/select-products/?linkgen=1&enrollerid=9221328",
+    "referral_id": "9221328",
+    "product_links": {},
+    "city": "",
+    "testimonials": [],
+    "site_url": "",
+    "magnetic_hero": true
+  },
+  "photo": "mihaela.jpg",
+  "colors": {
+    "hue_shift": -30,
+    "hue_range": [
+      0,
+      40
+    ],
+    "saturation": 0.85
+  }
+}
