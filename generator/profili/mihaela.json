@@ -1,8 +1,8 @@
 {
   "config": {
     "name": "Михаела",
-    "brand": "Масла с Михаела",
-    "tagline": "Етерични масла за красота и баланс всеки ден",
+    "brand": "Beauty essence",
+    "tagline": "Живей красиво. Живей естествено.",
     "phone": "+359 885 755 684",
     "email": "micha40@abv.bg",
     "viber": "",
@@ -15,15 +15,16 @@
     "city": "",
     "testimonials": [],
     "site_url": "",
-    "magnetic_hero": true
+    "magnetic_hero": true,
+    "hero_tagline": true
   },
   "photo": "mihaela.jpg",
   "colors": {
-    "hue_shift": -30,
+    "hue_shift": -12,
     "hue_range": [
       0,
       40
     ],
-    "saturation": 0.85
+    "saturation": 1.0
   }
 }

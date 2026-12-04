@@ -24,7 +24,7 @@ python3 generator/build.py generator/danni sait
 python3 generator/build.py generator/danni sait-mihaela --profile generator/profili/mihaela.json
 ```
 
-- `sait-mihaela/` е сайтът на Михаела (розови тонове).
+- `sait-mihaela/` е сайтът на Михаела „Beauty essence“ (коралови тонове).
 - `"magnetic_hero": true/false` включва или изключва магнитния бутон в началото. Работи само на компютър с мишка; на телефон бутонът е обикновен.
 - `"tilt_cards": true/false` включва или изключва 3D накланянето на картите с продукти (също само на компютър).
 - `"scroll_reveal": true/false` включва или изключва плавното появяване на секциите и картите при скролиране. Публикуването в GitHub Pages засяга само `sait/`.
