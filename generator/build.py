@@ -184,6 +184,7 @@ SEARCH_ALIAS = {
     53: "yarrow pom", 54: "wintergreen", 55: "ylang ylang", 98: "magnolia", 113: "kids collection",
     121: "diffuser", 122: "diffuser", 123: "diffuser", 124: "fractionated coconut oil", 126: "veggie caps",
     128: "deodorant", 146: "toothpaste", 148: "toothpaste", 182: "shampoo", 184: "conditioner",
+    134: "deep blue rub samples мостри мостра", 133: "deep blue rub лосион крем", 217: "deep blue stick стик", 218: "deep blue kit комплект",
 }
 
 BUNDLE_ICON = {"vecher": "moon", "dom": "home", "sezon": "leaf", "deca": "star", "nachalo": "sprout"}
@@ -405,6 +406,9 @@ class Site:
         self.by_cat = OrderedDict((c, []) for g in GROUPS for c in g[3])
         for p in prods:
             self.by_cat[p["category"]].append(p)
+        for p in prods:  # продукт може да се показва и в още категории (products.json: "also_in")
+            for c in p.get("also_in", []):
+                self.by_cat[c].append(p)
         self.byid = {p["id"]: p for p in prods}
 
     # -- helpers -------------------------------------------------------------
@@ -433,18 +437,11 @@ class Site:
     def brand(self):
         return CONFIG["brand"] or CONFIG["name"] or ""
 
-    def fab(self, r):
-        items = []
-        vu = self.viber_url()
-        items.append(f'<a href="{vu or r + "kontakti.html"}"><b>Viber</b><span>{esc(CONFIG.get("viber") or CONFIG.get("phone")) or "номерът предстои"}</span></a>')
-        if CONFIG["phone"]:
-            items.append(f'<a href="tel:{esc(re.sub(r"[^0-9+]", "", CONFIG["phone"]))}"><b>Обади се</b><span>{esc(CONFIG["phone"])}</span></a>')
-        if CONFIG["instagram"]:
-            items.append(f'<a href="{esc(CONFIG["instagram"])}" target="_blank" rel="noopener"><b>Instagram</b><span>съобщение в Instagram</span></a>')
-        if CONFIG["email"]:
-            items.append(f'<a href="mailto:{esc(CONFIG["email"])}"><b>Имейл</b><span>{esc(CONFIG["email"])}</span></a>')
-        return (f'<details class="fab"><summary aria-label="Връзка с {esc(CONFIG["name"])}"><span class="fab-dot"></span>Пиши ми</summary>'
-                f'<div class="fab-menu"><p>Здравейте! Пишете ми, ще ви отговоря лично.</p>{"".join(items)}</div></details>')
+    def to_top(self):
+        # Стрелка „най-горе“ (заменя плаващия бутон „Пиши ми“). Без JavaScript е обикновен линк към началото.
+        return ('<a class="to-top" href="#" aria-label="Към началото на страницата">'
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+                'stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></a>')
 
     def page(self, path, title, body, depth, desc="", active=""):
         r = "../" * depth
@@ -480,7 +477,7 @@ class Site:
 <link rel="stylesheet" href="{SITE_FONTS}">
 <link rel="stylesheet" href="{r}assets/style.css?v={_v('style.css')}">
 </head>
-<body{' data-reveal' if CONFIG.get("scroll_reveal") else ''}>
+<body{'' if CONFIG.get("scroll_reveal", True) else ' data-no-reveal'}{'' if CONFIG.get("tilt_cards", True) else ' data-no-tilt'}>
 <a class="skip" href="#main">Към съдържанието</a>
 <div class="util"><div class="wrap util-in">
   <p>{ICONS["drop"]}<span>С вас е <b>{esc(CONFIG["name"])}</b>, независим консултант на dōTERRA</span></p>
@@ -529,7 +526,7 @@ class Site:
     <p>Информацията тук е с образователна цел и не е медицински съвет. Продуктите не са предназначени да диагностицират, лекуват или предотвратяват заболявания. При бременност, кърмене, хронични състояния или прием на лекарства се консултирайте с лекар.</p>
   </div>
 </div></footer>
-{self.fab(r)}
+{self.to_top()}
 <script src="{r}assets/search-index.js?v={self.idx_v}"></script>
 <script src="{r}assets/site.js?v={_v('site.js')}"></script>
 </body>
@@ -547,9 +544,8 @@ class Site:
         url = f'{r}produkti/{p["slug"]}.html'
         info = OILINFO.get(p["id"])
         fam = f'<span class="card-fam fam-{info["f"]}">{esc(FAM_NAME[info["f"]])}</span>' if info else ""
-        kw = " ".join([p["category"], p["description"]] + p["benefits"]).lower()
-        tilt = " tilt" if CONFIG.get("tilt_cards") else ""
-        return (f'<article class="card{tilt}" data-cat="{esc(self.cat_slug[p["category"]])}" data-k="{esc(kw)}">'
+        kw = " ".join([p["category"], p["description"]] + p["benefits"] + p.get("uses", [])).lower()
+        return (f'<article class="card" data-cat="{esc(self.cat_slug[p["category"]])}" data-k="{esc(kw)}">'
                 f'<a class="card-img" href="{url}" tabindex="-1" aria-hidden="true"><img src="{r}images/{p["imgfile"]}" alt="" loading="lazy"></a>'
                 f'<div class="card-body"><a class="card-name" href="{url}">{esc(p["dname"])}</a>{latin}'
                 f'<span class="card-meta">{esc(meta)}</span>'
@@ -680,7 +676,7 @@ class Site:
         byid = {p["id"]: p for p in self.p}
         tiles = []
         for gslug, gname, gdesc, cats in GROUPS:
-            items = [p for c in cats for p in self.by_cat[c]]
+            items = list({p["id"]: p for c in cats for p in self.by_cat[c]}.values())
             imgs = "".join(f'<img src="images/{p["imgfile"]}" alt="" loading="lazy">' for p in items[:3])
             tiles.append(f'<a class="tile" href="grupa/{gslug}.html"><span class="tile-imgs">{imgs}</span>'
                          f'<span class="tile-txt"><b>{esc(gname)}</b><span>{esc(gdesc)}</span>'
@@ -724,7 +720,7 @@ class Site:
     <p class="script">{esc(self.brand())}</p>
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
     <p class="lead">Как ухае всяко масло, как се използва безопасно, с какво се съчетава и кое е подходящо за вас. Без сложни думи и без да е нужно да разбирате от масла.</p>
-    <div class="actions">{'<span class="magnet"><a class="btn magnetic" href="nauchi.html"><span class="magnetic-in">Започнете да учите</span></a></span>' if CONFIG.get("magnetic_hero") else '<a class="btn" href="nauchi.html">Започнете да учите</a>'}<a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
+    <div class="actions"><a class="btn" href="nauchi.html"{' data-magnet' if CONFIG.get("magnetic_hero", True) else ''}>Започнете да учите</a><a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
     {f'<div class="hero-follow"><span>Последвайте ме:</span>{self.socials(r, "hero-soc", labels=True)}</div>' if (CONFIG.get("instagram") or CONFIG.get("facebook")) else ''}
   </div>
   <div class="me-photo">
@@ -952,6 +948,16 @@ class Site:
     <div class="safety"><h2 class="h3">{ICONS["star"]}Безопасност</h2><ul>{"".join(f"<li>{esc(x)}</li>" for x in safety)}</ul></div>
   </section>"""
 
+    def extra_html(self, p):
+        """Употреби, указания, предупреждения и състав от страницата на продукта в магазина на dōTERRA."""
+        out = []
+        if p.get("uses"):
+            out.append('<h2 class="h3">Как се използва</h2><ul class="bens">' + "".join(f"<li>{esc(u)}</li>" for u in p["uses"]) + "</ul>")
+        for key, title in (("directions", "Указания за употреба"), ("warnings", "Предупреждения"), ("ingredients", "Пълен състав")):
+            if p.get(key):
+                out.append(f'<details class="more"><summary>{title}</summary><p>{esc(p[key])}</p></details>')
+        return "\n      ".join(out)
+
     def build_products(self):
         gof = {c: g for g in GROUPS for c in g[3]}
         for p in self.p:
@@ -986,6 +992,7 @@ class Site:
       {f'<p class="desc">{desc}</p>' if desc else ''}
       {f'<h2 class="h3">{ben_title}</h2><ul class="bens">{bens}</ul>' if bens else ''}
       {f'<p class="touch-link">Има и рол-он версия: <a href="{r}produkti/{p["touch"]["slug"]}.html">{esc(p["touch"]["dname"])} Touch</a></p>' if p["touch"] else ''}
+      {self.extra_html(p)}
       <dl class="facts">{facts_h}</dl>
       <div class="ask-box">{self.portrait_html(r, "ask-photo")}<span><b>Имате въпрос за това масло?</b><small>Пишете на {esc(CONFIG["name"])}, отговаря лично.</small></span><a class="btn ghost" href="{r}kontakti.html#pitane">Попитайте</a></div>
     </div>
