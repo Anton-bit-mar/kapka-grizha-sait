@@ -109,15 +109,102 @@ ICONS.update({
     "down": _ic('<path d="M6 9l6 6 6-6"/>'),
 })
 
-# „Пазарувай по продуктова линия“ – като в магазина на dōTERRA (категория, кратко име, фон)
-LINES = [
-    ("On Guard продукти", "On Guard", "peach"), ("Deep Blue продукти", "Deep Blue", "sky"),
-    ("dōTERRA Serenity продукти", "Serenity", "lav"), ("dōTERRA Air продукти", "dōTERRA Air", "sky"),
-    ("Veráge грижа за кожата", "Veráge", "peach"), ("dōTERRA СПА", "dōTERRA СПА", "sage"),
-    ("Salon Essentials (грижа за косата)", "Грижа за косата", "lav"), ("Lifelong Vitality", "Lifelong Vitality", "sage"),
-    ("Колекция за деца", "За деца", "peach"), ("Смеси Touch (рол-он)", "Рол-он смеси", "lav"),
-    ("Дифузери", "Дифузери", "sky"),
+# „Колекции“ – продукти, събрани около една смес или една цел, независимо от категорията в каталога.
+# (slug, раздел, име, фон, кратко описание за картата, по-дълъг увод за страницата, номера на продукти)
+# Описанията са без медицински твърдения.
+COLL_SECTIONS = [
+    ("linii", "Линии около една смес", "Една любима смес и всичко, направено около нея: масло, рол-он, дражета, продукти за дома и тялото."),
+    ("komplekti", "Комплекти и колекции от масла", "Готови подборки от масла, събрани по тема. Удобен начин да опитате няколко аромата наведнъж."),
+    ("grizha", "Грижа и ежедневие", "Серии за кожа, коса и тяло и ежедневни комплекси, всяка с общ характер."),
 ]
+COLLECTIONS = [
+    ("on-guard", "linii", "On Guard", "peach",
+     "Топла смес с див портокал, карамфил и канела, и цяла линия около нея за ръцете, устата и дома.",
+     "On Guard е една от най-обичаните смеси на dōTERRA: топъл, пикантен аромат на див портокал, карамфил, канела, евкалипт и розмарин. "
+     "Около нея има цяла линия: масло и рол-он, дражета, паста за зъби, пяна за ръце, почистващ концентрат и препарат за пране.",
+     [74, 101, 75, 142, 149, 152, 146, 148, 147, 150, 151, 153, 145, 143]),
+    ("deep-blue", "linii", "Deep Blue", "sky",
+     "Охлаждаща смес за масаж след натоварен ден, като масло, рол-он, лосион и стик.",
+     "Deep Blue е смес с копайба и розмарин, с приятно охлаждащо усещане при масаж след спорт или дълъг ден на крака. "
+     "Има я като масло, готов рол-он, кремообразен лосион Deep Blue Rub и удобен стик за чантата, а също и като комплект.",
+     [66, 68, 91, 133, 134, 217, 218, 135]),
+    ("serenity", "linii", "Serenity", "lav",
+     "Мека смес с лавандула за спокойни вечери и вечерния ритуал преди сън.",
+     "Serenity събира лавандула, кедрово дърво, римска лайка и други меки аромати. "
+     "Подходяща е за дифузера вечер, за масаж преди сън и за спокойна атмосфера у дома.",
+     [81, 137, 138, 139]),
+    ("air", "linii", "dōTERRA Air", "sky",
+     "Свеж аромат на мента, евкалипт и лимон: масло, рол-он, стик и дражета.",
+     "dōTERRA Air е бистър, ментов аромат с евкалипт, лимон и кардамон. "
+     "Обичат го за дифузера, за масаж на гърдите преди сън и за стика в чантата, когато искате глътка свежест.",
+     [58, 88, 130, 132, 131]),
+    ("zengest", "linii", "ZenGest", "sage",
+     "Смес с джинджифил, мента и резене и добавките от серията за храносмилането.",
+     "ZenGest е смес с джинджифил, мента, резене, кориандър и анасон. "
+     "Около нея dōTERRA прави рол-он, капсули и няколко хранителни добавки за храносмилането.",
+     [87, 107, 193, 190, 194, 191, 192]),
+    ("emocii", "komplekti", "Емоционална ароматерапия", "peach",
+     "Шест смеси за различни настроения, всяка и като готов рол-он.",
+     "Шест смеси, създадени за различни настроения: Cheer (ободряваща), Console (утешаваща), Forgive (обновяваща), "
+     "Motivate (окуражаваща), Passion (вдъхновяваща) и Peace (спокойна). Всяка има и рол-он версия, а цялата серия е събрана в комплекта Essential Aromatics.",
+     [62, 89, 65, 90, 70, 92, 73, 99, 76, 103, 78, 104, 110, 111]),
+    ("yoga", "komplekti", "Йога колекция", "sage",
+     "Align, Anchor и Arise за практика, медитация и спокойно начало на деня.",
+     "Три смеси, създадени за йога и медитация: Anchor за заземяване, Align за баланс и Arise за вдъхновение. "
+     "Можете да ги вземете поотделно или като колекция.",
+     [57, 56, 59, 112]),
+    ("touch", "komplekti", "Рол-он Touch", "lav",
+     "Масла, вече разредени с кокосово масло, в удобно шишенце с топче.",
+     "Серията Touch съдържа любими масла и смеси, вече разредени с фракционирано кокосово масло. "
+     "Нанасят се директно върху кожата, без да мерите капки, затова са удобни за начинаещи и за носене в чантата.",
+     [95, 105, 97, 93, 101, 88, 91, 107, 102, 94, 100, 106, 98, 96, 89, 90, 92, 99, 103, 104, 109, 111]),
+    ("deca", "komplekti", "За деца", "peach",
+     "Шест меки смеси в рол-он за детското ежедневие и добавки за деца.",
+     "Колекцията за деца съдържа шест меки смеси в рол-он: Calmer, Brave, Rescuer, Steady, Stronger и Thinker. "
+     "Към нея добавяме и хранителните добавки, правени специално за деца. Прочетете и как се разреждат маслата за деца.",
+     [113, 115, 114, 116, 117, 118, 119, 208, 209, 210]),
+    ("nachalni", "komplekti", "Комплекти за начало", "sky",
+     "Готови комплекти с най-използваните масла, удобни за първа поръчка.",
+     "Ако тепърва започвате, комплектът е най-лесният избор: няколко от най-използваните масла в едно. "
+     "Ето комплектите, с които повечето хора започват.",
+     [1, 108, 109, 110, 111, 112, 120]),
+    ("verage", "grizha", "Veráge", "peach",
+     "Четири стъпки грижа за лицето с растителни масла и етерично масло от безсмъртниче.",
+     "Veráge е серия за ежедневна грижа за лицето: клензър, тонер, хидратиращ серум с безсмъртниче и овлажняващ крем. "
+     "Може да се вземе поотделно или като пълна колекция.",
+     [154, 155, 156, 157, 158]),
+    ("hd-clear", "grizha", "HD Clear", "sky",
+     "Пяна, лосион и смес за чиста, свежа на вид кожа на лицето.",
+     "HD Clear е серия за кожа, склонна към несъвършенства: пяна за измиване, лосион за лице и смес за локално нанасяне. "
+     "Трите продукта се предлагат и като комплект.",
+     [168, 169, 170, 71, 171]),
+    ("spa", "grizha", "dōTERRA СПА", "sage",
+     "Душ-гел, лосиони, скраб, маска и балсам за устни за домашно спа.",
+     "Серията СПА е за грижа за тялото у дома: душ-гел, сапун, скраб, лосиони за ръце и тяло, маска и балсам за устни. "
+     "Ароматът идва от етерични масла.",
+     [172, 174, 180, 175, 125, 127, 178, 188, 173, 177, 179, 176]),
+    ("salon", "grizha", "Salon Essentials", "lav",
+     "Шампоан, балсам и серум за коса с етерични масла.",
+     "Salon Essentials е серия за грижа за косата: предпазващ шампоан, изглаждащ балсам и серум от корена до върха. "
+     "Има ги и като комплекти и мостри.",
+     [182, 184, 187, 181, 185, 186, 183]),
+    ("lifelong-vitality", "grizha", "Lifelong Vitality", "sage",
+     "Трите ежедневни хранителни добавки на dōTERRA, поотделно и в пакет.",
+     "Lifelong Vitality са трите основни ежедневни комплекса на dōTERRA: Alpha CRS+, Microplex VMz и омега комплекс xEO Mega или веганският vEO Mega. "
+     "Предлагат се поотделно и като пакет, включително веганска версия.",
+     [206, 207, 202, 203, 204, 205]),
+    ("za-zheni", "grizha", "За жени", "lav",
+     "Смеси и комплекси, създадени специално за жени.",
+     "Подборка от продукти на dōTERRA, създадени за жени: смесите ClaryCalm и Whisper и няколко хранителни комплекса.",
+     [213, 85, 216, 215, 214]),
+    ("smart-sassy", "grizha", "Smart & Sassy", "peach",
+     "Цитрусова смес с джинджифил и канела, като масло и като капсули.",
+     "Smart & Sassy е свежа смес с грейпфрут, лимон, мента, джинджифил и канела. "
+     "Добавя се към вода, а заедно с движение и балансирано хранене е част от активния начин на живот.",
+     [82, 211, 212]),
+]
+COLL_ICON = {"linii": "drop", "komplekti": "gift", "grizha": "leaf"}
+
 # „Пазарувай по повод“ – думи за търсене в каталога
 PURPOSES = [("Спокойствие", "спокой"), ("Ободряване", "ободр"), ("Свежест", "свеж"), ("Почистване у дома", "почиств"),
             ("Грижа за кожата", "кожата"), ("Коса", "коса"), ("Деца", "деца"), ("Цитрусови аромати", "цитрус"),
@@ -363,6 +450,12 @@ class Site:
             for c in p.get("also_in", []):
                 self.by_cat[c].append(p)
         self.byid = {p["id"]: p for p in prods}
+        self.coll_of = {}  # номер на продукт -> колекции, в които е
+        for c in COLLECTIONS:
+            bad = [i for i in c[6] if i not in self.byid]
+            assert not bad, (c[0], bad)
+            for i in c[6]:
+                self.coll_of.setdefault(i, []).append(c)
 
     # -- helpers -------------------------------------------------------------
     def ph(self, key, label):
@@ -410,6 +503,7 @@ class Site:
         cur = ' aria-current="page"'
         navh = (f'<a href="{r}{self.home}"{cur if active == "home" else ""}>Начало</a>'
                 + self.mega(r, active == "katalog")
+                + f'<a href="{r}kolektsii.html"{cur if active == "kolektsii" else ""}>Колекции</a>'
                 + "".join(f'<a href="{r}{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in nav[1:]))
         full_title = f"{title} | {brand}" if brand else title
         shop = CONFIG["shop_url"]
@@ -461,6 +555,7 @@ class Site:
   </div>
   <div class="foot-col"><p class="foot-h">Продукти</p>
     {''.join(f'<a href="{r}grupa/{g[0]}.html">{esc(g[1])}</a>' for g in GROUPS)}
+    <a href="{r}kolektsii.html">Колекции</a>
     <a href="{r}katalog.html">Целият каталог</a>
   </div>
   <div class="foot-col"><p class="foot-h">Научи</p>
@@ -540,7 +635,7 @@ class Site:
             cols.append(f'<div class="mega-col"><a class="mega-h" href="{r}grupa/{gslug}.html">{esc(gname)}</a>{links}</div>')
         me = (f'<div class="mega-me">{self.portrait_html(r, "mm-photo")}<b>Искате да научите повече?</b>'
               f'<span>Разгледайте маслата по аромат и по нужда, или прочетете ръководствата.</span>'
-              f'<a href="{r}masla.html">Масла от А до Я →</a><a href="{r}nuzhdi.html">Масла по нужда →</a><a href="{r}nauchi.html">Научи →</a></div>')
+              f'<a href="{r}kolektsii.html">Колекции →</a><a href="{r}masla.html">Масла от А до Я →</a><a href="{r}nuzhdi.html">Масла по нужда →</a><a href="{r}nauchi.html">Научи →</a></div>')
         return (f'<div class="mega-wrap"><button type="button" class="mega-btn" aria-expanded="false"'
                 f'{" data-current" if current else ""}>Продукти{ICONS["down"]}</button>'
                 f'<div class="mega"><div class="mega-in">{"".join(cols)}{me}</div>'
@@ -658,13 +753,11 @@ class Site:
 
         fav_h = self.rail("".join(self.card(byid[i], r) for i in TOP10 if i in byid), "rail cards-rail")
         lines = []
-        for cat, label, tone in LINES:
-            items = self.by_cat.get(cat) or []
-            if not items:
-                continue
-            imgs = "".join(f'<img src="images/{p["imgfile"]}" alt="">' for p in items[:2])
-            lines.append(f'<a class="line line-{tone}" href="kategoriya/{self.cat_slug[cat]}.html"><span class="line-imgs">{imgs}</span>'
-                         f'<span class="line-txt"><b>{esc(label)}</b><small>{len(items)} продукта</small></span></a>')
+        for c in COLLECTIONS:
+            items = self.coll_items(c)
+            imgs = "".join(f'<img src="images/{p["imgfile"]}" alt="">' for p in self.coll_cover(c, 2))
+            lines.append(f'<a class="line line-{c[3]}" href="kolektsiya/{c[0]}.html"><span class="line-imgs">{imgs}</span>'
+                         f'<span class="line-txt"><b>{esc(c[2])}</b><small>{len(items)} продукта</small></span></a>')
         lines_h = self.rail("".join(lines), "rail lines-rail")
 
         body = f"""
@@ -699,7 +792,7 @@ class Site:
 </section>
 
 <section class="wrap block">
-  <div class="head-row"><h2>Разгледайте по продуктова линия</h2><a href="katalog.html">Всички продукти →</a></div>
+  <div class="head-row"><div><p class="script">колекции</p><h2>Разгледайте по колекция</h2></div><a href="kolektsii.html">Всички колекции →</a></div>
   {lines_h}
 </section>
 
@@ -860,6 +953,76 @@ class Site:
 </section>"""
                 self.page(f"kategoriya/{self.cat_slug[c]}.html", c, body, 1, active="katalog")
 
+    # -- колекции ------------------------------------------------------------------
+    def coll_items(self, c):
+        """Продуктите на колекцията, без повтарящи се (в каталога някои продукти са по два пъти)."""
+        seen, out = set(), []
+        for i in c[6]:
+            p = self.byid[i]
+            k = (p["dname"], p["dtype"], p["size"])
+            if k not in seen:
+                seen.add(k)
+                out.append(p)
+        return out
+
+    def coll_cover(self, c, n=3):
+        """До n снимки за корицата, без еднакви (някои продукти в каталога споделят една обща снимка)."""
+        seen, out = set(), []
+        for p in self.coll_items(c):
+            h = hashlib.md5(open(p["imgsrc"], "rb").read()).hexdigest()
+            if h not in seen:
+                seen.add(h)
+                out.append(p)
+        return out[:n]
+
+    def coll_card(self, c, r):
+        slug, sec, name, tone, short = c[:5]
+        items = self.coll_items(c)
+        imgs = "".join(f'<img src="{r}images/{p["imgfile"]}" alt="" loading="lazy">' for p in self.coll_cover(c))
+        return (f'<a class="coll coll-{tone}" href="{r}kolektsiya/{slug}.html"><span class="coll-imgs">{imgs}</span>'
+                f'<span class="coll-txt"><b>{esc(name)}</b><span>{esc(short)}</span>'
+                f'<span class="coll-go">{len(items)} продукта →</span></span></a>')
+
+    def build_collections(self):
+        secs = []
+        for ss, sname, sdesc in COLL_SECTIONS:
+            cards = "".join(self.coll_card(c, "") for c in COLLECTIONS if c[1] == ss)
+            secs.append(f'<section class="block coll-sec" id="{ss}"><div class="head-row"><div><h2>{esc(sname)}</h2>'
+                        f'<p class="lead">{esc(sdesc)}</p></div></div><div class="colls">{cards}</div></section>')
+        jump = "".join(f'<a class="chip-link" href="#{ss}">{ICONS[COLL_ICON[ss]]}{esc(sname)}</a>' for ss, sname, _ in COLL_SECTIONS)
+        body = f"""
+<section class="photo photo-head" {self.photo("kolektsii", "")}><div class="wrap block">
+  <p class="eyebrow">Колекции</p>
+  <h1>Колекции на продуктите</h1>
+  <p class="lead">Продуктите на dōTERRA, събрани около една смес или една цел. Така виждате на едно място всичко от любимата си серия, от маслото до лосиона и рол-она.</p>
+</div></section>
+<section class="wrap block">
+  <div class="chip-links coll-jump">{jump}</div>
+  {''.join(secs)}
+  <p class="note">Търсите конкретен вид продукт? Вижте <a href="katalog.html">целия каталог</a> по категории или <a href="masla.html">маслата от А до Я</a>.</p>
+</section>"""
+        self.page("kolektsii.html", "Колекции на продуктите", body, 0,
+                  desc="Колекции на dōTERRA: On Guard, Deep Blue, Serenity, Air, рол-он Touch, за деца, Veráge, HD Clear, СПА и още.",
+                  active="kolektsii")
+        for c in COLLECTIONS:
+            r = "../"
+            slug, sec, name, tone, short, intro = c[:6]
+            items = self.coll_items(c)
+            others = "".join(f'<a class="chip-link" href="{o[0]}.html">{esc(o[2])}</a>' for o in COLLECTIONS if o[0] != slug)
+            sname = next(x[1] for x in COLL_SECTIONS if x[0] == sec)
+            body = f"""
+<section class="wrap block">
+  <nav class="crumbs" aria-label="Навигация"><a href="{r}{self.home}">Начало</a> / <a href="{r}kolektsii.html">Колекции</a> / <a href="{r}kolektsii.html#{sec}">{esc(sname)}</a></nav>
+  <div class="coll-head coll-{tone}">
+    <div class="coll-head-txt"><p class="eyebrow">Колекция · {len(items)} продукта</p><h1>{esc(name)}</h1><p class="lead">{esc(intro)}</p></div>
+    <div class="coll-head-imgs" aria-hidden="true">{''.join(f'<img src="{r}images/{p["imgfile"]}" alt="">' for p in self.coll_cover(c))}</div>
+  </div>
+  <div class="grid">{"".join(self.card(p, r) for p in items)}</div>
+  <p class="note">Описанията са по официалния каталог на dōTERRA. Информацията е с образователна цел и не е медицински съвет.</p>
+  <h2 class="h3">Други колекции</h2><div class="chip-links">{others}</div>
+</section>"""
+            self.page(f"kolektsiya/{slug}.html", f"Колекция {name}", body, 1, desc=short, active="kolektsii")
+
     # -- информация за маслата ---------------------------------------------------
     def oil_link(self, i, r):
         p = self.byid.get(i)
@@ -924,6 +1087,9 @@ class Site:
             if info: facts.append(("Ароматна група", f'<a href="{r}masla.html#{info["f"]}">{esc(FAM_NAME[info["f"]])}</a>'))
             if p["size"]: facts.append(("Разфасовка", esc(p["size"])))
             facts.append(("Категория", f'<a href="{r}kategoriya/{cs}.html">{esc(p["category"])}</a>'))
+            colls = self.coll_of.get(p["id"], [])
+            if colls:
+                facts.append(("Колекция", ", ".join(f'<a href="{r}kolektsiya/{c[0]}.html">{esc(c[2])}</a>' for c in colls)))
             facts_h = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
             bens = "".join(f"<li>{esc(b)}</li>" for b in p["benefits"])
             ben_title = "Включва" if p["category"] == "Комплекти и колекции" or p["description"].rstrip().endswith(":") else "Какво казва каталогът"
@@ -1270,6 +1436,7 @@ class Site:
             urls = [f"{base}/"] + [f"{base}/{u}" for u in ["katalog.html", "masla.html", "nuzhdi.html", "nauchi.html", "za-men.html", "kontakti.html"]]
             urls += [f"{base}/novini/{n['slug']}.html" for n in self.news]
             urls += [f"{base}/grupa/{g[0]}.html" for g in GROUPS]
+            urls += [f"{base}/kolektsii.html"] + [f"{base}/kolektsiya/{c[0]}.html" for c in COLLECTIONS]
             urls += [f"{base}/nauchi/{g['slug']}.html" for g in GUIDES]
             urls += [f"{base}/nuzhda/{n[0]}.html" for n in NEEDS]
             urls += [f"{base}/kategoriya/{s}.html" for s in self.cat_slug.values()]
@@ -1294,7 +1461,7 @@ def main():
     s = Site(prods, out, preview)
     s.news = []  # секцията „Новини“ е махната (2026-11-29); load_news остава за бъдеща употреба
     s.build_assets(os.path.join(here, "assets"), src)
-    s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories()
+    s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories(); s.build_collections()
     s.build_products(); s.build_static()
     s.build_start()
     s.build_learn(); s.build_az(); s.build_needs()
