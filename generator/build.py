@@ -810,7 +810,7 @@ class Site:
         body = f"""
 <section class="hero me-hero hero-photo" {self.photo("hero", r)}><div class="wrap hero-in">
   <div class="hero-txt">
-    <p class="script">{esc(self.brand())}</p>
+    <p class="script">{esc(CONFIG["tagline"] if CONFIG.get("hero_tagline") else self.brand())}</p>
     <h1>Здравейте, аз съм {esc(CONFIG['name'])}.<br>Тук ще научите всичко за етеричните масла.</h1>
     <p class="lead">Как ухае всяко масло, как се използва безопасно, с какво се съчетава и кое е подходящо за вас. Без сложни думи и без да е нужно да разбирате от масла.</p>
     <div class="actions"><a class="btn" href="nauchi.html"{' data-magnet' if CONFIG.get("magnetic_hero", True) else ''}>Започнете да учите</a><a class="btn ghost" href="masla.html">Масла от А до Я</a></div>
