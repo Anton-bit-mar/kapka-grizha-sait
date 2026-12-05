@@ -1277,3 +1277,11 @@ a, button, summary, .chip, .quiz-opt { -webkit-tap-highlight-color: transparent;
   .coll { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease; }
   .coll:hover { transform: translateY(-4px); box-shadow: var(--lift-sh); }
 }
+
+/* ---- Лого с разреден надпис в главни букви (профил logo_style: "caps") ---------- */
+.logo.logo--caps b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.32rem; letter-spacing: .2em; text-transform: uppercase; line-height: 1.15; }
+.logo.logo--caps small { letter-spacing: .03em; }
+.top.glass .logo.logo--caps b { font-size: 1.08rem; }
+@media (max-width: 440px) {
+  .logo.logo--caps b, .top.glass .logo.logo--caps b { font-size: .86rem; letter-spacing: .16em; max-width: 6.6em; line-height: 1.2; }
+}

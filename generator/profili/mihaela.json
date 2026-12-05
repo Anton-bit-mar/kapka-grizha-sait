@@ -26,5 +26,7 @@
       40
     ],
     "saturation": 1.0
-  }
+  },
+  "logo_dir": "mihaela-logo",
+  "logo_style": "caps"
 }

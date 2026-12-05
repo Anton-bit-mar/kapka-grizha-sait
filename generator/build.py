@@ -90,6 +90,11 @@ def load_profile(path):
     CONFIG.update(PROFILE.get("config", {}))
     if PROFILE.get("photo"):
         CONFIG["photo"] = "assets/" + os.path.basename(PROFILE["photo"])
+    # Собствено лого на профила: знак (mark.svg) + иконки (favicon.svg и PNG) в една папка
+    if PROFILE.get("logo_dir"):
+        global LOGO_SVG
+        with open(os.path.join(PROFILE["_dir"], PROFILE["logo_dir"], "mark.svg"), encoding="utf-8") as f:
+            LOGO_SVG = '<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">' + f.read().strip() + '</svg>'
 
 SITE_FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
               "&family=Lora:ital,wght@0,600;1,500&family=Onest:wght@400;500;600&display=swap")
@@ -578,7 +583,7 @@ class Site:
   <div class="util-links"><a href="{r}zapochni.html#test">Кое масло е за мен?</a><a href="{r}nauchi/bezopasnost.html">Безопасна употреба</a>{self.socials(r, "util-soc")}</div>
 </div></div>
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с {esc(CONFIG["name"])} · независим консултант на dōTERRA</small></span></a>
+  <a class="logo{' logo--' + PROFILE['logo_style'] if PROFILE.get('logo_style') else ''}" href="{r}{self.home}">{LOGO_SVG}<span><b>{brand_html}</b><small>с {esc(CONFIG["name"])} · независим консултант на dōTERRA</small></span></a>
   <form class="top-search" action="{r}katalog.html" method="get" role="search"><label class="sr" for="top-q">Търсене на масло или продукт</label><input id="top-q" name="q" type="search" placeholder="Търсете масло: лавандула, мента, рол-он…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">{ICONS["search"]}<ul class="suggest" id="suggest" role="listbox" aria-label="Предложения" hidden></ul></form>
   <a class="top-buy top-order" href="{esc(CONFIG["shop_url"])}" target="_blank" rel="noopener" title="Онлайн магазин на dōTERRA с {esc(CONFIG["name"])} като консултант">{ICONS["bag"]}<span>Поръчай</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menu-btn">Меню</button>
@@ -1468,6 +1473,9 @@ class Site:
                             cache[k] = tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
                         px[x, y] = cache[k] + (a_,)
                 im.save(p)
+        if PROFILE.get("logo_dir"):  # иконките на собственото лого са вече в точните цветове
+            for f in ("favicon.svg",) + icons:
+                shutil.copy(os.path.join(PROFILE["_dir"], PROFILE["logo_dir"], f), os.path.join(self.out, "assets", f))
         # favicon.ico в корена — браузърите го търсят там по подразбиране
         from PIL import Image
         Image.open(os.path.join(self.out, "assets", "favicon-48.png")).save(os.path.join(self.out, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
