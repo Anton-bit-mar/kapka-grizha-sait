@@ -53,6 +53,7 @@ CONFIG = {
 #   python3 build.py danni ../sait-mihaela --profile profili/mihaela.json
 # ---------------------------------------------------------------------------
 PROFILE = {}
+ICON_V = ""
 
 def _shift_hex(m, shift, lo, hi, sat):
     import colorsys
@@ -95,6 +96,10 @@ def load_profile(path):
         global LOGO_SVG
         with open(os.path.join(PROFILE["_dir"], PROFILE["logo_dir"], "mark.svg"), encoding="utf-8") as f:
             LOGO_SVG = '<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">' + f.read().strip() + '</svg>'
+        # ?v= към иконките, за да не показва браузърът старата иконка от кеша
+        global ICON_V
+        with open(os.path.join(PROFILE["_dir"], PROFILE["logo_dir"], "favicon.svg"), "rb") as f:
+            ICON_V = "?v=" + hashlib.md5(f.read()).hexdigest()[:8]
 
 SITE_FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
               "&family=Lora:ital,wght@0,600;1,500&family=Onest:wght@400;500;600&display=swap")
@@ -567,9 +572,9 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc or CONFIG['tagline'])}">
-<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{r}assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
+<link rel="icon" href="{r}assets/favicon.svg{ICON_V}" type="image/svg+xml">
+<link rel="icon" href="{r}assets/favicon-32.png{ICON_V}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png{ICON_V}">
 <meta name="theme-color" content="#fbf3e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
