@@ -27,7 +27,11 @@ python3 generator/build.py generator/danni sait-mihaela --profile generator/prof
 - `sait-mihaela/` е сайтът на Михаела „Beauty essence“ (коралови тонове).
 - `"magnetic_hero": true/false` включва или изключва магнитния бутон в началото. Работи само на компютър с мишка; на телефон бутонът е обикновен.
 - `"tilt_cards": true/false` включва или изключва 3D накланянето на картите с продукти (също само на компютър).
-- `"scroll_reveal": true/false` включва или изключва плавното появяване на секциите и картите при скролиране. Публикуването в GitHub Pages засяга само `sait/`.
+- `"scroll_reveal": true/false` включва или изключва плавното появяване на секциите и картите при скролиране. Публикуването в GitHub Pages тук засяга само `sait/`.
+
+## Публикуване на сайта на Михаела (beauty-essence.eu)
+
+`sait-mihaela/` се публикува от отделното хранилище `Anton-bit-mar/beauty-essence`: неговият workflow на всеки 2 часа взима `sait-mihaela/` от `main` тук и го качва в своя клон `gh-pages`. Може да се пусне и веднага от раздела Actions там (Run workflow).
 
 За да се направи PDF наръчникът, са нужни Node.js и Playwright.
 
