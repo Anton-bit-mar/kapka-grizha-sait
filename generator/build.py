@@ -120,14 +120,14 @@ GROUPS = [
     ("produktovi-linii", "Продуктови линии",
      "Серии, изградени около една смес: от етеричното масло до продукти за дома и тялото.",
      ["On Guard продукти", "Deep Blue продукти", "dōTERRA Serenity продукти",
-      "dōTERRA Air продукти", "HD Clear", "Smart & Sassy", "Healing Hands"]),
+      "dōTERRA Air продукти", "HD Clear", "MetaPWR", "Healing Hands"]),
     ("grizha", "Грижа за кожата, косата и тялото",
      "Козметика с етерични масла: лице, тяло, коса и лична хигиена.",
      ["Veráge грижа за кожата", "Основна грижа за кожата", "dōTERRA СПА",
       "Salon Essentials (грижа за косата)", "Лична грижа"]),
     ("dobavki", "Хранителни добавки",
-     "Ежедневни комплекси, добавки за храносмилането, за жени и за деца.",
-     ["Lifelong Vitality", "Храносмилане", "Специализирани хранителни добавки",
+     "Основи на уелнеса, ежедневни комплекси, добавки за храносмилането, за жени и за деца.",
+     ["Основи на уелнеса", "Lifelong Vitality", "Храносмилане", "Специализирани хранителни добавки",
       "dōTERRA за жени", "Хранителни добавки за деца"]),
     ("difuzeri", "Дифузери и основни продукти",
      "Дифузери, базово кокосово масло, капсули и други помощни продукти.",
@@ -254,11 +254,17 @@ COLLECTIONS = [
      "Смеси и комплекси, създадени специално за жени.",
      "Подборка от продукти на dōTERRA, създадени за жени: смесите ClaryCalm и Whisper и няколко хранителни комплекса.",
      [213, 85, 216, 215, 214]),
-    ("smart-sassy", "grizha", "Smart & Sassy", "peach",
-     "Цитрусова смес с джинджифил и канела, като масло и като капсули.",
-     "Smart & Sassy е свежа смес с грейпфрут, лимон, мента, джинджифил и канела. "
-     "Добавя се към вода, а заедно с движение и балансирано хранене е част от активния начин на живот.",
-     [82, 211, 212]),
+    ("osnovi-na-uelnesa", "grizha", "Основи на уелнеса", "sage",
+     "VMG+ и омега комплексите EO Mega+: новата основа за всеки ден.",
+     "„Основи на уелнеса“ е новата ежедневна основа на dōTERRA: VMG+ с витамини, минерали и зеленчуци в едно саше "
+     "и омега-3 комплексът EO Mega+ от скандинавско рибено масло, в сашета или в меки дражета.",
+     [219, 220, 221]),
+    ("metapwr", "grizha", "MetaPWR", "peach",
+     "Цитрусова смес с грейпфрут, мента и канела и добавки около нея в три лесни стъпки.",
+     "MetaPWR е системата на dōTERRA за жизненост и съзнателно хранене. Стъпка 1 е сместа MetaPWR (масло, меки дражета или мини перлички), "
+     "стъпка 2 е MetaPWR Assist преди най-обилното хранене, а стъпка 3 е MetaPWR Advantage с колаген и NMN. "
+     "Към нея са и MetaPWR Mito2Max за енергия и MetaPWR Recharge за хидратация.",
+     [222, 223, 224, 225, 226, 199, 227]),
 ]
 COLL_ICON = {"linii": "drop", "komplekti": "gift", "grizha": "leaf"}
 
@@ -282,6 +288,10 @@ SEARCH_ALIAS = {
     121: "diffuser", 122: "diffuser", 123: "diffuser", 124: "fractionated coconut oil", 126: "veggie caps",
     128: "deodorant", 146: "toothpaste", 148: "toothpaste", 182: "shampoo", 184: "conditioner",
     134: "deep blue rub samples мостри мостра", 133: "deep blue rub лосион крем", 217: "deep blue stick стик", 218: "deep blue kit комплект",
+    199: "metapwr mito2max мито", 219: "vmg+ vmg мултивитамин витамини минерали", 220: "eo mega омега омега-3 рибено масло",
+    221: "eo mega softgels омега омега-3 рибено масло дражета", 222: "metapwr метапауър smart sassy смарт сеси",
+    223: "metapwr softgels дражета", 224: "metapwr beadlets перлички", 225: "metapwr assist", 226: "metapwr advantage колаген",
+    227: "metapwr recharge електролити",
 }
 
 BUNDLE_ICON = {"vecher": "moon", "dom": "home", "sezon": "leaf", "deca": "star", "nachalo": "sprout"}
@@ -334,6 +344,7 @@ LATIN_FIX = {
     "PASTTENSE": "PastTense", "INTUNE": "InTune", "TERRASHIELD": "TerraShield",
     "AROMATOUCH": "AromaTouch", "ZENGEST": "ZenGest", "TRIEASE": "TriEase",
     "TERRAZYME": "TerraZyme", "SPA": "Spa", "XEO": "xEO", "VEO": "vEO",
+    "VMG": "VMG", "EO": "EO", "METAPWR": "MetaPWR", "NMN": "NMN",
 }
 CYR = re.compile(r"[А-Яа-яЁё]")
 
