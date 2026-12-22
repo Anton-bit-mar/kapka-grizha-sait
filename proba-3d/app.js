@@ -67,8 +67,8 @@ addEventListener('scroll', () => { ask ||= requestAnimationFrame(() => { ask = 0
 function frame() {
   if (!stage) return;
   if (inView) stage.frame(.5, .5, phone.matches ? 7.3 : 7.4, 2.55);
-  else if (phone.matches && innerHeight < 720) stage.frame(.5, .545, 12.4, 2.7);
-  else if (phone.matches) stage.frame(.5, .565, Math.max(10.2, 6.1 * innerHeight / innerWidth * .9), 2.7);
+  else if (phone.matches && innerHeight <= 790) stage.frame(.5, .545, 12.2, 2.7);
+  else if (phone.matches) stage.frame(.5, .55, Math.max(10.6, 6.1 * innerHeight / innerWidth * .9), 2.7);
   else { const w = innerWidth / innerHeight; stage.frame(w > 1.3 ? .67 : .7, .475, 8.1, 2.65); }
 }
 addEventListener('resize', () => { frame(); tell(); });

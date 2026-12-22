@@ -185,7 +185,7 @@ footer p{max-width:80ch}
 @media(max-width:820px){
   :root{--head:60px}
   body{font-size:17px}
-  .brand{font-size:18px;gap:8px}.brand span{max-width:8.5em}
+  .brand{font-size:18px;gap:8px}.brand span{max-width:7.4em}
   .btn.small{padding:0 16px}
   .pin{min-height:500px}
   .hero{top:10px;transform:none;left:20px;right:20px;width:auto;gap:12px}
@@ -193,7 +193,8 @@ footer p{max-width:80ch}
   .hello{font-size:16px;line-height:1.35;gap:12px}
   .hello img{width:52px;height:52px}
   .hero .acts{display:none}
-  .now{left:20px;right:20px;width:auto;bottom:72px;justify-content:space-between}
+  .now{left:20px;right:20px;width:auto;bottom:72px;gap:0 8px;justify-content:space-between}
+  .now .link{font-size:15px}
   .now-a{font-size:21px}
   .picker{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
   .picker::-webkit-scrollbar{display:none}
@@ -224,7 +225,7 @@ footer p{max-width:80ch}
   .btn.small{padding:0 13px;font-size:16px}
   .top{gap:4px;padding-inline:14px}
 }
-@media(max-width:820px) and (max-height:720px){
+@media(max-width:820px) and (max-height:790px){
   .now-a{display:none}
   .now{gap:0 8px}.now .link{font-size:14.5px}
   .use{top:8px;gap:6px}.use h2{font-size:34px}
