@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Капка грижа всеки ден, пробна 3D версия</title>
+<meta name="claude:search" content="Пробна версия на информационен сайт за етерични масла на български. Избирате масло, въртите 3D шишето му и цветът на етикета оцветява страницата. Има каталог с търсене, масла по аромат и по нужда, 3D дифузер за комбинации и ръководства за безопасна употреба. Essential oils guide website with interactive 3D bottles.">
+<meta name="description" content="Как ухае всяко етерично масло, как се използва безопасно и кое е подходящо за вас.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Към съдържанието</a>
+<header class="top">
+  <a class="brand" href="#nachalo">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5c9 12 17 21 17 32a17 17 0 0 1-34 0C15 26 23 17 32 5z" fill="currentColor"/><path d="M32 47c-1-9 2-16 10-20-1 9-4 16-10 20zM32 47c0-8-3-13-9-16 0 8 3 13 9 16z" fill="var(--bg)"/></svg>
+    <span>Капка грижа всеки ден</span>
+  </a>
+  <nav id="menu" aria-label="Основно меню">
+    <a href="#aromati">По аромат</a>
+    <a href="#nuzhdi">По нужда</a>
+    <a href="#difuzer">Дифузер</a>
+    <a href="#nauchi">Научи</a>
+    <a href="#petya">За Петя</a>
+    <a href="#katalog">Каталог</a>
+  </nav>
+  <a class="icon" href="#katalog" data-search aria-label="Търсене на масло или продукт"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></a>
+  <a class="btn small" data-shop href="https://doterra.me/SlIUDs" target="_blank" rel="noopener">Поръчай</a>
+  <button class="icon burger" aria-expanded="false" aria-controls="menu" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</header>
+
+<main id="main">
+<div id="home">
+  <section class="story" id="nachalo" aria-label="Начало">
+    <div class="pin">
+      <div class="stagebox" id="herobox"><canvas id="stage" role="img" aria-label="3D модел на шише с етерично масло. Плъзнете, за да го завъртите."></canvas><img class="still" alt=""></div>
+      <div class="hero">
+        <h1>Научете маслата капка по капка</h1>
+        <p class="hello"><img src="petya-s.jpg" width="56" height="56" alt="Петя"><span>Аз съм Петя. Тук ще разберете как ухае всяко масло, как се използва безопасно и кое е подходящо за вас.</span></p>
+        <p class="acts"><a class="btn" href="#aromati">Разгледайте маслата</a><a class="link" href="#nuzhdi">Изберете по нужда</a></p>
+      </div>
+      <div class="now" aria-live="polite"><p class="now-a"></p><a class="link now-l"></a><button class="link flip" type="button">Обърнете шишето</button></div>
+      <div class="picker" role="group" aria-label="Изберете масло"></div>
+      <div class="uses"></div>
+    </div>
+  </section>
+
+  <section class="white" id="aromati">
+    <div class="wrap">
+      <h2>Кой аромат ви харесва?</h2>
+      <div class="tabs scroll" role="group" aria-label="Ароматна група"></div>
+      <p class="lead" id="fam-d"></p>
+    </div>
+    <div class="wall" id="fam-wall"></div>
+  </section>
+
+  <section class="tone" id="nuzhdi">
+    <div class="wrap">
+      <h2>Какво искате да почувствате?</h2>
+      <div class="needs"></div>
+    </div>
+  </section>
+
+  <section class="white" id="difuzer">
+    <div class="wrap mix">
+      <div class="mixbox"><canvas id="mixer" role="img" aria-label="3D модел на дифузер. Парата взема цвета на избраните масла."></canvas></div>
+      <div class="mixside">
+        <h2>Смесете аромат за дифузера</h2>
+        <p class="lead">Изберете до четири масла и вижте как парата сменя цвета си.</p>
+        <div class="mixpick" role="group" aria-label="Масла за дифузера"></div>
+        <div class="mixout" aria-live="polite"></div>
+        <h3>Комбинации за начало</h3>
+        <div class="presets"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone" id="nauchi">
+    <div class="wrap">
+      <h2>Научете основите</h2>
+      <div class="guides"></div>
+    </div>
+  </section>
+
+  <section class="white" id="petya">
+    <div class="wrap about">
+      <img src="petya.jpg" width="900" height="1200" loading="lazy" alt="Петя, независим консултант на dōTERRA">
+      <div>
+        <h2>Здравейте, аз съм Петя</h2>
+        <p class="lead">Помагам на хората да открият етеричните масла спокойно и безопасно, с лично отношение към всеки въпрос.</p>
+        <ul>
+          <li>Избираме заедно продукти според вашите нужди и бюджет.</li>
+          <li>Разказвам ви за аромата и употребата на всяко масло.</li>
+          <li>Давам ви идеи и рецепти за безопасна ежедневна употреба.</li>
+        </ul>
+        <p>Имате въпрос? Пишете ми, отговарям лично.</p>
+        <p class="acts"><a class="btn" href="viber://chat?number=%2B359889944094">Пишете ми във Viber</a><span class="tel">+359 889 944 094</span></p>
+        <p class="acts"><a class="link" href="https://www.instagram.com/pety_sy/" target="_blank" rel="noopener">Instagram @pety_sy</a><a class="link" href="https://www.facebook.com/petya.ganozova" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="view" hidden tabindex="-1"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Капка грижа всеки ден</p>
+    <p>Петя, независим консултант (Wellness Advocate) на dōTERRA. Телефон и Viber: +359 889 944 094</p>
+    <p>Това е личен сайт на независим консултант и не е официален сайт на dōTERRA. dōTERRA, CPTG Certified Pure Tested Grade и имената на продуктите са търговски марки на dōTERRA Holdings, LLC.</p>
+    <p>Информацията тук е с образователна цел и не е медицински съвет. Продуктите не са предназначени да диагностицират, лекуват или предотвратяват заболявания. При бременност, кърмене, хронични състояния или прием на лекарства се консултирайте с лекар.</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
