@@ -200,7 +200,7 @@ export class Mixer extends Base {
   set(colors, added) {
     const m = new THREE.Color(0, 0, 0);
     colors.forEach(c => m.add(new THREE.Color(c)));
-    if (colors.length) { m.multiplyScalar(1 / colors.length); this.target.copy(m).lerp(new THREE.Color('#fff'), .6); }
+    if (colors.length) { m.multiplyScalar(1 / colors.length); this.target.copy(m).lerp(new THREE.Color('#fff'), .45); }
     this.want = colors.length ? .6 + colors.length * .16 : 0;
     if (added) { const d = drop(); d.material.color.set(added); d.material.emissive.set(added); d.position.set(0, 6.2, 0); d.scale.setScalar(1.5); this.scene.add(d); this.falling.push(d); }
     if (!this.raf) this.draw(0);

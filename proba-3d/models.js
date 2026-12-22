@@ -496,7 +496,7 @@ export function mist(n = 90) {
     // малко зърно, за да няма ивици при наслагване
     const d = x.getImageData(0, 0, 64, 64); for (let i = 3; i < d.data.length; i += 4) d.data[i] *= .7 + rnd() * .6; x.putImageData(d, 0, 0); });
   const g = new Group(), ps = Array.from({ length: n }, (_, i) => {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0, toneMapped: false }));
     s.userData = { o: i / n, a: rnd() * 6.28, r: between(.1, 1), k: between(.8, 1.3) }; g.add(s); return s;
   });
   g.userData.update = (t, amount) => ps.forEach(s => {

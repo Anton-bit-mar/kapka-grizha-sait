@@ -8,3 +8,9 @@
 
 Преглед: `python3 -m http.server` в тази папка.
 Библиотека: three.js 0.180 (MIT), шрифт Sofia Sans (OFL).
+
+## Сегашният сайт с 3D (v-saita/)
+
+`python3 proba-3d/v-saita/build.py /tmp/sait-3d` строи сегашния сайт с вградени 3D анимации (начална, страници на маслата, дифузер).
+Ползва `generator/build.py` без промяна в него, така че `sait/` остава същият. `--kasi` дава къси имена на файловете за преглед.
+Растенията в `v-saita/ill/` са снимани от 3D моделите с `render.html` и `render.js`.
