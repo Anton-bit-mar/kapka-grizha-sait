@@ -146,3 +146,7 @@
   .s3-now { gap: 10px; } .s3-now h2 { font-size: 2.1rem; } .live .s3-pick p { display: none; } .live .s3-pick { bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .bok { animation: none; } }
+
+/* само в прегледа: продуктите без 3D са на една страница и се показва избраният */
+.s3-one { display: none; scroll-margin-top: 170px; }
+.s3-one:target { display: block; }

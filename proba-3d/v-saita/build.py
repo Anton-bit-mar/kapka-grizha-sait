@@ -125,6 +125,32 @@ class Site3D(B.Site):
                 os.remove(os.path.join(self.out, f))
 
 
+def merge_others(s):
+    """Прегледът побира до 512 файла: продуктите без 3D отиват на една страница, produkti/drugi.html#p121."""
+    ids = [p["id"] for p in s.p if p["id"] not in DATA]
+    folder, arts = os.path.join(s.out, "produkti"), []
+    for i in ids:
+        f = os.path.join(folder, f"{i}.html")
+        html = open(f, encoding="utf-8").read()
+        a, z = html.index('<article class="wrap block product">'), html.index("\n</main>")
+        arts.append(f'<div class="s3-one" id="p{i}">{html[a:z]}</div>')
+        shell = html[:a], html[z:]
+        os.remove(f)
+    page = shell[0] + "\n".join(arts) + shell[1]
+    page = re.sub(r"<title>.*?</title>", "<title>Продукти</title>", page, count=1)
+    open(os.path.join(folder, "drugi.html"), "w", encoding="utf-8").write(page)
+    alt = "|".join(map(str, ids))
+    for f in glob.glob(s.out + "/**/*.html", recursive=True):
+        t = open(f, encoding="utf-8").read()
+        n = re.sub(rf"produkti/({alt})\.html", r"produkti/drugi.html#p\1", t)
+        if n != t:
+            open(f, "w", encoding="utf-8").write(n)
+    f = os.path.join(s.out, "assets", "site.js")
+    t, k = re.subn(r"produkti/' \+ ([\w.\[\]]+) \+ '\.html", r"produkti/' + page3d(\1) + '", open(f, encoding="utf-8").read())
+    assert k == 4, k
+    open(f, "w", encoding="utf-8").write(f"function page3d(i) {{ return {json.dumps(ids)}.indexOf(+i) < 0 ? i + '.html' : 'drugi.html#p' + i; }}\n" + t)
+
+
 def main():
     out = os.path.abspath(sys.argv[1])
     assert not os.path.exists(out) or os.path.exists(os.path.join(out, "assets", "3d")), "папката съществува и не е от този скрипт"
@@ -142,6 +168,8 @@ def main():
     for f in ("home", "catalog", "groups", "categories", "collections", "products", "static", "start", "learn", "az", "needs"):
         getattr(s, "build_" + f)()
     s.assets_3d()
+    if "--kasi" in sys.argv:
+        merge_others(s)
     print("ok", len(glob.glob(out + "/**/*.*", recursive=True)), "файла,", len(DATA), "масла с 3D ->", out)
 
 
