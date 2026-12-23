@@ -11,8 +11,17 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function dispose(o) {
   o.traverse(m => {
     m.geometry?.dispose();
-    for (const k of [m.material].flat()) if (k) { k.map?.dispose(); k.dispose(); }
+    for (const k of [m.material].flat()) if (k) { for (const t of new Set([k.map, k.bumpMap])) if (t && !t.userData.shared) t.dispose(); k.dispose(); }
   });
+}
+
+// тъмното петно там, където предметът опира в масата, и топлото петно от светлина през стъклото
+let spot;
+function touch(w, d, color, opacity, x = 0, z = 0) {
+  spot ||= (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 6, 64, 64, 64); [[0, 1], [.45, .8], [.66, .36], [.85, .08], [1, 0]].forEach(([s, a]) => r.addColorStop(s, `rgba(255,255,255,${a})`)); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.userData.shared = true; return t; })();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: spot, color, transparent: true, opacity, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, .006, z); m.renderOrder = -1; m.userData.o = opacity;
+  return m;
 }
 
 class Base {
@@ -22,7 +31,7 @@ class Base {
     r.toneMapping = THREE.NeutralToneMapping;
     r.toneMappingExposure = 1.02;
     r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = THREE.PCFShadowMap   /* с радиус: сянката е мека */;
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     this.scene = new THREE.Scene();
     this.scene.environment = studioEnv(r);
@@ -30,9 +39,9 @@ class Base {
     this.camera = new THREE.PerspectiveCamera(26, 1, 1, 60);
     const key = new THREE.DirectionalLight(0xfff3e2, 2.5);
     key.position.set(-5.5, 9, 6.5); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.setScalar(matchMedia('(max-width: 820px)').matches ? 1024 : 2048);
     Object.assign(key.shadow.camera, { left: -6, right: 6, top: 7, bottom: -4, near: 1, far: 26 });
-    key.shadow.radius = 5; key.shadow.normalBias = .03;
+    key.shadow.radius = matchMedia('(max-width: 820px)').matches ? 3.5 : 6; key.shadow.normalBias = .03;
     const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(6, 4, 5);
     this.scene.add(key, fill);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMaterial({ opacity: .26 }));
@@ -92,6 +101,7 @@ export class Stage extends Base {
     this.yaw = 0; this.vel = 0; this.goal = 0; this.idle = 9; this.px = 0; this.py = 0;
     this.leaving = [];
     this.vessels = null; this.allow = [true, true, true];
+    this.under = touch(3, 3, '#2a1408', .62); this.glow = touch(3.4, 1.5, '#ff9a2e', .26, 2.0, -1.15); this.glow.rotation.z = .55; this.scene.add(this.under, this.glow);
     this.drop = drop(); this.drop.visible = false; this.scene.add(this.drop);
     this.bindDrag();
   }
@@ -110,7 +120,8 @@ export class Stage extends Base {
   flip() { this.goal = this.goal ? 0 : Math.PI; this.vel = 0; this.idle = 99; return !!this.goal; }
   setOil(p, instant) {
     if (this.oil === p) return;
-    this.oil = p;
+    this.oil = p; this.floor.material.color.set(p.pal.deep).multiplyScalar(.45);
+    const k = p.m === 'bottle' ? 1 : .66; this.under.scale.setScalar(k); this.glow.scale.setScalar(k);
     this.allow = ['A', 'T', 'K'].map(k => p.o.u.includes(k));
     if (this.item) this.leaving.push({ item: this.item, plants: this.plants, a: this.age });
     this.item = p.m === 'bottle' ? bottle(p) : rollOn(p);
@@ -124,7 +135,7 @@ export class Stage extends Base {
   setStory(t) { this.t = t; if (t > 0 && !this.vessels) this.makeVessels(); if (!this.raf && this.ready && this.visible) this.draw(0); }
   makeVessels() {
     this.vessels = [diffuser(), coconut(), tumbler()];
-    this.vessels.forEach(v => { v.visible = false; this.scene.add(v); });
+    this.vessels.forEach((v, i) => { v.visible = false; v.add(touch([4.5, 3.4, 2.9][i], [4.5, 3.4, 2.9][i], '#2a1408', .55)); this.scene.add(v); });
   }
   // k: 0 = прибрано, 1 = на място
   pose(plants, age, out) {
@@ -156,6 +167,7 @@ export class Stage extends Base {
     it.rotateY(this.yaw * (1 - open) + sway + this.px * .35 * (1 - open));
     const c = smooth(0, .42, open);
     u.cap.position.set(-c * 1.5, c * 2.4, 0); u.cap.rotation.set(0, c * 9, c * .7); u.cap.scale.setScalar(Math.max(.001, 1 - smooth(.55, 1, c))); u.cap.visible = c < .99;
+    for (const s of [this.under, this.glow]) s.material.opacity = s.userData.o * (1 - smooth(0, .06, t)) * clamp(enter);
     this.pose(this.plants, this.age, smooth(.02, .17, t));
     // старото масло си тръгва
     this.leaving = this.leaving.filter(l => {
@@ -192,7 +204,7 @@ export class Stage extends Base {
 export class Mixer extends Base {
   constructor(canvas) {
     super(canvas);
-    this.dif = diffuser(); this.scene.add(this.dif);
+    this.dif = diffuser(); this.dif.add(touch(4.5, 4.5, '#2a1408', .55)); this.scene.add(this.dif);
     this.color = new THREE.Color('#fff'); this.target = new THREE.Color('#fff');
     this.amount = 0; this.want = 0; this.falling = []; this.glow = 0;
   }
