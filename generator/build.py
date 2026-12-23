@@ -42,6 +42,7 @@ CONFIG = {
     # Отзиви: [{"name": "Мария, София", "text": "..."}]
     "testimonials": [],
     "scroll_reveal": True,  # True = секциите и картите плавно изплуват при скролиране
+    "site_3d": True,  # True = 3D шише, дифузер и плавно скролване (site3d.py и tri_d/)
     "tilt_cards": True,  # True = картите с продукти се накланят към мишката (само на компютър)
     "magnetic_hero": True,  # True = магнитен главен бутон в началото (само на компютър с мишка)
     "site_url": "https://kapka-grizha.com",  # собственият домейн (sitemap, robots, CNAME за GitHub Pages)
@@ -1561,7 +1562,11 @@ def main():
         load_profile(sys.argv[sys.argv.index("--profile") + 1])
     here = os.path.dirname(os.path.abspath(__file__))
     prods = load(src)
-    s = Site(prods, out, preview)
+    if CONFIG.get("site_3d"):
+        from site3d import Site3D
+        s = Site3D(prods, out, preview)
+    else:
+        s = Site(prods, out, preview)
     s.news = []  # секцията „Новини“ е махната (2026-11-29); load_news остава за бъдеща употреба
     s.build_assets(os.path.join(here, "assets"), src)
     s.build_home(); s.build_catalog(); s.build_groups(); s.build_categories(); s.build_collections()

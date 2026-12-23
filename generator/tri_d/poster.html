@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Готови картинки на 3D сцените</title>
+<style>
+@font-face{font-family:"Sofia Sans Semi Condensed";src:url(fonts/sofia-sans-semi-condensed-latin-ext-wght-normal.woff2);font-weight:1 1000;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Sofia Sans Semi Condensed";src:url(fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2);font-weight:1 1000;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans Semi Condensed";src:url(fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2);font-weight:1 1000;unicode-range:U+0301,U+0400-045F,U+2116}
+</style>
+<script type="module">
+// Снима първия кадър на сцената за всяко масло (пуска се от poster.js).
+import { env } from './models.js';
+import { Stage, Mixer } from './scene.js';
+env.low = location.hash === '#m';
+const W = env.low ? 840 : 1200, H = W * .7;   // 12 на 8.4 единици
+await Promise.all(['500', '700'].map(w => document.fonts.load(`${w} 40px "Sofia Sans Semi Condensed"`, 'dōTERRA Лимон')));
+const s = new Stage(new OffscreenCanvas(W, H), 1); s.hold = true; s.size(W, H); s.frame(.5, .5, 8.4);
+window.shoot = async p => {
+  s.setOil(p, true); s.settle(1); s.age = 9; s.update(0, 0); s.renderer.shadowMap.needsUpdate = true; s.renderer.render(s.scene, s.camera);
+  return pack(s.canvas);
+};
+const pack = async c => {
+  const b = await c.convertToBlob({ type: 'image/webp', quality: .72 }), a = new Uint8Array(await b.arrayBuffer());
+  let t = ''; for (let i = 0; i < a.length; i += 8192) t += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(t);
+};
+window.dif = async colors => {
+  const m = new Mixer(new OffscreenCanvas(W * .8, W * .56), 1); m.hold = true; m.size(W * .8, W * .56); m.frame(.5, .5, 6.9, 2.35); m.set(colors); m.update(0, 6); m.renderer.shadowMap.needsUpdate = true; m.renderer.render(m.scene, m.camera);
+  return pack(m.canvas);
+};
+window.ready = 1;
+</script>
