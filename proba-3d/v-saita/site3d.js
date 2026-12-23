@@ -57,9 +57,9 @@ if (story) {
   const frame = () => {
     if (!stage) return;
     const w = stage.canvas.clientWidth / stage.canvas.clientHeight;
-    if (!story.classList.contains('live')) stage.frame(.5, .5, 8, 2.6);
-    else if (phone.matches) stage.frame(.5, .625, Math.max(innerHeight <= 740 ? 13.6 : 12.6, 5.9 / w), 2.7);
-    else stage.frame(w > 1.3 ? .69 : .72, .495, 9, 2.65);
+    if (!story.classList.contains('live')) stage.frame(.5, .5, 8.3, 2.2);
+    else if (phone.matches) stage.frame(.5, innerHeight <= 740 ? .615 : .605, Math.max(innerHeight <= 740 ? 15.6 : 14.4, 6.9 / w), 2.25);
+    else stage.frame(w > 1.3 ? .69 : .72, .46, 10.2, 2.1);
   };
   $('.s3-pick', story).addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -80,7 +80,7 @@ if (story) {
 const prod = $('.s3-prod');
 if (prod) near(prod, ({ Stage }) => {
   const stage = live.stage = new Stage($('canvas', prod)), flip = $('.s3-flip', prod);
-  const fit = () => { const w = prod.clientWidth / prod.clientHeight; stage.frame(.5, .47, Math.max(8, 7.6 / w), 2.55); };
+  const fit = () => { const w = prod.clientWidth / prod.clientHeight; stage.frame(.5, .47, Math.max(8, 7.6 / w), 2.2); };
   fit(); addEventListener('resize', fit);
   stage.setOil(oils[prod.dataset.oil]);
   prod.classList.add('on'); $('.s3-tools', prod).hidden = false;

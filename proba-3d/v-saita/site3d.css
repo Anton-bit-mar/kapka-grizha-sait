@@ -150,3 +150,6 @@
 /* само в прегледа: продуктите без 3D са на една страница и се показва избраният */
 .s3-one { display: none; scroll-margin-top: 170px; }
 .s3-one:target { display: block; }
+
+/* нисък телефон: шишето слиза под картата с текста */
+@media (max-width: 820px) and (max-height: 740px) { .telling .s3-stage { translate: 0 13svh; } }

@@ -1,6 +1,6 @@
 // Сцените: Stage (шишето и историята на капката) и Mixer (дифузерът).
 import * as THREE from './lib/three.module.min.js';
-import { studioEnv, bottle, rollOn, flora, drop, diffuser, coconut, tumbler, mist } from './models.js';
+import { studioEnv, bottle, rollOn, flora, drop, diffuser, coconut, tumbler, mist, soil, stump, groundFor, GROUND_H } from './models.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -8,6 +8,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const back = x => 1 + 2.3 * Math.pow(x - 1, 3) + 1.3 * Math.pow(x - 1, 2);   // леко прехвърляне при влизане
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const instantly = age => age >= 9 && age < 9.05;
 function dispose(o) {
   o.traverse(m => {
     m.geometry?.dispose();
@@ -37,13 +38,14 @@ class Base {
     this.scene.environment = studioEnv(r);
     this.scene.environmentIntensity = .62;
     this.camera = new THREE.PerspectiveCamera(26, 1, 1, 60);
-    const key = new THREE.DirectionalLight(0xfff3e2, 2.5);
+    const key = new THREE.DirectionalLight(0xfff0d8, 3);
     key.position.set(-5.5, 9, 6.5); key.castShadow = true;
     key.shadow.mapSize.setScalar(matchMedia('(max-width: 820px)').matches ? 1024 : 2048);
     Object.assign(key.shadow.camera, { left: -6, right: 6, top: 7, bottom: -4, near: 1, far: 26 });
     key.shadow.radius = matchMedia('(max-width: 820px)').matches ? 3.5 : 6; key.shadow.normalBias = .03;
     const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(6, 4, 5);
-    this.scene.add(key, fill);
+    // дневна светлина: топло слънце, небе отгоре и отразено от земята
+    this.scene.add(key, fill, new THREE.HemisphereLight(0xd6ebff, 0xb99a78, .45));
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMaterial({ opacity: .26 }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; this.floor = floor;
     this.scene.add(floor);
@@ -101,7 +103,9 @@ export class Stage extends Base {
     this.yaw = 0; this.vel = 0; this.goal = 0; this.idle = 9; this.px = 0; this.py = 0;
     this.leaving = [];
     this.vessels = null; this.allow = [true, true, true];
-    this.under = touch(3, 3, '#2a1408', .62); this.glow = touch(3.4, 1.5, '#ff9a2e', .26, 2.0, -1.15); this.glow.rotation.z = .55; this.scene.add(this.under, this.glow);
+    this.grounds = {}; this.gk = 0;
+    this.under = touch(3, 3, '#2a1408', .62); this.glow = touch(3.4, 1.5, '#ff9a2e', .2, 2.0, -1.15); this.glow.rotation.z = .55; this.scene.add(this.under, this.glow);
+    this.base = touch(8.2, 5.6, '#2a1408', .6); this.scene.add(this.base);
     this.drop = drop(); this.drop.visible = false; this.scene.add(this.drop);
     this.bindDrag();
   }
@@ -122,6 +126,8 @@ export class Stage extends Base {
     if (this.oil === p) return;
     this.oil = p; this.floor.material.color.set(p.pal.deep).multiplyScalar(.45);
     const k = p.m === 'bottle' ? 1 : .66; this.under.scale.setScalar(k); this.glow.scale.setScalar(k);
+    this.tone = new THREE.Color(p.pal.c); this.gkind = groundFor(p.pl);
+    if (!this.grounds[this.gkind]) { const g = this.grounds[this.gkind] = this.gkind === 'soil' ? soil() : stump(); g.userData.k = 0; this.scene.add(g); }
     this.allow = ['A', 'T', 'K'].map(k => p.o.u.includes(k));
     if (this.item) this.leaving.push({ item: this.item, plants: this.plants, a: this.age });
     this.item = p.m === 'bottle' ? bottle(p) : rollOn(p);
@@ -136,6 +142,12 @@ export class Stage extends Base {
   makeVessels() {
     this.vessels = [diffuser(), coconut(), tumbler()];
     this.vessels.forEach((v, i) => { v.visible = false; v.add(touch([4.5, 3.4, 2.9][i], [4.5, 3.4, 2.9][i], '#2a1408', .55)); this.scene.add(v); });
+  }
+  // след капката водата или маслото в съда поема цвета на етикета
+  dye(u, hit) {
+    if (!u.water) return;
+    u.pure ||= [u.water.color.clone(), u.water.emissive.clone()];
+    u.water.color.copy(u.pure[0]).lerp(this.tone, hit * .6); u.water.emissive.copy(u.pure[1]).lerp(this.tone, hit * .6);
   }
   // k: 0 = прибрано, 1 = на място
   pose(plants, age, out) {
@@ -167,6 +179,16 @@ export class Stage extends Base {
     it.rotateY(this.yaw * (1 - open) + sway + this.px * .35 * (1 - open));
     const c = smooth(0, .42, open);
     u.cap.position.set(-c * 1.5, c * 2.4, 0); u.cap.rotation.set(0, c * 9, c * .7); u.cap.scale.setScalar(Math.max(.001, 1 - smooth(.55, 1, c))); u.cap.visible = c < .99;
+    // основата: при смяна на маслото се сменя, при разказа потъва и подът се вдига на нейно място
+    const sink = smooth(.0, .16, t); let k = 0;
+    for (const [n, g] of Object.entries(this.grounds)) {
+      const want = n === this.gkind ? 1 : 0, u = g.userData;
+      u.k = instantly(this.age) ? want : clamp(u.k + (want ? dt : -dt) * 2.6);
+      const q = (u.k < 1 && want ? Math.max(0, back(u.k)) : u.k) * (1 - sink);
+      g.visible = q > .02; g.scale.setScalar(Math.max(.001, q)); k = Math.max(k, Math.min(1, u.k) * (1 - sink));
+    }
+    this.floor.position.y = -GROUND_H * (1 - sink); this.base.position.y = this.floor.position.y + .006;
+    this.base.material.opacity = this.base.userData.o * k;
     for (const s of [this.under, this.glow]) s.material.opacity = s.userData.o * (1 - smooth(0, .06, t)) * clamp(enter);
     this.pose(this.plants, this.age, smooth(.02, .17, t));
     // старото масло си тръгва
@@ -187,7 +209,7 @@ export class Stage extends Base {
         v.visible = rise > .01 && Math.abs(x) < 6.9;
         v.position.set(x, (rise - 1) * 5, 0); v.rotation.y = x * .35 + (i === 2 ? -.5 : 0);
         const q = clamp((t - (A + W * i)) / W), grow = smooth(.08, .3, q), ok = this.allow[i], fall = clamp((q - .32) / .2), hit = ok ? clamp((q - .52) / .3) : 0, y0 = 3.42, y1 = v.userData.top;
-        v.userData.ripples?.userData.update(hit);
+        v.userData.ripples?.userData.update(hit); this.dye(v.userData, hit);
         if (v.userData.mist) { v.userData.mist.userData.update(time, ok ? smooth(.5, .72, q) : 0); v.userData.slit.material.emissiveIntensity = .3 + hit * 1.6; }
         if (ok && q > .08 && q < .53 && Math.abs(x) < .4) {
           this.drop.visible = true;
@@ -212,7 +234,8 @@ export class Mixer extends Base {
   set(colors, added) {
     const m = new THREE.Color(0, 0, 0);
     colors.forEach(c => m.add(new THREE.Color(c)));
-    if (colors.length) { m.multiplyScalar(1 / colors.length); this.target.copy(m).lerp(new THREE.Color('#fff'), .45); }
+    this.dyeTo ||= new THREE.Color('#58c4ea'); this.dyeTo.set('#58c4ea');
+    if (colors.length) { m.multiplyScalar(1 / colors.length); this.dyeTo.lerp(m, .8); this.target.copy(m).lerp(new THREE.Color('#fff'), .45); }
     this.want = colors.length ? .6 + colors.length * .16 : 0;
     if (added) { const d = drop(); d.material.color.set(added); d.material.emissive.set(added); d.position.set(0, 6.2, 0); d.scale.setScalar(1.5); this.scene.add(d); this.falling.push(d); }
     if (!this.raf) this.draw(0);
@@ -223,12 +246,13 @@ export class Mixer extends Base {
     const u = this.dif.userData;
     u.mist.userData.update(time, this.amount);
     u.mist.children.forEach(s => s.material.color.copy(this.color));
+    if (this.dyeTo) u.water.color.lerp(this.dyeTo, k); u.water.emissive.copy(u.water.color); u.ripples.userData.update(this.hit = Math.min(1, (this.hit ?? 1) + dt * .9));
     u.slit.material.emissive.copy(this.color); u.slit.material.color.copy(this.color); u.slit.material.emissiveIntensity = .25 + this.amount * .8 + this.glow * 2;
     this.dif.rotation.y = calm ? 0 : Math.sin(time * .3) * .25;
     this.falling = this.falling.filter(d => {
       d.userData.v = (d.userData.v || 0) + dt * 14; d.position.y -= d.userData.v * dt; d.scale.y = 1.5 + d.userData.v * .05;
       if (d.position.y > u.top) return true;
-      this.glow = 1; this.scene.remove(d); dispose(d); return false;
+      this.glow = 1; this.hit = 0; this.scene.remove(d); dispose(d); return false;
     });
   }
 }

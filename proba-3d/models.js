@@ -351,12 +351,12 @@ export function drop() {
 }
 
 /* ---------- листа и клонки ---------- */
-function leaf(len, wid, { bend = .25, cup = .25, serr = 0, tip = 1, vein = .8, base = '#4f8a35', light = '#8fbf5c', n = 14, m = 8, wave = .05 } = {}) {
+function leaf(len, wid, { bend = .25, cup = .25, serr = 0, tip = 1, vein = .8, base = '#4f8a35', light = '#8fbf5c', n = 14, m = 8, wave = .05, puff = 0 } = {}) {
   const pos = [], col = [], uv = [], idx = [], a = new Color(base), b = new Color(light), c = new Color(), old = new Color('#a98f3f'), ph = rnd() * 6.28, twist = between(-.22, .22);
   for (let i = 0; i <= n; i++) {
     const u = i / n, w = wid * Math.pow(Math.sin(Math.PI * Math.pow(u, tip === 1 ? .8 : tip)), .85) * (1 + serr * ((i % 2) - .5));
     for (let j = 0; j <= m; j++) {
-      const v = j / m * 2 - 1, x = v * w, z = bend * len * u * u * .6 - cup * w * v * v + wave * wid * Math.sin(u * 9 + ph + v * 1.3) * v * v, t = twist * u;
+      const v = j / m * 2 - 1, x = v * w, z = bend * len * u * u * .6 - cup * w * v * v + wave * wid * Math.sin(u * 9 + ph + v * 1.3) * v * v + puff * w * Math.abs(Math.sin((u * 11 - Math.abs(v) * 1.9) * Math.PI / 2)) * Math.sin(Math.min(1, Math.abs(v) * 1.15) * Math.PI), t = twist * u;
       pos.push(x * Math.cos(t) - z * Math.sin(t), u * len * (1 - bend * bend * .3 * u), z * Math.cos(t) + x * Math.sin(t));
       c.copy(a).lerp(b, Math.max(0, 1 - Math.abs(v) * 5) * vein * .35 + Math.abs(v) * .24 + u * .15);
       if (vein) c.lerp(old, .3 * Math.pow(u, 5) + .12 * Math.pow(Math.abs(v), 6));
@@ -374,7 +374,7 @@ function leaf(len, wid, { bend = .25, cup = .25, serr = 0, tip = 1, vein = .8, b
 const stem = (c, r, color, seg = 24) => [new THREE.TubeGeometry(c, seg, r, 7), color];
 
 // клонка: стъбло и листа по него
-function sprig({ height = 4, lean = .5, pairs = 7, make, from = .12, spread = .95, cross = true, r = .035, color = '#6d8f43', size = u => 1 - u * .55, single = false }) {
+function sprig({ height = 4, lean = .5, pairs = 7, make, from = .12, spread = .95, cross = true, r = .035, color = '#6d8f43', size = u => 1 - u * .55, single = false, crown = 4 }) {
   const c = curve([[0, 0, 0], [lean * .2, height * .4, .05], [lean * .6, height * .75, -.05], [lean, height, .1]]);
   const parts = [stem(c, r, color)], up = new Vector3();
   for (let i = 0; i < pairs; i++) {
@@ -386,8 +386,14 @@ function sprig({ height = 4, lean = .5, pairs = 7, make, from = .12, spread = .9
       const g = make(), z = new Vector3(0, 1, 0).sub(dir.clone().multiplyScalar(dir.y)).normalize(), xx = new Vector3().crossVectors(dir, z);
       const m4 = new THREE.Matrix4().makeBasis(xx, dir, z), s = size(u) * between(.85, 1.1);
       g.applyMatrix4(m4.scale(new Vector3(s, s, s)).setPosition(p));
-      parts.push([g, null, between(.74, 1.14)]);
+      parts.push([g, null, between(.8, 1.14)]);
     }
+  }
+  // млади листа на върха: по-малки, по-светли и почти изправени
+  const top = c.getPoint(1), up1 = c.getTangent(1);
+  for (let i = 0; i < crown; i++) {
+    const a = i / crown * 6.283 + .4, d = new Vector3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(i % 2 ? .35 : .7).add(up1).normalize();
+    parts.push([place(make(), top, d, Math.PI / 2 - a, size(1) * (i % 2 ? .45 : .7)), null, 1.22]);
   }
   return parts;
 }
@@ -471,7 +477,7 @@ function fruitGeo(r, long, a = 0, b = Math.PI) {
   return g;
 }
 function cutTexture(rind, flesh) {
-  const f = new Color(flesh), hex = (to, k) => '#' + f.clone().lerp(new Color(to), k).getHexString(), lite = hex('#fff', .3), deep = hex('#a33a00', .22);
+  const f = new Color(flesh), hex = (to, k) => '#' + f.clone().lerp(new Color(to), k).getHexString(), lite = hex('#fff', .14), deep = hex('#c84a00', .24);
   const paint = bump => (x, S) => {
     const c = S / 2, k = S / 512, seed = [];
     x.fillStyle = bump ? '#888' : rind; x.fillRect(0, 0, S, S);
@@ -489,7 +495,7 @@ function cutTexture(rind, flesh) {
         const a = a0 + (a1 - a0) * rt(), q = 40 + 185 * Math.sqrt(rt()), l = rb(16, 40) * k, w = rb(3.5, 7.5) * k, [X, Y] = at(a, q);
         x.save(); x.translate(X, Y); x.rotate(a + rb(-.12, .12));
         const g = x.createLinearGradient(-l, 0, l * .6, 0), al = rb(.25, .6);
-        if (bump) { g.addColorStop(0, 'rgba(110,110,110,0)'); g.addColorStop(1, `rgba(235,235,235,${al})`); } else { const v = rt() > .72 ? '255,255,240' : (f.clone().multiplyScalar(.8).getStyle().match(/\d+/g) || []).slice(0, 3).join(); g.addColorStop(0, `rgba(${v},0)`); g.addColorStop(1, `rgba(${v},${al * .7})`); }
+        if (bump) { g.addColorStop(0, 'rgba(110,110,110,0)'); g.addColorStop(1, `rgba(235,235,235,${al})`); } else { const v = rt() > .84 ? '255,255,240' : (f.clone().multiplyScalar(.8).getStyle().match(/\d+/g) || []).slice(0, 3).join(); g.addColorStop(0, `rgba(${v},0)`); g.addColorStop(1, `rgba(${v},${al * .7})`); }
         x.fillStyle = g; x.beginPath(); x.moveTo(-l, 0); x.quadraticCurveTo(l * .2, -w * 1.5, l * .6, 0); x.quadraticCurveTo(l * .2, w * 1.5, -l, 0); x.fill();
         x.strokeStyle = bump ? 'rgba(30,30,30,.4)' : 'rgba(255,255,255,.2)'; x.lineWidth = k; x.stroke(); x.restore();
       }
@@ -521,7 +527,7 @@ export function citrusParts(rind, flesh = rind, long = 0) {
 /* ---------- цветя ---------- */
 // роза: венчелистчета, които се обвиват едно около друго
 function rose(color) {
-  const parts = [], base = new Color(color).multiplyScalar(.7), edge = new Color(color).lerp(new Color('#ff8fa6'), .22), c = new Color(), n = 12, m = 14;
+  const parts = [], base = new Color(color).multiplyScalar(.7), edge = new Color(color).lerp(new Color('#ff5f80'), .15), c = new Color(), n = 12, m = 14;
   [[5, .78, 1.75, .5, .34], [5, .6, 1.75, .66, .2], [4, .44, 2.1, .78, .11], [3, .29, 2.7, .84, .05], [2, .16, 4, .86, 0]].forEach(([count, R, span, h, flare], k) => {
     for (let q = 0; q < count; q++) {
       const pos = [], col = [], uv = [], idx = [], a0 = q / count * 6.283 + k * .9 + between(-.12, .12), ph = rnd() * 6, hh = h * between(.93, 1.06);
@@ -629,8 +635,9 @@ function clove() {
   for (let i = 0; i < 4; i++) { const a = i * 1.571; parts.push([place(new THREE.ConeGeometry(.055, .24, 5), new Vector3(Math.cos(a) * .13, .63, Math.sin(a) * .13), new Vector3(Math.cos(a), .8, Math.sin(a))), '#4f2714']); }
   return mesh(parts, barkMat());
 }
-function logSlice(r, h) {
-  const rings = canvasTexture(512, 512, x => {
+function logSlice(r, h, px = 512) {
+  const rings = canvasTexture(px, px, x => {
+    x.scale(px / 512, px / 512);
     x.fillStyle = '#e2bd8a'; x.fillRect(0, 0, 512, 512);
     for (let i = 26; i > 0; i--) { x.strokeStyle = i % 4 ? 'rgba(150,92,45,.38)' : 'rgba(120,66,28,.62)'; x.lineWidth = between(1.5, 5); x.beginPath(); for (let a = 0; a <= 64; a++) { const t = a / 64 * 6.283, q = i * 9 + 5 * Math.sin(t * 3 + i * .15) + 3 * Math.sin(t * 5 + 1); x.lineTo(256 + q * Math.cos(t), 256 + q * Math.sin(t)); } x.stroke(); }
     // влакна от сърцевината навън, пукнатини и по-тъмна ивица при кората
@@ -649,14 +656,14 @@ function logSlice(r, h) {
 export function flora(spec) {
   const [kind, c1, c2] = spec.split(':'), g = new Group();
   const add = (o, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => { const h = new Group(); o.rotation.set(rx, ry, rz); o.scale.multiplyScalar(s); h.add(o); h.position.set(x, y, z); g.add(h); return h; };
-  const mintLeaf = () => leaf(1.35, .46, { serr: .13, base: '#2a7a3a', light: '#7cc063', cup: .22, bend: .4, n: 20 });
-  const basilLeaf = () => leaf(1.3, .5, { base: '#3a8530', light: '#8cc455', cup: .35, bend: .45 });
-  const roundLeaf = () => leaf(1.0, .46, { base: '#5f9488', light: '#a9cdbd', cup: .3, bend: .2, tip: 1 });
+  const mintLeaf = () => leaf(1.4, .5, { serr: .1, base: '#2b8a3c', light: '#86cf62', cup: .2, bend: .45, n: 26, m: 10, puff: .1 });
+  const basilLeaf = () => leaf(1.35, .56, { base: '#3f9432', light: '#98d257', cup: .4, bend: .5, n: 22, m: 10, puff: .13 });
+  const roundLeaf = () => leaf(1.05, .5, { base: '#5fa08f', light: '#b4dccb', cup: .3, bend: .2, tip: 1 });
   const greens = make => {
-    add(mesh(sprig({ height: 4.6, lean: -1.3, pairs: 7, make })), -.7, 0, -1.1, 0, 0, .12);
-    add(mesh(sprig({ height: 4.1, lean: 1.4, pairs: 7, make })), .75, 0, -1.2, 0, 0, -.12);
-    add(mesh(sprig({ height: 3, lean: -.9, pairs: 5, make })), -1.35, 0, -.2, 0, .6, .3);
-    add(mesh(sprig({ height: 2.7, lean: .9, pairs: 5, make })), 1.4, 0, -.1, 0, -.6, -.35);
+    add(mesh(sprig({ height: 4.6, lean: -1.3, pairs: 9, make })), -.7, 0, -1.1, 0, 0, .12);
+    add(mesh(sprig({ height: 4.1, lean: 1.4, pairs: 9, make })), .75, 0, -1.2, 0, 0, -.12);
+    add(mesh(sprig({ height: 3, lean: -.9, pairs: 7, make })), -1.35, 0, -.2, 0, .6, .3);
+    add(mesh(sprig({ height: 2.7, lean: .9, pairs: 7, make })), 1.4, 0, -.1, 0, -.6, -.35);
     add(mesh([[make()], [make().rotateY(2.2).rotateZ(.9).translate(.2, 0, .1)]]), 1.5, .12, 1.3, -1.25, .5, 0, .8);
     add(mesh([[make()]]), -1.7, .1, 1.35, -1.3, .2, .6, .75);
   };
@@ -668,20 +675,20 @@ export function flora(spec) {
       add(f.slice, -1.95, .8 * k, 1.25, 1.3, 0, .42, k * .86);
       const f2 = citrusParts(c1, c2 || c1, lemon);
       add(f2.whole, 1.15, .92 * k, -1.7, 0, 1.2, lemon ? 1.4 : -.3, k);
-      add(f2.slice, .95, .1, 1.95, .05, 0, 0, k * .72);
+      add(f2.slice, 1.0, .1, 1.5, .05, 0, 0, k * .72);
       break;
     }
     case 'spike':
       for (let i = 0; i < 13; i++) { const s = i - 6, x = s * .2; add(spikeSprig(between(4.3, 5.7) - Math.abs(s) * .16, s * .24, c1), x, 0, between(-1.7, -.85), 0, 0, -s * .035); }
-      add(spikeSprig(3.3, .2, c1), 4.1, .16, .9, 0, .12, 1.42, .95);
-      add(spikeSprig(3, -.2, c1), 3.75, .16, 1.5, 0, -.05, 1.5, .9);
+      add(spikeSprig(2.7, .2, c1), 3.0, .2, 1.0, 0, .12, 1.42, .82);
+      add(spikeSprig(2.5, -.2, c1), 2.75, .2, 1.5, 0, -.05, 1.5, .78);
       break;
     case 'mint': greens(mintLeaf); break;
     case 'basil': greens(basilLeaf); break;
     case 'eucalyptus': greens(roundLeaf); break;
     case 'needle':
       for (let i = 0; i < 7; i++) { const s = i - 3; add(needles(between(3.6, 5), s * .5, { rows: 24 }), s * .36, 0, between(-1.6, -.9), 0, 0, -s * .06); }
-      add(needles(2.6, .2, { rows: 16 }), 1.5, .3, 1.1, 0, -.3, -1.42); break;
+      add(needles(1.7, .2, { rows: 12 }), 1.2, .3, 1.2, 0, -.2, -1.42); break;
     case 'grass':
       for (let i = 0; i < 26; i++) { const s = (i / 25 - .5) * 2; add(mesh([[leaf(between(3.6, 5.6), .1, { bend: between(.15, .5), cup: 1, base: '#5f8f35', light: '#b4cf6a', tip: .5, n: 18 })]]), s * 1.3, 0, between(-1.6, -.8), 0, s * 1.3 + between(-.5, .5), -s * .28); } break;
     case 'conifer':
@@ -696,7 +703,7 @@ export function flora(spec) {
       add(flower(c1, o), -1.75, .75, .3, .9, .3, .35, 1.15); add(flower(c1, o), 1.75, .7, .55, .95, -.3, -.3, 1.05); add(flower(c1, o), -1.25, 2.6, -1.1, .9, 0, .4); add(flower(c1, o), 1.35, 3.3, -1.2, .9, 0, -.4, 1.1); add(flower(c1, o), 2.35, 1.7, -.9, .9, 0, -.5, .85); add(flower(c1, o), -2.4, 1.75, -1, .9, 0, .5, .8);
       add(mesh(sprig({ height: 3.6, lean: 1.2, pairs: 5, make: lf })), .5, 0, -1.5, 0, 0, -.1); add(mesh(sprig({ height: 3, lean: -1.2, pairs: 5, make: lf })), -.5, 0, -1.5, 0, 0, .12); add(mesh([[lf()]]), 1.2, .08, 1.6, -1.4, 0, -.9); break;
     }
-    case 'daisy': for (let i = 0; i < 9; i++) { const s = i - 4; add(daisy(c1, between(2.9, 4.9), s * .36), s * .3, 0, between(-1.6, -.7), 0, 0, -s * .06, 1.1); } add(daisy(c1, 1.9, .2), 3.75, .15, .9, 0, .2, 1.35, 1.1); break;
+    case 'daisy': for (let i = 0; i < 9; i++) { const s = i - 4; add(daisy(c1, between(2.9, 4.9), s * .36), s * .3, 0, between(-1.6, -.7), 0, 0, -s * .06, 1.1); } add(daisy(c1, 1.5, .2), 2.8, .2, 1.1, 0, .2, 1.35, 1.1); break;
     case 'resin':
       [[-1.75, .5, .1, .62], [-1.25, .3, 1.2, .38], [-2.3, .28, .95, .34], [1.7, .55, .2, .66], [2.35, .32, .8, .4], [1.25, .3, 1.35, .36], [1.95, .22, 1.6, .26], [-1.8, .2, 1.75, .24], [-2.6, .42, -.4, .5]].forEach(([x, y, z, r], i) => add(resin(c1, r, i * 1.7 + 1), x, y, z, i, i * 2));
       add(mesh(sprig({ height: 4.2, lean: 1.3, pairs: 8, make: () => leaf(1.15, .27, { base: '#4f7a3c', light: '#9cbb70', cup: .15 }), color: '#7b5a3c', r: .06 })), .5, 0, -1.4, 0, 0, -.1); add(mesh(sprig({ height: 3.8, lean: -1.3, pairs: 7, make: () => leaf(1.15, .27, { base: '#4f7a3c', light: '#9cbb70', cup: .15 }), color: '#7b5a3c', r: .06 })), -.5, 0, -1.4, 0, 0, .12); break;
@@ -714,6 +721,108 @@ export function flora(spec) {
       add(mesh(sprig({ height: 4.4, lean: 1.4, pairs: 6, make: mk })), .5, 0, -1.4, 0, 0, -.1); add(mesh(sprig({ height: 4, lean: -1.4, pairs: 6, make: mk })), -.5, 0, -1.4, 0, 0, .12); break;
     }
   }
+  return g;
+}
+
+/* ---------- парче земя и пън: основата, на която стои шишето ---------- */
+// Разрез като в обяснителните 3D филмчета: трева, пръст с корени, глина и чакъл.
+export const GROUND_H = .95;
+const GW = 3.05, GD = 1.95, layerAt = [.13, .5, .75];       // дълбочина, на която започва всеки слой
+const layerWave = (u, k) => .022 * Math.sin(u * 5.1 + k * 2) + .014 * Math.sin(u * 13.7 + k * 5) + .008 * Math.sin(u * 31 + k);
+const soilSheet = bump => (x, w, h) => {
+  const y = (u, k) => (layerAt[k] + layerWave(u, k)) * h, S = w / 16;      // 16 единици обиколка в една фактура
+  const band = (k, fill) => { x.beginPath(); x.moveTo(0, h); for (let X = 0; X <= w; X += 4) x.lineTo(X, k < 0 ? 0 : y(X / S, k)); x.lineTo(w, h); x.closePath(); x.fillStyle = fill; x.fill(); };
+  if (bump) { cloud(x, w, h, { from: 16, to: 512, mid: 120, amp: 100, sx: 4 }); }
+  else {
+    band(-1, '#4b7a2a'); band(0, '#4a2a18'); band(1, '#c0622a'); band(2, '#77706a');
+    const c = document.createElement('canvas'); c.width = w; c.height = h; cloud(c.getContext('2d'), w, h, { from: 8, to: 256, mid: 150, amp: 95, sx: 4 });
+    x.globalCompositeOperation = 'soft-light'; x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-over';
+  }
+  const blob = (X, Y, a, b, ang, fill) => { x.fillStyle = fill; x.beginPath(); x.ellipse(X, Y, a, b, ang, 0, 7); x.fill(); };
+  // бучки в пръстта и глината
+  for (let i = 0; i < 5200; i++) {
+    const u = rt() * 16, k = rt() > .45 ? 0 : 1, X = u * S, Y = y(u, k) + rt() * (y(u, k + 1) - y(u, k)), r = rb(1, 5.5), on = rt() > .5;
+    blob(X, Y, r * rb(1, 1.6), r, rt() * 3, bump ? (on ? `rgba(240,240,240,${rb(.15, .5)})` : `rgba(10,10,10,${rb(.2, .6)})`) : k ? (on ? `rgba(236,146,84,${rb(.2, .5)})` : `rgba(110,44,14,${rb(.15, .45)})`) : (on ? `rgba(126,80,48,${rb(.2, .55)})` : `rgba(24,11,5,${rb(.2, .6)})`));
+  }
+  // речни камъчета, подредени плътно
+  for (let i = 0; i < 2600; i++) {
+    const u = rt() * 16, X = u * S, y0 = y(u, 2), Y = y0 + 5 + Math.pow(rt(), .9) * (h - y0), r = rb(4, 13), a = rt() * 3, v = rb(105, 205) | 0, warm = rb(-6, 20) | 0;
+    blob(X + 1.5, Y + 2.5, r * 1.25 + 1.5, r + 1.5, a, bump ? 'rgba(0,0,0,.75)' : 'rgba(30,22,18,.75)');
+    blob(X, Y, r * 1.25, r, a, bump ? '#9a9a9a' : `rgb(${v + warm},${v},${v - warm})`);
+    blob(X - r * .25, Y - r * .3, r * .7, r * .45, a, bump ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.2)');
+  }
+  // тънки корени, които слизат от тревата
+  for (let i = 0; i < 110; i++) {
+    let X = rt() * w, Y = rb(.1, .2) * h, a = 1.57 + rb(-.5, .5), n = rb(10, 34) | 0, q = rb(1.6, 5);
+    for (let j = 0; j < n; j++) { const e = X + Math.cos(a) * 9, f = Y + Math.sin(a) * 9; x.strokeStyle = bump ? 'rgba(255,255,255,.8)' : `rgba(${j % 3 ? '214,184,140' : '176,138,94'},.9)`; x.lineCap = 'round'; x.lineWidth = q * (1 - j / n) + .7; x.beginPath(); x.moveTo(X, Y); x.lineTo(e, f); x.stroke(); X = e; Y = f; a += rb(-.45, .45) + (1.57 - a) * .15; }
+  }
+  // сянка под тревата и под всеки слой
+  if (!bump) for (let k = 0; k < 3; k++) for (let j = 0; j < 7; j++) { x.strokeStyle = 'rgba(20,8,2,.09)'; x.lineWidth = 4 + j * 5; x.beginPath(); for (let X = 0; X <= w; X += 8) x.lineTo(X, y(X / S, k) + 3); x.stroke(); }
+};
+const soilMap = once(() => sheet(4096, 512, soilSheet(false), { color: true })), soilBump = once(() => sheet(4096, 512, soilSheet(true)));
+const turfMap = once(() => sheet(512, 512, (x, w, h) => { cloud(x, w, h, { from: 8, to: 128, mid: 120, amp: 60 }); x.globalCompositeOperation = 'color'; x.fillStyle = '#4d8a2c'; x.fillRect(0, 0, w, h); }, { color: true }));
+// контур със заоблени ъгли; предната страна е отрязана равно
+function outline(n = 260) {
+  const out = [], r = 1.15, sides = [[GW - r, GD - .35, .35, 0], [-GW + r, GD - .35, .35, 1], [-GW + r, -GD + r, r, 2], [GW - r, -GD + r, r, 3]], sh = new THREE.Shape();
+  sh.moveTo(GW, 0); sh.lineTo(GW, GD - .35); sh.quadraticCurveTo(GW, GD, GW - .35, GD); sh.lineTo(-GW + .35, GD); sh.quadraticCurveTo(-GW, GD, -GW, GD - .35);
+  sh.lineTo(-GW, -GD + r); sh.absarc(-GW + r, -GD + r, r, Math.PI, Math.PI * 1.5); sh.lineTo(GW - r, -GD); sh.absarc(GW - r, -GD + r, r, -Math.PI / 2, 0); sh.lineTo(GW, 0);
+  const pts = sh.getSpacedPoints(n), len = sh.getLength();
+  pts.forEach((p, i) => out.push([p.x, p.y, i / n * len]));
+  return out;
+}
+export function soil() {
+  const g = new Group(), rim = outline(), n = rim.length - 1, rows = 12, pos = [], uv = [], idx = [];
+  for (let j = 0; j <= rows; j++) for (let i = 0; i <= n; i++) {
+    const [x, z, l] = rim[i], v = j / rows, u = (i === n ? 0 : l), q = 1 + (j ? .007 * Math.sin(u * 7 + j * 2.1) + .005 * Math.sin(u * 19 + j * 3.3) : 0) - .012 * v;
+    pos.push(x * q, -v * GROUND_H, z * q); uv.push(l / 16, 1 - v);
+    if (i < n && j < rows) { const k = j * (n + 1) + i; idx.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1); }
+  }
+  const wall = new THREE.BufferGeometry();
+  wall.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); wall.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); wall.setIndex(idx); wall.computeVertexNormals();
+  g.add(shadow(new Mesh(wall, new MeshStandardMaterial({ map: soilMap(), bumpMap: soilBump(), bumpScale: 5, roughness: .93, side: THREE.DoubleSide }))));
+  const top = new THREE.ShapeGeometry(new THREE.Shape(rim.slice(0, -1).map(([x, z]) => new THREE.Vector2(x, z)))).rotateX(Math.PI / 2), t = top.attributes.uv;
+  for (let i = 0; i < t.count; i++) t.setXY(i, t.getX(i) * .3, t.getY(i) * .3);
+  const turf = new Mesh(top, new MeshStandardMaterial({ map: turfMap(), roughness: .95, side: THREE.DoubleSide })); turf.receiveShadow = true; turf.geometry.attributes.normal.array.forEach((_, i, a) => { a[i] = i % 3 === 1 ? 1 : 0; });
+  g.add(turf);
+  // трева: ниска около шишето, по ръба се навежда навън
+  const blade = tint(leaf(.3, .02, { bend: .5, cup: .5, vein: 0, base: '#ffffff', light: '#ffffff', n: 3, m: 1, tip: .5 }), (c, x, y) => c.setRGB(.6, .62, .5).lerp(new Color(1.05, 1.05, 1), step(0, .24, y))), N = innerWidth < 821 ? 2600 : 4200;
+  blade.computeVertexNormals(); blade.attributes.normal.array.forEach((v, i, a) => { a[i] = i % 3 === 1 ? .85 : v * .5; });
+  const im = new THREE.InstancedMesh(blade, new MeshStandardMaterial({ vertexColors: true, roughness: .6, side: THREE.DoubleSide }), N), o = new THREE.Object3D(), c = new Color(), greens = ['#4f9a2c', '#6fb83a', '#3c8228', '#92c94a'];
+  o.rotation.order = 'YXZ';
+  for (let i = 0; i < N; i++) {
+    let x, z, out = 0, yaw = rt() * 6.283;
+    if (i < N * .3) { const e = rim[(rt() * n) | 0], k = rb(.965, 1.0); x = e[0] * k; z = e[1] * k; out = rb(.3, 1.25); yaw = Math.abs(z) > GD - .15 ? (z > 0 ? 0 : Math.PI) + rb(-.5, .5) : Math.atan2(x, z) + rb(-.5, .5); }
+    else do { x = rb(-GW, GW); z = rb(-GD, GD); } while (Math.hypot(Math.max(0, Math.abs(x) - GW + 1.1), Math.max(0, -z - GD + 1.1)) > 1.05);
+    const near = Math.hypot(x, z), k = near < 1.02 ? 0 : rb(.55, 1) * (.55 + .45 * step(1, 1.5, near)) * (z > .4 ? .72 : 1);
+    o.position.set(x, -.015, z); o.rotation.set(out || rb(-.05, .5), yaw, 0); o.scale.set(1.1, k || .001, k || .001); o.updateMatrix();
+    im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.set(greens[(rt() * 4) | 0]).multiplyScalar(rb(.8, 1.1)));
+  }
+  im.receiveShadow = true; g.add(im);
+  // няколко истински камъчета, които се подават от разреза
+  const st = new THREE.InstancedMesh(lump(.075, .08, 2), new MeshStandardMaterial({ roughness: .7, bumpMap: noiseTex(), bumpScale: 1.5 }), 90);
+  for (let i = 0; i < 90; i++) {
+    const e = rim[(rt() * n) | 0], u = e[2], deep = i < 74, y = deep ? rb(layerAt[2] + layerWave(u, 2) + .06, .97) : rb(.22, .62), s = rb(.5, 1.35) * (deep ? 1 : .6);
+    o.position.set(e[0] * .99, -y * GROUND_H, e[1] * .985); o.rotation.set(rt() * 6, rt() * 6, rt() * 6); o.scale.set(s * 1.25, s * .85, s); o.updateMatrix();
+    st.setMatrixAt(i, o.matrix); const v = rb(.42, .74); st.setColorAt(i, c.setRGB(v * 1.05, v, v * .92, THREE.SRGBColorSpace));
+  }
+  g.add(shadow(st));
+  return g;
+}
+// отрязан пън за плодове, смоли и подправки
+export function stump() {
+  const g = logSlice(1, GROUND_H, 1024);
+  g.scale.set(GW * 1.02, 1, GD * 1.08); g.position.y = -GROUND_H / 2;
+  const w = new Group(); w.add(g); return w;
+}
+export const groundFor = spec => /^(citrus|resin|ginger|cinnamon|clove|log)/.test(spec) ? 'stump' : 'soil';
+
+/* ---------- разрези: тяло без един резен отпред, с плоски стени ---------- */
+const CUT0 = .95, CUT1 = Math.PI * 2 - .42;          // отворът гледа към зрителя и малко надясно
+function sliced(profile, mat, faceMat = mat, seg = 96) {
+  const g = new Group();
+  g.add(shadow(new Mesh(new THREE.LatheGeometry(profile.map(p => new THREE.Vector2(p[0], p[1])), seg, CUT0, CUT1 - CUT0), mat)));
+  const face = new THREE.ShapeGeometry(new THREE.Shape(profile.map(p => new THREE.Vector2(p[0], p[1]))));
+  for (const a of [CUT0, CUT1]) { const m = new Mesh(face, faceMat); m.rotation.y = a - Math.PI / 2; m.receiveShadow = true; g.add(m); }
   return g;
 }
 
@@ -744,15 +853,36 @@ export function diffuser() {
     }
     for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(70,34,12,${rb(.12, .45)})`; x.fillRect(rt() * w, rt() * h, rb(5, 26), rb(.6, 1.6)); }   // пори
   }, { color: true, rx: 2 });
-  const base = shadow(new Mesh(lathe([[0, .03], [1.34, .03], [1.37, 0], [1.45, .02], [1.5, .07], [1.52, .14], [1.52, .4], [1.5, .46], [1.46, .5], [0, .5]], 120), new MeshPhysicalMaterial({ map: wood, bumpMap: wood, bumpScale: 1.6, roughness: .5, clearcoat: .22, clearcoatRoughness: .35 })));
-  // куполът е матов порцелан; близо до светлината е по-топъл
-  const domeGeo = tint(lathe([[1.4, .5], [1.45, .53], ...smooth([[1.46, .6], [1.42, 1], [1.2, 1.5], [.8, 1.86], [.4, 2.0]], 44), [.33, 2.025], [.29, 2.02], [.27, 1.99], [.24, 1.9], [.1, 1.86], [0, 1.86]], 120), (c, x, y, z) => c.set('#faf6ef').lerp(new Color('#ffd9a3'), .55 * step(1.05, .52, y)).lerp(new Color('#6f655c'), .85 * step(.29, .2, Math.hypot(x, z))));
-  const dome = shadow(new Mesh(domeGeo, alive(new MeshPhysicalMaterial({ vertexColors: true, roughness: .46, clearcoat: .22, clearcoatRoughness: .45, bumpMap: grainTex(), bumpScale: .7 }), { fuzz: .06 })));
-  const slit = new Mesh(new THREE.TorusGeometry(1.43, .022, 8, 90), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffc67a, emissiveIntensity: 1 }));
-  slit.rotation.x = Math.PI / 2; slit.position.y = .53;
-  g.add(base, dome, slit);
+  const two = { side: THREE.DoubleSide };
+  const woodMat = new MeshPhysicalMaterial({ map: wood, bumpMap: wood, bumpScale: 1.6, roughness: .5, clearcoat: .22, clearcoatRoughness: .35, ...two });
+  g.add(sliced([[0, .03], [1.34, .03], [1.37, 0], [1.45, .02], [1.5, .07], [1.52, .14], [1.52, .4], [1.5, .46], [1.46, .5], [0, .5]], woodMat, new MeshStandardMaterial({ color: '#d9a56c', map: barkMap(), roughness: .8, ...two }), 120));
+  // куполът е матов порцелан с дебелина; близо до светлината е по-топъл
+  const out = [[1.4, .5], [1.45, .53], ...smooth([[1.46, .6], [1.42, 1], [1.2, 1.5], [.8, 1.86], [.4, 2.0]], 44), [.33, 2.025], [.29, 2.02], [.27, 1.99]];
+  const inn = [[.27, 1.9], ...smooth([[.4, 1.87], [.76, 1.74], [1.1, 1.42], [1.3, .97], [1.34, .6]], 30), [1.34, .5]];
+  const china = alive(new MeshPhysicalMaterial({ color: '#fbf7f0', roughness: .4, clearcoat: .35, clearcoatRoughness: .35, bumpMap: grainTex(), bumpScale: .5, ...two }), { fuzz: .06 });
+  const dome = sliced([...out, ...inn], china, new MeshStandardMaterial({ color: '#fffdf8', roughness: .55, ...two }), 120);
+  g.add(dome);
+  // купичката с вода, дискът, който я раздвижва, и мехурчетата
+  const plastic = new MeshPhysicalMaterial({ color: '#e9eef0', roughness: .35, clearcoat: .4, ...two });
+  g.add(sliced([[0, .5], [1.2, .5], [1.27, .6], [1.27, 1.2], [1.2, 1.22], [1.18, 1.18], [1.18, .66], [1.12, .6], [0, .6]], plastic, new MeshStandardMaterial({ color: '#cfd8db', roughness: .5, ...two })));
+  const water = new MeshPhysicalMaterial({ color: '#58c4ea', roughness: .04, clearcoat: 1, transparent: true, opacity: .55, emissive: '#1c8fc4', emissiveIntensity: .22, ...two });
+  const w = sliced([[0, .61], [1.12, .61], [1.17, .67], [1.17, 1.06], [0, 1.06]], water); w.traverse(m => { m.castShadow = m.receiveShadow = false; m.renderOrder = 2; }); g.add(w);
+  const disc = new Mesh(lathe([[0, .67], [.24, .67], [.27, .65], [.3, .6], [.36, .6]], 48), new MeshPhysicalMaterial({ color: '#d7b878', metalness: 1, roughness: .25, ...two })); g.add(disc);
+  const bub = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 10, 8), new MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, clearcoat: 1, transparent: true, opacity: .75 }), 26), o3 = new THREE.Object3D();
+  bub.userData.seed = Array.from({ length: 26 }, () => [rnd() * 6.283, rnd(), between(.5, 1.25)]); bub.frustumCulled = false; bub.renderOrder = 3; g.add(bub);
+  const slit = new Mesh(new THREE.TorusGeometry(1.43, .022, 8, 90, CUT1 - CUT0), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffc67a, emissiveIntensity: 1 }));
+  slit.rotation.set(Math.PI / 2, 0, Math.PI / 2 - CUT1); slit.position.y = .53;
+  g.add(slit);
+  const r = ripples(.75); r.position.y = 1.075; g.add(r);
   const m = mist(); m.position.y = 1.95; g.add(m);
-  g.userData = { mist: m, slit, dome, top: 1.98 };
+  // лека мъгла и вътре, от водата до отвора
+  const low = mist(26); low.position.y = 1.02; low.scale.set(.42, .27, .42); g.add(low);
+  const live = { update(t, amount) {
+    m.userData.update(t, amount); low.userData.update(t * 1.6, amount * .75);
+    bub.userData.seed.forEach(([a, k, s], i) => { const q = (t * .5 * s + k) % 1, e = .05 + .2 * k + q * .35 * k; o3.position.set(Math.cos(a) * e, .7 + q * .36, Math.sin(a) * e); o3.scale.setScalar(s * (.4 + q * .6)); o3.updateMatrix(); bub.setMatrixAt(i, o3.matrix); });
+    bub.instanceMatrix.needsUpdate = true;
+  } };
+  g.userData = { mist: { userData: live, children: [...m.children, ...low.children] }, slit, dome, water, ripples: r, top: 1.08 };
   return g;
 }
 function ripples(r) {
@@ -762,26 +892,41 @@ function ripples(r) {
   return g;
 }
 export function coconut() {
-  const g = new Group(), n = 128;
-  const shell = lathe([[0, 0], ...smooth([[.5, .03], [1.1, .4], [1.42, 1], [1.45, 1.32]], 30), [1.38, 1.36]], n), p = shell.attributes.position;
+  const g = new Group(), n = 128, two = { side: THREE.DoubleSide };
+  const outer = smooth([[.5, .03], [1.1, .4], [1.42, 1], [1.45, 1.32]], 30), mid = smooth([[1.34, 1.3], [1.31, 1], [1.02, .5], [.46, .13]], 24), flesh = smooth([[1.17, 1.3], [1.1, .95], [.7, .5], [0, .38]], 24);
+  const husk = sliced([[0, 0], ...outer, [1.38, 1.36], ...mid, [0, .1]], alive(new MeshStandardMaterial({ color: '#a06f48', roughness: .92, map: huskMap(), bumpMap: huskBump(), bumpScale: 5, ...two }), { fuzz: .18 }), new MeshStandardMaterial({ color: '#6b3f22', roughness: .85, bumpMap: noiseTex(), bumpScale: 3, ...two }), n);
+  const p = husk.children[0].geometry.attributes.position;
   for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), f = 1 + .012 * Math.sin(a * 34 + p.getY(i) * 6) + .01 * Math.sin(a * 13); p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * f); }
-  shell.computeVertexNormals();
-  g.add(shadow(new Mesh(shell, alive(new MeshStandardMaterial({ color: '#8f6040', roughness: .92, side: THREE.DoubleSide, map: huskMap(), bumpMap: huskBump(), bumpScale: 5 }), { fuzz: .18 }))));
-  g.add(shadow(new Mesh(lathe([[1.38, 1.36], [1.2, 1.36], ...smooth([[1.17, 1.3], [1.1, .95], [.7, .5], [0, .38]], 24)], n), alive(new MeshPhysicalMaterial({ color: '#fffaf0', roughness: .5, clearcoat: .35, clearcoatRoughness: .3, side: THREE.DoubleSide, bumpMap: noiseTex(), bumpScale: 2.5 }), { back: .25, tint: [1, .95, .85] }))));
-  const oil = new Mesh(new THREE.CircleGeometry(1.14, 64), new MeshPhysicalMaterial({ color: '#fff3d2', roughness: .06, clearcoat: 1, transparent: true, opacity: .85 })); oil.rotation.x = -Math.PI / 2; oil.position.y = 1.1; g.add(oil);
+  husk.children[0].geometry.computeVertexNormals();
+  const white = alive(new MeshPhysicalMaterial({ color: '#fffaf0', roughness: .5, clearcoat: .35, clearcoatRoughness: .3, bumpMap: noiseTex(), bumpScale: 1.6, ...two }), { back: .25, tint: [1, .95, .85] });
+  g.add(husk, sliced([[0, .11], ...mid.slice().reverse(), [1.33, 1.35], [1.2, 1.36], ...flesh], white, white, n));
+  // маслото вътре: разрезът показва докъде стига
+  const pool = flesh.filter(q => q[1] < 1.1).reverse();
+  const oil = new MeshPhysicalMaterial({ color: '#ffd98a', roughness: .05, clearcoat: 1, transparent: true, opacity: .72, emissive: '#e0a030', emissiveIntensity: .16, ...two });
+  const o = sliced([...pool.map(([x, y]) => [x * .995, y + .004]), [1.135, 1.1], [0, 1.1]], oil); o.traverse(m => { m.castShadow = m.receiveShadow = false; }); g.add(o);
   const r = ripples(1); r.position.y = 1.115; g.add(r);
-  g.userData = { ripples: r, top: 1.12 };
+  g.userData = { ripples: r, water: oil, top: 1.12 };
   return g;
+}
+function cube(s) {
+  const g = new THREE.BoxGeometry(s, s, s, 6, 6, 6), p = g.attributes.position, v = new Vector3(), c = new Vector3(), k = s / 2 - .07;
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(Math.max(-k, Math.min(k, v.x)), Math.max(-k, Math.min(k, v.y)), Math.max(-k, Math.min(k, v.z))); v.sub(c).normalize().multiplyScalar(.07).add(c); p.setXYZ(i, v.x, v.y, v.z); }
+  return smoothNormals(g);
 }
 export function tumbler() {
   const g = new Group();
-  const water = new Mesh(new THREE.CylinderGeometry(.92, .8, 1.5, 64), new MeshPhysicalMaterial({ color: '#dff1f5', roughness: .04, clearcoat: 1, transparent: true, opacity: .3 })); water.position.y = .92;
+  const water = new Mesh(new THREE.CylinderGeometry(.92, .8, 1.5, 64), new MeshPhysicalMaterial({ color: '#8fdcf2', roughness: .04, clearcoat: 1, transparent: true, opacity: .42, emissive: '#2aa3cf', emissiveIntensity: .12 })); water.position.y = .92;
   const glass = new Mesh(lathe([[0, .02], [.82, 0], [.88, .06], [1.04, 2.1], [1.0, 2.13], [.96, 2.08], [.82, .17], [0, .15]], 72), new MeshPhysicalMaterial({ color: '#ffffff', roughness: .03, clearcoat: 1, transparent: true, opacity: .3, envMapIntensity: 2, side: THREE.DoubleSide, depthWrite: false }));
   glass.castShadow = true;
   const { slice } = citrusParts('#fbd62b', '#fbd62b', 0); slice.scale.setScalar(.62); slice.rotation.set(Math.PI / 2, .0, .0); slice.position.set(.98, 2.15, 0); slice.rotation.z = .25;
   const leafs = mesh([[place(leaf(.8, .28, { serr: .16, base: '#2f7d3b', light: '#86c46a', n: 16 }), new Vector3(-.35, 1.65, .2), new Vector3(-.5, .8, .3), .3)], [place(leaf(.65, .24, { serr: .16, base: '#2f7d3b', light: '#86c46a', n: 16 }), new Vector3(-.35, 1.65, .2), new Vector3(.3, .9, .4), 1)]]);
   const r = ripples(.8); r.position.y = 1.69;
+  // лед: заоблени кубчета, полупотопени
+  const ice = new MeshPhysicalMaterial({ color: '#eefaff', roughness: .12, clearcoat: 1, transparent: true, opacity: .7, bumpMap: waveTex(), bumpScale: 2, envMapIntensity: 1.8 });
+  [[-.3, 1.5, -.25, .3], [.4, 1.52, .3, 1.1], [.02, 1.2, .1, .7]].forEach(([x, y, z, a]) => { const c = new Mesh(cube(.44), ice); c.position.set(x, y, z); c.rotation.set(a * .5, a, a * .3); g.add(c); });
+  const bub = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 8, 6), new MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, transparent: true, opacity: .8 }), 40), m4 = new THREE.Matrix4();
+  for (let i = 0; i < 40; i++) { const a = rnd() * 6.283, y = between(.25, 1.6), q = i % 2 ? .8 : rnd() * .75, s = between(.5, 1.2); bub.setMatrixAt(i, m4.makeScale(s, s, s).setPosition(Math.cos(a) * q, y, Math.sin(a) * q)); } g.add(bub);
   g.add(water, leafs, slice, r, glass);
-  g.userData = { ripples: r, top: 1.68 };
+  g.userData = { ripples: r, water: water.material, top: 1.68 };
   return g;
 }
